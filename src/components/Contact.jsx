@@ -1,20 +1,24 @@
 import React, { useState } from "react";
-import Image from "next/image";
 import { motion } from "framer-motion";
-import { Mail, Phone, Copy, Check, ArrowUpRight, MessageCircle } from "lucide-react";
+import { Mail, Copy, Check, ArrowUpRight, MapPin, Github, Linkedin, Instagram } from "lucide-react";
 import { personalInfo } from "@/data/portfolioData";
 import { fadeUpVariant, staggerContainer } from "@/lib/animations";
 
-export default function Contact() {
-  const [copiedType, setCopiedType] = useState(null);
+const socialIconMap = {
+  github: Github,
+  linkedin: Linkedin,
+  instagram: Instagram,
+};
 
-  const handleCopy = async (text, type) => {
+export default function Contact() {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async (text) => {
     try {
       await navigator.clipboard.writeText(text);
-      setCopiedType(type);
-      setTimeout(() => setCopiedType(null), 2000);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
     } catch {
-      // Fallback for older browsers
       const textarea = document.createElement("textarea");
       textarea.value = text;
       textarea.style.position = "fixed";
@@ -23,15 +27,12 @@ export default function Contact() {
       textarea.select();
       document.execCommand("copy");
       document.body.removeChild(textarea);
-      setCopiedType(type);
-      setTimeout(() => setCopiedType(null), 2000);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
     }
   };
 
-  const email = personalInfo.contact.email;
-  const phone = personalInfo.contact.phone;
-  const phoneDisplay = personalInfo.contact.phoneDisplay;
-  const waUrl = "https://wa.me/6287721669168";
+  const { email } = personalInfo.contact;
 
   return (
     <section id="kontak" className="py-16 sm:py-20 border-t border-border">
@@ -55,32 +56,46 @@ export default function Contact() {
           </p>
         </motion.div>
 
-        {/* Primary Contact Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-6">
+        {/* Balanced 2-Column Bento: Email (7 cols) + Social Profiles (5 cols) */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
           {/* Direct Email Card */}
           <motion.div
             variants={fadeUpVariant}
-            className="rounded-xl border border-border bg-card p-6 flex flex-col justify-between"
+            className="md:col-span-7 rounded-xl border border-border bg-card p-6 sm:p-7 flex flex-col justify-between hover:border-foreground/20 transition-colors"
           >
             <div>
-              <div className="flex items-center justify-between mb-4 pb-3 border-b border-border">
-                <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  Email
-                </span>
+              <div className="flex items-center justify-between mb-5 pb-3 border-b border-border">
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                    Email Langsung
+                  </span>
+                </div>
                 <div className="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center text-foreground">
                   <Mail className="w-4 h-4" />
                 </div>
               </div>
+
+              <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground mb-4">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary border border-border text-[11px] font-medium text-foreground">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                  {personalInfo.status}
+                </span>
+                <span className="inline-flex items-center gap-1 text-[11px] font-mono">
+                  <MapPin className="w-3.5 h-3.5" />
+                  {personalInfo.location}
+                </span>
+              </div>
+
               <p className="text-xs text-muted-foreground mb-1">Kirim pesan langsung ke:</p>
               <a
                 href={`mailto:${email}`}
-                className="text-base font-bold text-foreground hover:underline break-all block mb-4"
+                className="text-lg sm:text-xl font-bold text-foreground hover:underline break-all block mb-6"
               >
                 {email}
               </a>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-4 border-t border-border">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-4 border-t border-border">
               <a
                 href={`mailto:${email}`}
                 className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-foreground text-background text-xs font-semibold hover:opacity-90 transition-opacity"
@@ -90,11 +105,11 @@ export default function Contact() {
               </a>
               <button
                 type="button"
-                onClick={() => handleCopy(email, "email")}
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg border border-border text-xs font-medium text-foreground hover:bg-secondary transition-colors"
+                onClick={() => handleCopyEmail(email)}
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg border border-border text-xs font-medium text-foreground hover:bg-secondary transition-colors"
                 title="Salin Alamat Email"
               >
-                {copiedType === "email" ? (
+                {copied ? (
                   <>
                     <Check className="w-3.5 h-3.5 text-emerald-500" />
                     <span className="text-emerald-500 font-semibold">Tersalin</span>
@@ -102,109 +117,55 @@ export default function Contact() {
                 ) : (
                   <>
                     <Copy className="w-3.5 h-3.5" />
-                    <span>Salin</span>
+                    <span>Salin Email</span>
                   </>
                 )}
               </button>
             </div>
           </motion.div>
 
-          {/* Direct WhatsApp / Phone Card */}
+          {/* Social Links Card */}
           <motion.div
             variants={fadeUpVariant}
-            className="rounded-xl border border-border bg-card p-6 flex flex-col justify-between"
+            className="md:col-span-5 rounded-xl border border-border bg-card p-6 sm:p-7 flex flex-col justify-between hover:border-foreground/20 transition-colors"
           >
             <div>
-              <div className="flex items-center justify-between mb-4 pb-3 border-b border-border">
-                <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  WhatsApp &amp; Telepon
-                </span>
-                <div className="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center text-foreground">
-                  <Phone className="w-4 h-4" />
-                </div>
+              <div className="mb-5 pb-3 border-b border-border">
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  Profil &amp; Media Sosial
+                </p>
               </div>
-              <p className="text-xs text-muted-foreground mb-1">Nomor kontak aktif:</p>
-              <a
-                href={waUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-base font-bold text-foreground hover:underline block mb-4"
-              >
-                {phoneDisplay}
-              </a>
-            </div>
 
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-4 border-t border-border">
-              <a
-                href={waUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 transition-colors"
-              >
-                <MessageCircle className="w-3.5 h-3.5" />
-                <span>Chat di WhatsApp</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
-              <button
-                type="button"
-                onClick={() => handleCopy(phone, "phone")}
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg border border-border text-xs font-medium text-foreground hover:bg-secondary transition-colors"
-                title="Salin Nomor Telepon"
-              >
-                {copiedType === "phone" ? (
-                  <>
-                    <Check className="w-3.5 h-3.5 text-emerald-500" />
-                    <span className="text-emerald-500 font-semibold">Tersalin</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3.5 h-3.5" />
-                    <span>Salin</span>
-                  </>
-                )}
-              </button>
+              <div className="space-y-2.5">
+                {personalInfo.socials.map((social) => {
+                  const IconComponent = socialIconMap[social.id] || ArrowUpRight;
+                  return (
+                    <a
+                      key={social.id}
+                      href={social.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between p-3 rounded-lg bg-secondary/60 border border-border hover:bg-foreground hover:text-background text-foreground transition-colors group"
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className="w-8 h-8 rounded-md bg-background/80 group-hover:bg-background/20 flex items-center justify-center shrink-0 transition-colors">
+                          <IconComponent className="w-4 h-4" />
+                        </div>
+                        <div className="min-w-0">
+                          <p className="text-xs font-bold truncate">{social.name}</p>
+                          <p className="text-[11px] font-mono text-muted-foreground group-hover:text-background/80 truncate transition-colors">
+                            {social.username}
+                          </p>
+                        </div>
+                      </div>
+                      <ArrowUpRight className="w-4 h-4 text-muted-foreground group-hover:text-background shrink-0 transition-colors" />
+                    </a>
+                  );
+                })}
+              </div>
             </div>
           </motion.div>
         </div>
-
-        {/* Social Links Network Bar */}
-        <motion.div
-          variants={fadeUpVariant}
-          className="rounded-xl border border-border bg-card p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
-        >
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-foreground mb-1">
-              Profil &amp; Media Sosial
-            </p>
-            <p className="text-xs text-muted-foreground">
-              Jelajahi aktivitas kode dan koneksi profesional saya.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-            {personalInfo.socials.map((social) => (
-              <a
-                key={social.name}
-                href={social.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-secondary hover:bg-foreground hover:text-background text-foreground text-xs font-medium border border-border transition-colors flex-1 sm:flex-initial justify-center"
-              >
-                <div className="w-4 h-4 relative shrink-0">
-                  <Image
-                    src={social.icon}
-                    alt={social.name}
-                    fill
-                    className="object-contain dark:invert"
-                    sizes="16px"
-                  />
-                </div>
-                <span>{social.name}</span>
-                <ArrowUpRight className="w-3 h-3 text-muted-foreground" />
-              </a>
-            ))}
-          </div>
-        </motion.div>
       </motion.div>
     </section>
   );

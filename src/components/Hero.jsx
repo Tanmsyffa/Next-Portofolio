@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { ArrowRight, Mail, Github, Linkedin, MapPin } from "lucide-react";
-import { personalInfo } from "@/data/portfolioData";
+import { personalInfo, education } from "@/data/portfolioData";
 import { fadeUpVariant, staggerContainer } from "@/lib/animations";
 
 export default function Hero() {
@@ -18,12 +18,8 @@ export default function Hero() {
 
   const handleMouseMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
-    const width = rect.width;
-    const height = rect.height;
-    const mouseX = e.clientX - rect.left;
-    const mouseY = e.clientY - rect.top;
-    const xPct = mouseX / width - 0.5;
-    const yPct = mouseY / height - 0.5;
+    const xPct = (e.clientX - rect.left) / rect.width - 0.5;
+    const yPct = (e.clientY - rect.top) / rect.height - 0.5;
     x.set(xPct);
     y.set(yPct);
   };
@@ -32,6 +28,9 @@ export default function Hero() {
     x.set(0);
     y.set(0);
   };
+
+  const githubSocial = personalInfo.socials.find((s) => s.id === "github");
+  const linkedinSocial = personalInfo.socials.find((s) => s.id === "linkedin");
 
   return (
     <section id="beranda" className="pt-6 pb-12 sm:pt-14 sm:pb-24">
@@ -43,6 +42,15 @@ export default function Hero() {
           initial="hidden"
           animate="visible"
         >
+          {/* Availability Pill */}
+          <motion.div
+            variants={fadeUpVariant}
+            className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-card/80 text-[11px] font-medium text-muted-foreground mb-4"
+          >
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span>{personalInfo.status}</span>
+          </motion.div>
+
           {/* Subtitle / Role */}
           <motion.p
             variants={fadeUpVariant}
@@ -64,31 +72,29 @@ export default function Hero() {
             variants={fadeUpVariant}
             className="text-xs sm:text-sm md:text-base text-muted-foreground leading-relaxed max-w-xl mb-6 sm:mb-8"
           >
-            Halo, saya <span className="font-semibold text-foreground">{personalInfo.name}</span>. Mahasiswa Teknik Informatika di Universitas Budi Luhur yang berfokus pada pengembangan web full-stack dan aplikasi native Android.
+            Halo, saya <span className="font-semibold text-foreground">{personalInfo.name}</span>.
+            Mahasiswa {education.degree.replace("S1 ", "")} di {education.institution} yang berfokus
+            pada pengembangan web full-stack dan aplikasi mobile Android.
           </motion.p>
 
-          {/* Primary Action Buttons */}
+          {/* Primary Action Links */}
           <motion.div
             variants={fadeUpVariant}
             className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-6 sm:mb-8 w-full sm:w-auto"
           >
-            <Link href="#proyek" className="w-full sm:w-auto">
-              <button
-                type="button"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-foreground text-background text-sm font-semibold hover:opacity-90 transition-opacity"
-              >
-                <span>Lihat Proyek</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
+            <Link
+              href="#proyek"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-foreground text-background text-sm font-semibold hover:opacity-90 transition-opacity"
+            >
+              <span>Lihat Proyek</span>
+              <ArrowRight className="w-4 h-4" />
             </Link>
 
-            <Link href="#kontak" className="w-full sm:w-auto">
-              <button
-                type="button"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg border border-border text-foreground text-sm font-medium hover:bg-secondary transition-colors"
-              >
-                <span>Hubungi Saya</span>
-              </button>
+            <Link
+              href="#kontak"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg border border-border text-foreground text-sm font-medium hover:bg-secondary transition-colors"
+            >
+              <span>Hubungi Saya</span>
             </Link>
           </motion.div>
 
@@ -97,37 +103,41 @@ export default function Hero() {
             variants={fadeUpVariant}
             className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs text-muted-foreground pt-4 border-t border-border w-full"
           >
-            <a
-              href="https://github.com/Tanmsyffa"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors"
-            >
-              <Github className="w-3.5 h-3.5" />
-              <span>GitHub</span>
-            </a>
+            {githubSocial && (
+              <a
+                href={githubSocial.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors"
+              >
+                <Github className="w-3.5 h-3.5" />
+                <span>{githubSocial.name}</span>
+              </a>
+            )}
             <span className="text-border">•</span>
-            <a
-              href="https://www.linkedin.com/in/sultan-tammam-musyaffa-8a0a79280"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors"
-            >
-              <Linkedin className="w-3.5 h-3.5" />
-              <span>LinkedIn</span>
-            </a>
+            {linkedinSocial && (
+              <a
+                href={linkedinSocial.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors"
+              >
+                <Linkedin className="w-3.5 h-3.5" />
+                <span>{linkedinSocial.name}</span>
+              </a>
+            )}
             <span className="text-border hidden sm:inline">•</span>
             <a
-              href="mailto:sultantammam3@gmail.com"
+              href={`mailto:${personalInfo.contact.email}`}
               className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors basis-full sm:basis-auto"
             >
               <Mail className="w-3.5 h-3.5" />
-              <span className="truncate">sultantammam3@gmail.com</span>
+              <span className="truncate">{personalInfo.contact.email}</span>
             </a>
           </motion.div>
         </motion.div>
 
-        {/* Right Column: Profile Photo Card with Premium 3D Tilt */}
+        {/* Right Column: Profile Photo Card with 3D Tilt */}
         <motion.div
           className="md:col-span-5 flex justify-center md:justify-end order-1 md:order-2"
           initial={{ opacity: 0, scale: 0.95 }}
@@ -135,7 +145,7 @@ export default function Hero() {
           transition={{ duration: 0.5, ease: "easeOut" }}
           style={{ perspective: 1000 }}
         >
-          <motion.div 
+          <motion.div
             className="relative w-full max-w-[240px] sm:max-w-[280px] md:max-w-[300px] rounded-2xl border border-border bg-card p-2.5 sm:p-3 shadow-sm"
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
@@ -145,7 +155,7 @@ export default function Hero() {
               transformStyle: "preserve-3d",
             }}
           >
-            <div 
+            <div
               className="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-secondary"
               style={{ transform: "translateZ(30px)" }}
             >
@@ -164,9 +174,9 @@ export default function Hero() {
               <div className="flex items-center justify-between pt-2 border-t border-border text-[10px] sm:text-[11px] text-muted-foreground">
                 <span className="inline-flex items-center gap-1">
                   <MapPin className="w-3 h-3" />
-                  <span>Jakarta, ID</span>
+                  <span>{personalInfo.contact.location}</span>
                 </span>
-                <span>Univ. Budi Luhur</span>
+                <span>{education.shortInstitution}</span>
               </div>
             </div>
           </motion.div>

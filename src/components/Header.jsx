@@ -21,6 +21,11 @@ export default function Header() {
     setMounted(true);
 
     const handleScroll = () => {
+      if (window.scrollY < 120) {
+        setActiveSection("");
+        return;
+      }
+
       const sections = navItems.map((item) => item.href.substring(1));
       const scrollPos = window.scrollY + 180;
 
@@ -38,21 +43,33 @@ export default function Header() {
     };
 
     const handleResize = () => {
-      if (window.innerWidth > 768) setIsMenuOpen(false);
+      if (window.innerWidth >= 768) setIsMenuOpen(false);
+    };
+
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setIsMenuOpen(false);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("resize", handleResize);
+    window.addEventListener("keydown", handleKeyDown);
     return () => {
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", handleResize);
+      window.removeEventListener("keydown", handleKeyDown);
     };
   }, []);
 
   useEffect(() => {
     document.body.style.overflow = isMenuOpen ? "hidden" : "";
+    if (isMenuOpen) {
+      window.__lenis?.stop();
+    } else {
+      window.__lenis?.start();
+    }
     return () => {
       document.body.style.overflow = "";
+      window.__lenis?.start();
     };
   }, [isMenuOpen]);
 
@@ -64,7 +81,7 @@ export default function Header() {
     <>
       <header className="sticky top-0 z-50 bg-background/90 backdrop-blur-md border-b border-border transition-colors">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          {/* Authentic Clean Logo */}
+          {/* Brand */}
           <Link
             href="#beranda"
             className="flex items-center gap-2 group cursor-pointer"
@@ -75,7 +92,7 @@ export default function Header() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-6">
+          <nav className="hidden md:flex items-center gap-6" aria-label="Navigasi utama">
             {navItems.map((item) => {
               const isActive = activeSection === item.href.substring(1);
               return (
@@ -124,7 +141,8 @@ export default function Header() {
             {/* Mobile Menu Button */}
             <button
               type="button"
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              onClick={() => setIsMenuOpen((prev) => !prev)}
+              aria-expanded={isMenuOpen}
               className="md:hidden w-9 h-9 rounded-lg flex items-center justify-center text-foreground hover:bg-secondary border border-border/60 transition-colors"
               aria-label={isMenuOpen ? "Tutup menu" : "Buka menu"}
             >
@@ -137,7 +155,7 @@ export default function Header() {
       {/* Mobile Drawer */}
       {isMenuOpen && (
         <div className="fixed inset-0 z-40 md:hidden bg-background/95 backdrop-blur-md flex flex-col justify-between pt-24 pb-12 px-6">
-          <nav className="flex flex-col gap-4">
+          <nav className="flex flex-col gap-4" aria-label="Navigasi seluler">
             <span className="text-xs uppercase tracking-widest text-muted-foreground font-mono mb-2">
               Navigasi
             </span>

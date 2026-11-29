@@ -1,14 +1,19 @@
-import React, { useState, useMemo } from "react";
-import { Github, ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
+import React, { useState } from "react";
+import { Github, ExternalLink, Lock, ChevronLeft, ChevronRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { projects, projectCategories } from "@/data/portfolioData";
 import { fadeUpVariant, staggerContainer } from "@/lib/animations";
 
-const ITEMS_PER_PAGE = 4;
+const ITEMS_PER_PAGE = 6;
 
 export default function Projects() {
   const [activeCategory, setActiveCategory] = useState("Semua");
   const [currentPage, setCurrentPage] = useState(1);
+
+  const getCategoryCount = (cat) => {
+    if (cat === "Semua") return projects.length;
+    return projects.filter((p) => p.category.toLowerCase() === cat.toLowerCase()).length;
+  };
 
   const filteredProjects =
     activeCategory === "Semua"
@@ -16,10 +21,9 @@ export default function Projects() {
       : projects.filter((p) => p.category.toLowerCase() === activeCategory.toLowerCase());
 
   const totalPages = Math.ceil(filteredProjects.length / ITEMS_PER_PAGE);
-  const paginatedProjects = filteredProjects.slice(
-    (currentPage - 1) * ITEMS_PER_PAGE,
-    currentPage * ITEMS_PER_PAGE
-  );
+  const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+  const paginatedProjects = filteredProjects.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+  const endIndex = Math.min(startIndex + ITEMS_PER_PAGE, filteredProjects.length);
 
   const handleCategoryChange = (cat) => {
     setActiveCategory(cat);
@@ -38,7 +42,7 @@ export default function Projects() {
         {/* Header & Filter Bar */}
         <motion.div
           variants={fadeUpVariant}
-          className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-10"
+          className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-8"
         >
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-2">
@@ -62,11 +66,22 @@ export default function Projects() {
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                {cat}
+                {cat}{" "}
+                <span className="font-mono text-[10px] opacity-70">
+                  ({getCategoryCount(cat)})
+                </span>
               </button>
             ))}
           </div>
         </motion.div>
+
+        {/* Count Summary */}
+        <div className="flex items-center justify-between text-xs text-muted-foreground font-mono mb-5">
+          <span>
+            Menampilkan {filteredProjects.length > 0 ? startIndex + 1 : 0}–{endIndex} dari{" "}
+            {filteredProjects.length} proyek
+          </span>
+        </div>
 
         {/* Projects Grid */}
         <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -83,10 +98,17 @@ export default function Projects() {
               >
                 <div>
                   {/* Top Metadata */}
-                  <div className="flex items-center justify-between mb-3 text-xs text-muted-foreground">
-                    <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-secondary border border-border text-foreground font-medium">
-                      {project.category}
-                    </span>
+                  <div className="flex items-center justify-between gap-2 mb-3 text-xs text-muted-foreground">
+                    <div className="flex items-center gap-1.5">
+                      <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-secondary border border-border text-foreground font-medium">
+                        {project.category}
+                      </span>
+                      {project.featured && (
+                        <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-foreground/10 text-foreground font-medium">
+                          Pilihan
+                        </span>
+                      )}
+                    </div>
                     <span className="font-mono text-[11px]">{project.year}</span>
                   </div>
 
@@ -113,27 +135,41 @@ export default function Projects() {
                   </div>
 
                   {/* Actions */}
-                  <div className="flex items-center justify-between pt-1">
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-foreground hover:underline transition-colors"
-                    >
-                      <Github className="w-4 h-4" />
-                      <span className="hidden sm:inline">Lihat Kode di GitHub</span>
-                      <span className="sm:hidden">GitHub</span>
-                    </a>
+                  <div className="flex items-center gap-2 pt-1">
+                    {project.link && (
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-foreground text-background text-xs font-semibold hover:opacity-90 transition-opacity"
+                      >
+                        <span>Live Demo</span>
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    )}
 
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-8 h-8 rounded-md bg-secondary hover:bg-foreground hover:text-background flex items-center justify-center text-muted-foreground transition-colors"
-                      aria-label={`Buka repositori ${project.title}`}
-                    >
-                      <ArrowUpRight className="w-4 h-4" />
-                    </a>
+                    {project.github && (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                          project.link
+                            ? "border border-border text-foreground hover:bg-secondary"
+                            : "bg-secondary text-foreground border border-border hover:bg-foreground hover:text-background"
+                        }`}
+                      >
+                        <Github className="w-3.5 h-3.5" />
+                        <span>{project.link ? "GitHub" : "Lihat di GitHub"}</span>
+                      </a>
+                    )}
+
+                    {!project.link && !project.github && (
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-secondary/70 border border-border text-[11px] font-mono text-muted-foreground">
+                        <Lock className="w-3.5 h-3.5" />
+                        <span>{project.isPrivate ? "Proyek Internal" : "Repositori Privat"}</span>
+                      </span>
+                    )}
                   </div>
                 </div>
               </motion.div>

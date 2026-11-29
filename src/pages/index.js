@@ -25,8 +25,8 @@ export default function Home() {
           content={`${personalInfo.name} - Portofolio Web & Android Developer.`}
         />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content={personalInfo.profileImage} />
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <meta property="og:url" content={personalInfo.siteUrl} />
+        <meta property="og:image" content={personalInfo.ogImage} />
       </Head>
 
       <div className="min-h-screen flex flex-col text-foreground">

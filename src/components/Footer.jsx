@@ -2,11 +2,11 @@ import React from "react";
 import Link from "next/link";
 import { ArrowUp, Mail, Github, Linkedin } from "lucide-react";
 import { personalInfo } from "@/data/portfolioData";
-import { motion } from "framer-motion";
-import { fadeUpVariant } from "@/lib/animations";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+  const githubSocial = personalInfo.socials.find((s) => s.id === "github");
+  const linkedinSocial = personalInfo.socials.find((s) => s.id === "linkedin");
 
   const scrollToTop = () => {
     if (typeof window !== "undefined") {
@@ -24,7 +24,6 @@ export default function Footer() {
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-3xl h-[200px] bg-foreground/5 blur-[120px] rounded-full pointer-events-none" />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
         {/* Top Section: CTA & Big Name */}
         <div className="flex flex-col md:flex-row items-center md:items-end justify-between gap-8 mb-12">
           <div className="text-center md:text-left">
@@ -32,13 +31,15 @@ export default function Footer() {
               Tertarik bekerja sama?
             </h2>
             <p className="text-sm text-muted-foreground max-w-md">
-              Mari diskusikan ide, proyek, atau peluang kolaborasi. Saya selalu terbuka untuk tantangan baru dalam pengembangan teknologi.
+              Mari diskusikan ide, proyek, atau peluang kolaborasi. Saya selalu terbuka untuk
+              tantangan baru dalam pengembangan teknologi.
             </p>
           </div>
-          <Link href="#kontak">
-            <button className="px-6 py-3 rounded-xl bg-foreground text-background font-semibold text-sm hover:opacity-90 transition-opacity">
-              Mulai Percakapan
-            </button>
+          <Link
+            href="#kontak"
+            className="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-foreground text-background font-semibold text-sm hover:opacity-90 transition-opacity shrink-0"
+          >
+            Mulai Percakapan
           </Link>
         </div>
 
@@ -64,13 +65,33 @@ export default function Footer() {
 
           {/* Social Links */}
           <div className="flex items-center gap-4">
-            <a href="https://github.com/Tanmsyffa" target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors" aria-label="GitHub">
-              <Github className="w-4 h-4" />
-            </a>
-            <a href="https://www.linkedin.com/in/sultan-tammam-musyaffa-8a0a79280" target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors" aria-label="LinkedIn">
-              <Linkedin className="w-4 h-4" />
-            </a>
-            <a href="mailto:sultantammam3@gmail.com" className="p-2 rounded-lg text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors" aria-label="Email">
+            {githubSocial && (
+              <a
+                href={githubSocial.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-2 rounded-lg text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors"
+                aria-label="GitHub"
+              >
+                <Github className="w-4 h-4" />
+              </a>
+            )}
+            {linkedinSocial && (
+              <a
+                href={linkedinSocial.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-2 rounded-lg text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors"
+                aria-label="LinkedIn"
+              >
+                <Linkedin className="w-4 h-4" />
+              </a>
+            )}
+            <a
+              href={`mailto:${personalInfo.contact.email}`}
+              className="p-2 rounded-lg text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors"
+              aria-label="Email"
+            >
               <Mail className="w-4 h-4" />
             </a>
           </div>
@@ -87,7 +108,6 @@ export default function Footer() {
             </span>
           </button>
         </div>
-
       </div>
     </footer>
   );

@@ -24,93 +24,95 @@ export default function About() {
           </h2>
         </motion.div>
 
-        {/* Top Bio Section - Full Width */}
-        <motion.div
-          variants={fadeUpVariant}
-          className="rounded-xl border border-border bg-card p-5 sm:p-8 mb-5 sm:mb-6 hover:border-foreground/20 transition-colors"
-        >
-          <div className="max-w-3xl">
-            <h3 className="text-base sm:text-lg font-bold text-foreground mb-3 sm:mb-4">
-              Fokus pada kode yang bersih, scalable, dan fungsional.
-            </h3>
-            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-3 sm:mb-4">
-              Saya adalah mahasiswa Teknik Informatika yang mendalami pengembangan aplikasi web dan ekosistem Android. Saya percaya bahwa produk digital yang baik dibangun di atas arsitektur sistem yang solid, efisiensi database, dan antarmuka yang ramah bagi pengguna.
-            </p>
-            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-              Selama perkuliahan dan eksplorasi mandiri, saya terbiasa mengerjakan proyek end-to-end — mulai dari perancangan database relasional MySQL, pembuatan REST API dengan PHP / Node.js, hingga implementasi frontend modern dengan React / Next.js dan aplikasi mobile dengan Java di Android Studio.
-            </p>
-          </div>
+        {/* Row 1: Bio (7 cols) + Education (5 cols) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-5">
+          {/* Bio Card */}
+          <motion.div
+            variants={fadeUpVariant}
+            className="lg:col-span-7 rounded-xl border border-border bg-card p-6 sm:p-7 flex flex-col justify-between hover:border-foreground/20 transition-colors"
+          >
+            <div>
+              <h3 className="text-base sm:text-lg font-bold text-foreground mb-3">
+                Fokus pada kode yang bersih, scalable, dan fungsional.
+              </h3>
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-3">
+                {personalInfo.bio}
+              </p>
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                {personalInfo.subBio}
+              </p>
+            </div>
 
-          <div className="mt-5 sm:mt-6 pt-4 sm:pt-5 border-t border-border flex flex-wrap gap-2.5 sm:gap-4 text-xs text-muted-foreground">
-            <span className="inline-flex items-center gap-1.5 font-medium text-foreground bg-secondary px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg border border-border text-[11px] sm:text-xs">
-              <CheckCircle className="w-3 sm:w-3.5 h-3 sm:h-3.5 text-emerald-500" /> Clean Architecture
-            </span>
-            <span className="inline-flex items-center gap-1.5 font-medium text-foreground bg-secondary px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg border border-border text-[11px] sm:text-xs">
-              <CheckCircle className="w-3 sm:w-3.5 h-3 sm:h-3.5 text-emerald-500" /> Database Optimization
-            </span>
-            <span className="inline-flex items-center gap-1.5 font-medium text-foreground bg-secondary px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg border border-border text-[11px] sm:text-xs">
-              <CheckCircle className="w-3 sm:w-3.5 h-3 sm:h-3.5 text-emerald-500" /> Responsive UI
-            </span>
-          </div>
-        </motion.div>
+            <div className="mt-6 pt-4 border-t border-border flex flex-wrap gap-2 text-xs text-muted-foreground">
+              <span className="inline-flex items-center gap-1.5 font-medium text-foreground bg-secondary px-2.5 py-1 rounded-lg border border-border text-[11px]">
+                <CheckCircle className="w-3.5 h-3.5 text-emerald-500" /> Clean Architecture
+              </span>
+              <span className="inline-flex items-center gap-1.5 font-medium text-foreground bg-secondary px-2.5 py-1 rounded-lg border border-border text-[11px]">
+                <CheckCircle className="w-3.5 h-3.5 text-emerald-500" /> Database Optimization
+              </span>
+              <span className="inline-flex items-center gap-1.5 font-medium text-foreground bg-secondary px-2.5 py-1 rounded-lg border border-border text-[11px]">
+                <CheckCircle className="w-3.5 h-3.5 text-emerald-500" /> Responsive UI
+              </span>
+            </div>
+          </motion.div>
 
-        {/* Bottom Cards: Education & Experiences - Grid Layout */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {/* Education Card */}
           <motion.div
             variants={fadeUpVariant}
-            className="rounded-xl border border-border bg-card p-6 flex flex-col justify-between group hover:border-foreground/20 transition-colors"
+            className="lg:col-span-5 rounded-xl border border-border bg-card p-6 sm:p-7 flex flex-col justify-between group hover:border-foreground/20 transition-colors"
           >
             <div>
-              <div className="flex items-center justify-between mb-4">
-                <div className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center text-foreground group-hover:bg-foreground group-hover:text-background transition-colors">
+              <div className="flex items-center justify-between gap-2 mb-5">
+                <div className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center text-foreground group-hover:bg-foreground group-hover:text-background transition-colors shrink-0">
                   <GraduationCap className="w-5 h-5" />
                 </div>
-                <span className="text-xs font-mono text-muted-foreground bg-secondary px-2.5 py-1 rounded border border-border">
+                <span className="text-xs font-mono text-muted-foreground bg-secondary px-2.5 py-1 rounded border border-border whitespace-nowrap">
                   {education.period}
                 </span>
               </div>
               <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
                 Pendidikan Formal
               </p>
-              <h4 className="text-base font-bold text-foreground mb-1">
+              <h4 className="text-base sm:text-lg font-bold text-foreground mb-1">
                 {education.degree}
               </h4>
-              <p className="text-xs text-muted-foreground mb-3">{education.institution}</p>
+              <p className="text-xs font-medium text-foreground/80 mb-3">
+                {education.institution}
+              </p>
               <p className="text-xs text-muted-foreground leading-relaxed">
                 {education.description}
               </p>
             </div>
           </motion.div>
+        </div>
 
-          {/* Experience Cards */}
+        {/* Row 2: Experience Cards (2 columns) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {experiences.map((exp, idx) => (
             <motion.div
               key={idx}
               variants={fadeUpVariant}
-              className="rounded-xl border border-border bg-card p-6 flex flex-col justify-between group hover:border-foreground/20 transition-colors"
+              className="rounded-xl border border-border bg-card p-6 sm:p-7 flex flex-col justify-between group hover:border-foreground/20 transition-colors"
             >
               <div>
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center text-foreground group-hover:bg-foreground group-hover:text-background transition-colors">
+                <div className="flex items-center justify-between gap-2 mb-5">
+                  <div className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center text-foreground group-hover:bg-foreground group-hover:text-background transition-colors shrink-0">
                     <Briefcase className="w-5 h-5" />
                   </div>
-                  <span className="text-xs font-mono text-muted-foreground bg-secondary px-2.5 py-1 rounded border border-border text-right max-w-[140px] truncate">
+                  <span className="text-xs font-mono text-muted-foreground bg-secondary px-2.5 py-1 rounded border border-border whitespace-nowrap">
                     {exp.period}
                   </span>
                 </div>
-                <div className="flex items-center justify-between mb-1.5">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    {idx === 0 ? "Pengalaman Magang" : "Pengalaman Proyek"}
-                  </p>
-                </div>
-                <h4 className="text-base font-bold text-foreground mb-1">
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
+                  {exp.type}
+                </p>
+                <h4 className="text-base sm:text-lg font-bold text-foreground mb-1">
                   {exp.title}
                 </h4>
-                <p className="text-xs text-muted-foreground mb-4">
+                <p className="text-xs font-medium text-foreground/80 mb-4">
                   {exp.scope}
                 </p>
-                
+
                 <ul className="space-y-2 text-xs text-muted-foreground">
                   {exp.highlights.map((item, i) => (
                     <li key={i} className="flex items-start gap-2">

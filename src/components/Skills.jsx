@@ -4,21 +4,25 @@ import { motion } from "framer-motion";
 import { skillCategories, additionalExpertise } from "@/data/portfolioData";
 import { fadeUpVariant, staggerContainer } from "@/lib/animations";
 
+const cardVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, staggerChildren: 0.06 },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, x: -10 },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: { type: "spring", stiffness: 300, damping: 24 },
+  },
+};
+
 export default function Skills() {
-  const cardVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { 
-      opacity: 1, 
-      y: 0,
-      transition: { duration: 0.5, staggerChildren: 0.08 }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, x: -10 },
-    visible: { opacity: 1, x: 0, transition: { type: "spring", stiffness: 300, damping: 24 } }
-  };
-
   return (
     <section id="kemampuan" className="py-12 sm:py-24 border-t border-border relative">
       <motion.div
@@ -38,17 +42,16 @@ export default function Skills() {
           </h2>
         </motion.div>
 
-        {/* Categories Grid — single column on mobile, 3 cols on desktop */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-8">
+        {/* Categories Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-8 items-start">
           {skillCategories.map((category) => (
             <motion.div
               key={category.id}
               variants={cardVariants}
-              className="rounded-xl sm:rounded-2xl border border-border bg-card/80 backdrop-blur-sm p-4 sm:p-6 flex flex-col justify-between shadow-sm relative overflow-hidden group"
+              className="rounded-xl sm:rounded-2xl border border-border bg-card/80 backdrop-blur-sm p-5 sm:p-6 flex flex-col justify-start shadow-sm relative overflow-hidden group h-full hover:border-foreground/20 transition-colors"
             >
-              {/* Subtle gradient hover effect */}
               <div className="absolute inset-0 bg-gradient-to-br from-foreground/[0.03] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-              
+
               <div className="relative z-10">
                 <div className="flex items-center justify-between mb-2 sm:mb-3 pb-3 sm:pb-4 border-b border-border/50">
                   <h3 className="text-xs sm:text-sm font-bold text-foreground">
@@ -58,7 +61,7 @@ export default function Skills() {
                     {category.skills.length} tools
                   </span>
                 </div>
-                <p className="text-[11px] sm:text-xs text-muted-foreground mb-4 sm:mb-6 leading-relaxed">
+                <p className="text-[11px] sm:text-xs text-muted-foreground mb-4 sm:mb-5 leading-relaxed">
                   {category.description}
                 </p>
 
@@ -68,17 +71,16 @@ export default function Skills() {
                     <motion.div
                       key={sIdx}
                       variants={itemVariants}
-                      whileHover={{ scale: 1.02, backgroundColor: "hsl(var(--secondary))" }}
-                      whileTap={{ scale: 0.98 }}
-                      className="flex items-center justify-between p-2.5 sm:p-3 rounded-lg sm:rounded-xl bg-secondary/40 border border-border/60 hover:border-foreground/30 transition-all cursor-default"
+                      whileHover={{ scale: 1.015 }}
+                      className="flex items-center justify-between p-2.5 sm:p-3 rounded-lg sm:rounded-xl bg-secondary/40 border border-border/60 hover:border-foreground/30 hover:bg-secondary/70 transition-all cursor-default"
                     >
                       <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-                        <div className="w-4 h-4 sm:w-5 sm:h-5 relative shrink-0 grayscale group-hover:grayscale-0 transition-[filter] duration-300">
+                        <div className="w-5 h-5 relative shrink-0">
                           <Image
                             src={skill.icon}
                             alt={skill.name}
                             fill
-                            className="object-contain"
+                            className={`object-contain ${skill.invertInDark ? "dark:invert" : ""}`}
                             sizes="20px"
                           />
                         </div>
@@ -100,21 +102,21 @@ export default function Skills() {
         {/* Additional Competencies List */}
         <motion.div
           variants={fadeUpVariant}
-          className="rounded-xl sm:rounded-2xl border border-border bg-card/80 backdrop-blur-sm p-4 sm:p-6 md:p-8"
+          className="rounded-xl sm:rounded-2xl border border-border bg-card/80 backdrop-blur-sm p-5 sm:p-6 md:p-8"
         >
           <h4 className="text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-4 sm:mb-5 pb-2 sm:pb-3 border-b border-border/50">
             Metodologi &amp; Standar Pengerjaan
           </h4>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
             {additionalExpertise.map((item, index) => (
-              <motion.div 
-                key={index} 
+              <motion.div
+                key={index}
                 whileHover={{ y: -2 }}
-                className="p-3 sm:p-4 rounded-lg sm:rounded-xl bg-secondary/30 border border-border/50 hover:border-border transition-colors"
+                className="p-3.5 sm:p-4 rounded-lg sm:rounded-xl bg-secondary/30 border border-border/50 hover:border-border transition-colors"
               >
                 <p className="text-[11px] sm:text-xs font-bold text-foreground mb-1 sm:mb-1.5 flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-foreground/40"></span>
-                  {item.name}
+                  <span className="w-1.5 h-1.5 rounded-full bg-foreground/40 shrink-0" />
+                  <span>{item.name}</span>
                 </p>
                 <p className="text-[10px] sm:text-[11px] text-muted-foreground leading-relaxed ml-3.5">
                   {item.desc}
