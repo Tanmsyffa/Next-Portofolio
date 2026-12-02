@@ -179,7 +179,11 @@ export default function ProjectDetailPage({ project, prevProject, nextProject })
               )}
 
               {project.link && project.id !== "personal-portfolio" && (
-                <LiveProjectPreview url={project.link} title={project.title} />
+                <LiveProjectPreview
+                  url={project.link}
+                  title={project.title}
+                  allowEmbed={project.allowEmbed !== false}
+                />
               )}
 
               {project.highlights && project.highlights.length > 0 && (
