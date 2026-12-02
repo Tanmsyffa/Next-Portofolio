@@ -28,6 +28,7 @@ export default function CommandPalette() {
   const [bgPaused, setBgPaused] = useState(false);
   const [bgMode, setBgMode] = useState("terrain");
   const inputRef = useRef(null);
+  const listRef = useRef(null);
   const lastFocusRef = useRef(null);
   const router = useRouter();
   const { resolvedTheme, setTheme } = useTheme();
@@ -305,6 +306,12 @@ export default function CommandPalette() {
     setActiveIndex(0);
   }, [query]);
 
+  useEffect(() => {
+    if (!isOpen || !listRef.current) return;
+    const activeEl = listRef.current.querySelector('[data-active="true"]');
+    activeEl?.scrollIntoView({ block: "nearest" });
+  }, [activeIndex, isOpen]);
+
   const handleKeyDown = (e) => {
     if (e.key === "Escape") {
       e.preventDefault();
@@ -342,7 +349,7 @@ export default function CommandPalette() {
         onKeyDown={handleKeyDown}
         className="w-full max-w-lg rounded-2xl border border-foreground/[0.12] bg-card shadow-2xl overflow-hidden flex flex-col max-h-[75dvh]"
       >
-        <div className="flex items-center gap-3 px-4 border-b border-foreground/[0.08] focus-within:border-foreground/35 transition-colors">
+        <div className="flex items-center gap-3 px-4 py-1 border-b border-foreground/[0.08] bg-foreground/[0.02] focus-within:border-foreground/30 focus-within:bg-foreground/[0.04] transition-colors">
           <Search className="w-4 h-4 text-muted-foreground shrink-0" aria-hidden="true" />
           <label htmlFor="cmd-palette-input" className="sr-only">
             Cari halaman, proyek, atau aksi cepat
@@ -354,19 +361,19 @@ export default function CommandPalette() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Ketik perintah, section, atau nama proyek..."
-            className="w-full h-12 bg-transparent text-sm text-foreground placeholder:text-muted-foreground rounded-md"
+            className="cmd-search-input w-full h-11 bg-transparent text-sm text-foreground placeholder:text-muted-foreground"
           />
           <button
             type="button"
             onClick={() => setIsOpen(false)}
             aria-label="Tutup Command Palette"
-            className="min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] rounded-lg inline-flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-foreground/[0.06] shrink-0"
+            className="min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] rounded-xl inline-flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-foreground/[0.06] shrink-0"
           >
             <X className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="overflow-y-auto overscroll-contain p-2 flex-1">
+        <div ref={listRef} className="overflow-y-auto overscroll-contain p-2 flex-1">
           {filteredItems.length === 0 ? (
             <div className="py-10 px-4 text-center">
               <p className="text-sm font-medium text-foreground mb-1">
@@ -397,6 +404,7 @@ export default function CommandPalette() {
                         <button
                           key={item.id}
                           type="button"
+                          data-active={isActive}
                           onMouseEnter={() => setActiveIndex(item.globalIdx)}
                           onClick={item.action}
                           className={`w-full min-h-[42px] px-3 py-2 rounded-xl flex items-center justify-between gap-3 text-left text-xs sm:text-sm transition-colors ${
@@ -430,8 +438,9 @@ export default function CommandPalette() {
         </div>
 
         <div className="px-4 py-2.5 border-t border-foreground/[0.08] flex items-center justify-between text-[11px] text-muted-foreground">
-          <span>Gunakan panah atas/bawah dan Enter</span>
-          <span>Esc untuk tutup</span>
+          <span className="sm:hidden">Ketuk item untuk membuka</span>
+          <span className="hidden sm:inline">Gunakan panah atas/bawah dan Enter</span>
+          <span className="hidden sm:inline">Esc untuk tutup</span>
         </div>
       </div>
     </div>
