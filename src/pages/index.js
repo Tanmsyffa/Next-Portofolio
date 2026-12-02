@@ -55,7 +55,7 @@ export default function Home() {
       <div className="min-h-screen flex flex-col text-foreground">
         <a
           href="#konten-utama"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2.5 focus:rounded-md focus:bg-foreground focus:text-background focus:text-sm focus:font-semibold"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2.5 focus:rounded-xl focus:bg-foreground focus:text-background focus:text-sm focus:font-medium"
         >
           Lewati ke konten utama
         </a>

@@ -87,17 +87,17 @@ export default function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 bg-background/90 backdrop-blur-md border-b border-border transition-colors">
+      <header className="sticky top-0 z-50 bg-background/85 backdrop-blur-md border-b border-foreground/[0.07] transition-colors">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-3">
           <Link
             href="#beranda"
             onClick={closeMenu}
             className="min-h-[44px] inline-flex items-center group min-w-0"
           >
-            <span className="font-bold text-sm sm:text-base text-foreground tracking-tight group-hover:text-accent transition-colors truncate sm:hidden">
+            <span className="font-semibold text-sm text-foreground tracking-tight group-hover:opacity-75 transition-opacity truncate sm:hidden">
               {personalInfo.brandName}
             </span>
-            <span className="hidden sm:inline font-bold text-base lg:text-lg text-foreground tracking-tight group-hover:text-accent transition-colors">
+            <span className="hidden sm:inline font-semibold text-base text-foreground tracking-tight group-hover:opacity-75 transition-opacity">
               {personalInfo.name}
             </span>
           </Link>
@@ -110,17 +110,17 @@ export default function Header() {
                   key={item.href}
                   href={item.href}
                   aria-current={isActive ? "location" : undefined}
-                  className={`relative px-3 py-2 text-sm rounded-md transition-colors ${
+                  className={`relative px-3.5 py-2 text-sm rounded-xl transition-colors ${
                     isActive
-                      ? "text-foreground font-semibold"
-                      : "text-muted-foreground hover:text-foreground"
+                      ? "text-foreground font-medium"
+                      : "text-muted-foreground hover:text-foreground font-normal"
                   }`}
                 >
                   {item.label}
                   {isActive && (
                     <span
                       aria-hidden="true"
-                      className="absolute inset-x-3 -bottom-[13px] h-0.5 bg-accent"
+                      className="absolute inset-x-3.5 -bottom-[13px] h-px bg-foreground"
                     />
                   )}
                 </Link>
@@ -132,7 +132,7 @@ export default function Header() {
             <button
               type="button"
               onClick={toggleTheme}
-              className="min-w-[44px] min-h-[44px] sm:min-w-[38px] sm:min-h-[38px] rounded-md flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-secondary active:scale-[0.97] border border-border transition-all"
+              className="min-w-[44px] min-h-[44px] sm:min-w-[38px] sm:min-h-[38px] rounded-xl flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-foreground/[0.06] active:scale-[0.97] border border-foreground/[0.08] transition-all"
               aria-label={
                 mounted
                   ? resolvedTheme === "dark"
@@ -154,7 +154,7 @@ export default function Header() {
 
             <Link
               href="#kontak"
-              className="hidden md:inline-flex items-center justify-center min-h-[38px] px-3.5 rounded-md text-xs font-semibold bg-foreground text-background hover:opacity-90 active:scale-[0.98] transition-all"
+              className="hidden md:inline-flex items-center justify-center min-h-[38px] px-4 rounded-xl text-xs font-medium bg-foreground text-background hover:opacity-90 active:scale-[0.98] transition-all"
             >
               Kontak
             </Link>
@@ -166,7 +166,7 @@ export default function Header() {
               aria-expanded={isMenuOpen}
               aria-controls="mobile-nav-drawer"
               aria-label={isMenuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
-              className="md:hidden min-h-[44px] px-3 rounded-md inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-foreground bg-card/80 hover:bg-secondary active:scale-[0.97] border border-border transition-all"
+              className="md:hidden min-h-[44px] px-3.5 rounded-xl inline-flex items-center justify-center gap-1.5 text-xs font-medium text-foreground bg-card/70 hover:bg-foreground/[0.06] active:scale-[0.97] border border-foreground/[0.08] transition-all"
             >
               {isMenuOpen ? (
                 <>
@@ -192,7 +192,10 @@ export default function Header() {
           aria-label="Menu navigasi seluler"
           className="fixed inset-0 top-14 z-40 md:hidden bg-background/95 backdrop-blur-md flex flex-col justify-between pt-8 pb-[max(2rem,env(safe-area-inset-bottom))] px-5 overflow-y-auto"
         >
-          <nav className="flex flex-col divide-y divide-border border-t border-b border-border" aria-label="Navigasi seluler">
+          <nav
+            className="flex flex-col divide-y divide-foreground/[0.07] border-t border-b border-foreground/[0.07]"
+            aria-label="Navigasi seluler"
+          >
             {navItems.map((item, idx) => {
               const isActive = activeSection === item.href.substring(1);
               return (
@@ -200,14 +203,14 @@ export default function Header() {
                   key={item.href}
                   href={item.href}
                   onClick={closeMenu}
-                  className={`min-h-[56px] flex items-center justify-between py-3 text-xl font-bold transition-colors ${
+                  className={`min-h-[56px] flex items-center justify-between py-3 text-xl font-semibold tracking-tight transition-opacity ${
                     isActive
-                      ? "text-accent"
-                      : "text-foreground hover:text-accent"
+                      ? "text-foreground"
+                      : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   <span>{item.label}</span>
-                  <span className="font-mono text-xs text-muted-foreground">
+                  <span className="text-xs font-medium tabular-nums text-muted-foreground">
                     {String(idx + 1).padStart(2, "0")}
                   </span>
                 </Link>
@@ -216,13 +219,13 @@ export default function Header() {
           </nav>
 
           <div className="flex flex-col gap-3 pt-6">
-            <p className="text-xs font-mono text-muted-foreground break-all">
+            <p className="text-xs text-muted-foreground break-all">
               {personalInfo.contact.email}
             </p>
             <Link
               href="#kontak"
               onClick={closeMenu}
-              className="min-h-[48px] inline-flex items-center justify-center rounded-md bg-foreground text-background font-semibold text-sm hover:opacity-90 active:scale-[0.98] transition-all"
+              className="min-h-[48px] inline-flex items-center justify-center rounded-xl bg-foreground text-background font-medium text-sm hover:opacity-90 active:scale-[0.98] transition-all"
             >
               Hubungi Sekarang
             </Link>

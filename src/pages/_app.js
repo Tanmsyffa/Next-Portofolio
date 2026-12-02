@@ -1,6 +1,6 @@
 import dynamic from "next/dynamic";
 import { ThemeProvider } from "next-themes";
-import { Outfit, JetBrains_Mono } from "next/font/google";
+import { Outfit } from "next/font/google";
 import SmoothScroll from "../components/SmoothScroll";
 import "../styles/globals.css";
 
@@ -14,12 +14,6 @@ const outfit = Outfit({
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  display: "swap",
-});
-
 function MyApp({ Component, pageProps }) {
   return (
     <ThemeProvider
@@ -30,7 +24,7 @@ function MyApp({ Component, pageProps }) {
     >
       <SmoothScroll>
         <div
-          className={`${outfit.variable} ${jetbrainsMono.variable} font-sans min-h-screen bg-background text-foreground selection:bg-accent/25 selection:text-foreground relative`}
+          className={`${outfit.variable} font-sans min-h-screen bg-background text-foreground selection:bg-foreground/15 selection:text-foreground relative`}
         >
           <ThreeBackground />
           <div className="relative z-10">

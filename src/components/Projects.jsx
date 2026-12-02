@@ -50,7 +50,7 @@ export default function Projects() {
     <section
       id="proyek"
       ref={sectionRef}
-      className="py-12 sm:py-20 lg:py-24 border-t border-border"
+      className="py-12 sm:py-20 lg:py-24 border-t border-foreground/[0.07]"
     >
       <motion.div
         className="max-w-5xl mx-auto"
@@ -65,10 +65,10 @@ export default function Projects() {
           className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-6 sm:mb-8"
         >
           <div>
-            <p className="text-xs font-mono text-accent mb-2">
-              02 / Proyek Pilihan
+            <p className="text-xs font-medium tracking-wide text-muted-foreground mb-2">
+              Proyek Pilihan
             </p>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
               Koleksi aplikasi &amp; sistem
             </h2>
           </div>
@@ -87,14 +87,14 @@ export default function Projects() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => handleCategoryChange(cat)}
-                  className={`min-h-[44px] px-3.5 rounded-md text-xs font-medium whitespace-nowrap border transition-colors shrink-0 ${
+                  className={`min-h-[44px] sm:min-h-[38px] px-3.5 rounded-xl text-xs font-medium whitespace-nowrap border transition-all shrink-0 ${
                     isSelected
-                      ? "bg-foreground text-background border-foreground font-semibold"
-                      : "bg-card/60 text-muted-foreground border-border hover:text-foreground hover:border-foreground/30 active:scale-[0.98]"
+                      ? "bg-foreground text-background border-foreground"
+                      : "bg-card/55 text-muted-foreground border-foreground/[0.08] hover:text-foreground hover:border-foreground/20 active:scale-[0.98]"
                   }`}
                 >
                   {cat}
-                  <span className="font-mono opacity-75 ml-1.5">{getCategoryCount(cat)}</span>
+                  <span className="tabular-nums opacity-70 ml-1.5">{getCategoryCount(cat)}</span>
                 </button>
               );
             })}
@@ -102,7 +102,7 @@ export default function Projects() {
         </motion.div>
 
         {/* Count Summary */}
-        <div className="flex items-center justify-between text-xs text-muted-foreground font-mono mb-5">
+        <div className="flex items-center justify-between text-xs text-muted-foreground tabular-nums mb-5">
           <span>
             Menampilkan {filteredProjects.length > 0 ? startIndex + 1 : 0}-{endIndex} dari{" "}
             {filteredProjects.length} proyek
@@ -116,8 +116,8 @@ export default function Projects() {
 
         {/* Projects Spatial Grid */}
         {paginatedProjects.length === 0 ? (
-          <div className="border border-border bg-card/70 p-8 text-center">
-            <p className="text-sm font-semibold text-foreground mb-1">
+          <div className="spatial-panel rounded-2xl p-8 text-center">
+            <p className="text-sm font-medium text-foreground mb-1">
               Belum ada proyek pada kategori {activeCategory}.
             </p>
             <p className="text-xs text-muted-foreground mb-4">
@@ -126,7 +126,7 @@ export default function Projects() {
             <button
               type="button"
               onClick={() => handleCategoryChange("Semua")}
-              className="min-h-[44px] px-4 rounded-md bg-foreground text-background text-xs font-semibold hover:opacity-90 transition-opacity"
+              className="min-h-[44px] px-4 rounded-xl bg-foreground text-background text-xs font-medium hover:opacity-90 transition-opacity"
             >
               Tampilkan Semua Proyek
             </button>
@@ -142,29 +142,31 @@ export default function Projects() {
                 <article
                   key={project.id}
                   onMouseMove={handleSpatialPointerMove}
-                  className={`spatial-panel rounded-lg border p-5 sm:p-6 flex flex-col justify-between hover:border-foreground/35 active:border-foreground/40 group ${
+                  className={`spatial-panel rounded-2xl p-5 sm:p-6 flex flex-col justify-between group ${
                     project.featured
-                      ? "border-border border-t-2 border-t-accent/80"
-                      : "border-border"
+                      ? "dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.14)]"
+                      : ""
                   }`}
                 >
                   <div className="relative z-10">
-                    <div className="flex items-center justify-between gap-2 mb-3 text-xs text-muted-foreground">
+                    <div className="flex items-center justify-between gap-2 mb-3.5 text-xs text-muted-foreground">
                       <div className="flex items-center gap-2 min-w-0">
-                        <span className="font-mono text-[11px] text-accent">{globalIndex}</span>
-                        <span className="font-mono text-[11px] px-2 py-0.5 rounded-sm bg-secondary/90 border border-border text-foreground font-medium">
+                        <span className="tabular-nums font-medium text-muted-foreground">
+                          {globalIndex}
+                        </span>
+                        <span className="text-[11px] px-2.5 py-0.5 rounded-lg bg-foreground/[0.06] text-foreground font-medium">
                           {project.category}
                         </span>
                         {project.featured && (
-                          <span className="font-mono text-[11px] text-accent font-medium">
+                          <span className="text-[11px] font-medium text-foreground/75">
                             Pilihan
                           </span>
                         )}
                       </div>
-                      <span className="font-mono text-[11px] shrink-0">{project.year}</span>
+                      <span className="tabular-nums shrink-0">{project.year}</span>
                     </div>
 
-                    <h3 className="text-base sm:text-lg font-bold text-foreground mb-2 leading-snug">
+                    <h3 className="text-base sm:text-lg font-semibold tracking-tight text-foreground mb-2 leading-snug">
                       {project.title}
                     </h3>
                     <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-5">
@@ -173,11 +175,11 @@ export default function Projects() {
                   </div>
 
                   <div className="relative z-10">
-                    <div className="flex flex-wrap gap-1.5 mb-4 pt-3.5 border-t border-border/80">
+                    <div className="flex flex-wrap gap-1.5 mb-4 pt-4 border-t border-foreground/[0.07]">
                       {project.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="text-[11px] font-mono text-muted-foreground bg-secondary/70 px-2 py-0.5 rounded-sm border border-border/80"
+                          className="text-[11px] font-medium text-muted-foreground bg-foreground/[0.04] px-2.5 py-0.5 rounded-lg border border-foreground/[0.07]"
                         >
                           {tag}
                         </span>
@@ -190,7 +192,7 @@ export default function Projects() {
                           href={project.link}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-1.5 px-3.5 rounded-md bg-foreground text-background text-xs font-semibold hover:opacity-90 active:scale-[0.98] transition-all"
+                          className="min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-1.5 px-3.5 rounded-xl bg-foreground text-background text-xs font-medium hover:opacity-90 active:scale-[0.98] transition-all"
                         >
                           <span>Live Demo</span>
                           <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -202,10 +204,10 @@ export default function Projects() {
                           href={project.github}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className={`min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-1.5 px-3.5 rounded-md text-xs font-semibold transition-colors active:scale-[0.98] ${
+                          className={`min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-1.5 px-3.5 rounded-xl text-xs font-medium transition-all active:scale-[0.98] ${
                             project.link
-                              ? "border border-border text-foreground hover:bg-secondary"
-                              : "bg-secondary text-foreground border border-border hover:bg-foreground hover:text-background"
+                              ? "border border-foreground/[0.1] text-foreground hover:bg-foreground/[0.06]"
+                              : "bg-foreground/[0.07] text-foreground border border-foreground/[0.09] hover:bg-foreground hover:text-background"
                           }`}
                         >
                           <Github className="w-3.5 h-3.5" aria-hidden="true" />
@@ -214,7 +216,7 @@ export default function Projects() {
                       )}
 
                       {!project.link && !project.github && (
-                        <span className="min-h-[38px] inline-flex items-center gap-1.5 px-3 rounded-md bg-secondary/70 border border-border text-[11px] font-mono text-muted-foreground">
+                        <span className="min-h-[38px] inline-flex items-center gap-1.5 px-3 rounded-xl bg-foreground/[0.04] border border-foreground/[0.07] text-xs font-medium text-muted-foreground">
                           <Lock className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>{project.isPrivate ? "Proyek Internal" : "Repositori Privat"}</span>
                         </span>
@@ -231,14 +233,14 @@ export default function Projects() {
         {totalPages > 1 && (
           <nav
             aria-label="Navigasi halaman proyek"
-            className="flex items-center justify-between sm:justify-center gap-2 sm:gap-3 mt-8 pt-6 border-t border-border"
+            className="flex items-center justify-between sm:justify-center gap-2 sm:gap-3 mt-8 pt-6 border-t border-foreground/[0.07]"
           >
             <button
               type="button"
               onClick={() => handlePageChange(Math.max(1, currentPage - 1))}
               disabled={currentPage === 1}
               aria-label="Halaman sebelumnya"
-              className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 sm:px-4 rounded-md text-xs font-medium border border-border bg-card/80 text-foreground hover:bg-secondary active:scale-[0.98] transition-all disabled:opacity-35"
+              className="min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-1.5 px-3.5 sm:px-4 rounded-xl text-xs font-medium border border-foreground/[0.08] bg-card/60 text-foreground hover:bg-foreground/[0.06] active:scale-[0.98] transition-all disabled:opacity-35"
             >
               <ChevronLeft className="w-4 h-4" aria-hidden="true" />
               <span className="hidden sm:inline">Sebelumnya</span>
@@ -252,10 +254,10 @@ export default function Projects() {
                   onClick={() => handlePageChange(page)}
                   aria-label={`Halaman ${page}`}
                   aria-current={currentPage === page ? "page" : undefined}
-                  className={`min-w-[44px] min-h-[44px] sm:min-w-[38px] sm:min-h-[38px] rounded-md text-xs font-mono font-semibold transition-colors ${
+                  className={`min-w-[44px] min-h-[44px] sm:min-w-[38px] sm:min-h-[38px] rounded-xl text-xs font-medium tabular-nums transition-all ${
                     currentPage === page
                       ? "bg-foreground text-background"
-                      : "text-muted-foreground hover:bg-secondary border border-border bg-card/60"
+                      : "text-muted-foreground hover:text-foreground hover:bg-foreground/[0.06] border border-foreground/[0.08] bg-card/50"
                   }`}
                 >
                   {page}
@@ -268,7 +270,7 @@ export default function Projects() {
               onClick={() => handlePageChange(Math.min(totalPages, currentPage + 1))}
               disabled={currentPage === totalPages}
               aria-label="Halaman selanjutnya"
-              className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 sm:px-4 rounded-md text-xs font-medium border border-border bg-card/80 text-foreground hover:bg-secondary active:scale-[0.98] transition-all disabled:opacity-35"
+              className="min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-1.5 px-3.5 sm:px-4 rounded-xl text-xs font-medium border border-foreground/[0.08] bg-card/60 text-foreground hover:bg-foreground/[0.06] active:scale-[0.98] transition-all disabled:opacity-35"
             >
               <span className="hidden sm:inline">Selanjutnya</span>
               <ChevronRight className="w-4 h-4" aria-hidden="true" />

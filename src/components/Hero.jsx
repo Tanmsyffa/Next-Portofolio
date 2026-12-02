@@ -43,7 +43,7 @@ export default function Hero() {
   const linkedinSocial = personalInfo.socials.find((s) => s.id === "linkedin");
 
   return (
-    <section id="beranda" className="pt-5 pb-12 sm:pt-12 sm:pb-20 lg:pt-14 lg:pb-24">
+    <section id="beranda" className="pt-5 pb-12 sm:pt-12 sm:pb-20 lg:pt-16 lg:pb-24">
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
         {/* Left Column: Core Narrative & Actions */}
         <motion.div
@@ -56,19 +56,22 @@ export default function Hero() {
             variants={fadeUpVariant}
             className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-muted-foreground mb-3 sm:mb-4"
           >
-            <span className="font-mono font-medium text-foreground">
+            <span className="font-medium text-foreground">
               {personalInfo.role}
             </span>
-            <span aria-hidden="true" className="text-border">/</span>
-            <span className="inline-flex items-center gap-1.5 font-mono text-[11px]">
-              <span className="w-2 h-2 rounded-full bg-emerald-600 dark:bg-emerald-400 shrink-0" aria-hidden="true" />
+            <span aria-hidden="true" className="text-foreground/20">/</span>
+            <span className="inline-flex items-center gap-1.5 font-medium">
+              <span
+                className="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400 shrink-0"
+                aria-hidden="true"
+              />
               <span>{personalInfo.status}</span>
             </span>
           </motion.div>
 
           <motion.h1
             variants={fadeUpVariant}
-            className="text-[clamp(1.65rem,4.6vw,3rem)] font-bold tracking-tight text-foreground leading-[1.12] mb-4 sm:mb-5"
+            className="text-[clamp(1.75rem,4.5vw,3rem)] font-semibold tracking-[-0.025em] text-foreground leading-[1.12] mb-4 sm:mb-5"
           >
             Membangun aplikasi web dan mobile yang fungsional, terstruktur, dan andal.
           </motion.h1>
@@ -77,7 +80,7 @@ export default function Hero() {
             variants={fadeUpVariant}
             className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl mb-6 sm:mb-8"
           >
-            Halo, saya <span className="font-semibold text-foreground">{personalInfo.name}</span>.
+            Halo, saya <span className="font-medium text-foreground">{personalInfo.name}</span>.
             Mahasiswa {education.degree.replace("S1 ", "")} di {education.institution} yang berfokus
             pada pengembangan web full-stack dan aplikasi mobile Android.
           </motion.p>
@@ -88,7 +91,7 @@ export default function Hero() {
           >
             <Link
               href="#proyek"
-              className="min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 rounded-md bg-foreground text-background text-sm font-semibold hover:opacity-90 active:scale-[0.98] transition-all"
+              className="min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 rounded-xl bg-foreground text-background text-sm font-medium hover:opacity-90 active:scale-[0.98] transition-all"
             >
               <span>Lihat Proyek</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -96,7 +99,7 @@ export default function Hero() {
 
             <Link
               href="#kontak"
-              className="min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center px-5 rounded-md border border-border bg-card/70 text-foreground text-sm font-medium hover:bg-secondary active:scale-[0.98] transition-all"
+              className="min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center px-5 rounded-xl border border-foreground/[0.1] bg-card/60 text-foreground text-sm font-medium hover:bg-foreground/[0.06] hover:border-foreground/20 active:scale-[0.98] transition-all"
             >
               <span>Hubungi Saya</span>
             </Link>
@@ -104,7 +107,7 @@ export default function Hero() {
 
           <motion.div
             variants={fadeUpVariant}
-            className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground pt-4 border-t border-border w-full"
+            className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs font-medium text-muted-foreground pt-4 border-t border-foreground/[0.07] w-full"
           >
             {githubSocial && (
               <a
@@ -138,7 +141,7 @@ export default function Hero() {
           </motion.div>
         </motion.div>
 
-        {/* Right Column: Spatial Portrait Frame (compact horizontal on mobile, 3D tilt on desktop) */}
+        {/* Right Column: Spatial Portrait Card (compact horizontal on mobile, 3D tilt on desktop) */}
         <motion.div
           className="md:col-span-5 flex justify-start md:justify-end order-1 md:order-2 w-full"
           initial={{ opacity: 0, scale: 0.97 }}
@@ -147,7 +150,7 @@ export default function Hero() {
           style={enableTilt ? { perspective: 1000 } : undefined}
         >
           <motion.div
-            className="relative w-full md:max-w-[300px] rounded-lg border border-border bg-card/80 p-3 flex flex-row md:flex-col items-center md:items-stretch gap-3.5 md:gap-0"
+            className="spatial-panel relative w-full md:max-w-[300px] rounded-2xl p-3 flex flex-row md:flex-col items-center md:items-stretch gap-3.5 md:gap-0"
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
             style={
@@ -160,22 +163,9 @@ export default function Hero() {
                 : undefined
             }
           >
-            <span
-              aria-hidden="true"
-              className="hidden md:block absolute -top-2 -left-2 font-mono text-[10px] leading-none text-accent select-none"
-            >
-              +
-            </span>
-            <span
-              aria-hidden="true"
-              className="hidden md:block absolute -bottom-2 -right-2 font-mono text-[10px] leading-none text-accent select-none"
-            >
-              +
-            </span>
-
             <div
-              className="relative w-20 h-24 sm:w-24 sm:h-28 md:w-full md:h-auto md:aspect-[4/5] rounded-md overflow-hidden bg-secondary shrink-0"
-              style={enableTilt ? { transform: "translateZ(24px)" } : undefined}
+              className="relative w-20 h-24 sm:w-24 sm:h-28 md:w-full md:h-auto md:aspect-[4/5] rounded-xl overflow-hidden bg-secondary shrink-0"
+              style={enableTilt ? { transform: "translateZ(20px)" } : undefined}
             >
               <Image
                 src={personalInfo.profileImage}
@@ -189,18 +179,18 @@ export default function Hero() {
             </div>
 
             <div
-              className="flex-1 min-w-0 md:pt-3 md:px-1"
-              style={enableTilt ? { transform: "translateZ(32px)" } : undefined}
+              className="flex-1 min-w-0 md:pt-3.5 md:px-1"
+              style={enableTilt ? { transform: "translateZ(28px)" } : undefined}
             >
-              <p className="font-bold text-sm sm:text-base md:text-sm text-foreground truncate">
+              <p className="font-semibold text-sm sm:text-base md:text-sm text-foreground tracking-tight truncate">
                 {personalInfo.name}
               </p>
               <p className="text-xs text-muted-foreground mb-2.5">
                 {personalInfo.role}
               </p>
-              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 pt-2 border-t border-border text-[11px] font-mono text-muted-foreground">
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 pt-2.5 border-t border-foreground/[0.07] text-xs text-muted-foreground">
                 <span className="inline-flex items-center gap-1">
-                  <MapPin className="w-3 h-3 text-accent shrink-0" aria-hidden="true" />
+                  <MapPin className="w-3 h-3 shrink-0" aria-hidden="true" />
                   <span>{personalInfo.contact.location}</span>
                 </span>
                 <span>{education.shortInstitution}</span>
