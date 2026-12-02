@@ -4,7 +4,8 @@ export default function Document() {
   return (
     <Html lang="id" suppressHydrationWarning>
       <Head>
-        <meta name="theme-color" content="#090a0f" />
+        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#09090b" />
+        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafafa" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="alternate icon" href="/favicon.ico" />
       </Head>

@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useTheme } from "next-themes";
-import { Moon, Sun, Menu, X, ArrowUpRight } from "lucide-react";
+import { Moon, Sun, Menu, X } from "lucide-react";
 import { personalInfo } from "@/data/portfolioData";
 
 const navItems = [
@@ -15,6 +15,7 @@ export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [activeSection, setActiveSection] = useState("");
+  const menuButtonRef = useRef(null);
   const { resolvedTheme, setTheme } = useTheme();
 
   useEffect(() => {
@@ -47,7 +48,10 @@ export default function Header() {
     };
 
     const handleKeyDown = (e) => {
-      if (e.key === "Escape") setIsMenuOpen(false);
+      if (e.key === "Escape") {
+        setIsMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -77,109 +81,150 @@ export default function Header() {
     setTheme(resolvedTheme === "dark" ? "light" : "dark");
   };
 
+  const closeMenu = () => {
+    setIsMenuOpen(false);
+  };
+
   return (
     <>
       <header className="sticky top-0 z-50 bg-background/90 backdrop-blur-md border-b border-border transition-colors">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          {/* Brand */}
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-3">
           <Link
             href="#beranda"
-            className="flex items-center gap-2 group cursor-pointer"
+            onClick={closeMenu}
+            className="min-h-[44px] inline-flex items-center group min-w-0"
           >
-            <span className="font-bold text-base sm:text-lg text-foreground tracking-tight group-hover:text-muted-foreground transition-colors">
+            <span className="font-bold text-sm sm:text-base text-foreground tracking-tight group-hover:text-accent transition-colors truncate sm:hidden">
+              {personalInfo.brandName}
+            </span>
+            <span className="hidden sm:inline font-bold text-base lg:text-lg text-foreground tracking-tight group-hover:text-accent transition-colors">
               {personalInfo.name}
             </span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-6" aria-label="Navigasi utama">
+          <nav className="hidden md:flex items-center gap-1" aria-label="Navigasi utama">
             {navItems.map((item) => {
               const isActive = activeSection === item.href.substring(1);
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`text-sm transition-colors ${
+                  aria-current={isActive ? "location" : undefined}
+                  className={`relative px-3 py-2 text-sm rounded-md transition-colors ${
                     isActive
                       ? "text-foreground font-semibold"
                       : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   {item.label}
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-3 -bottom-[13px] h-0.5 bg-accent"
+                    />
+                  )}
                 </Link>
               );
             })}
           </nav>
 
-          {/* Right Action: Theme Switcher + Contact */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={toggleTheme}
-              className="w-9 h-9 rounded-lg flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-secondary border border-border/60 transition-colors"
-              aria-label="Ganti Tema"
+              className="min-w-[44px] min-h-[44px] sm:min-w-[38px] sm:min-h-[38px] rounded-md flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-secondary active:scale-[0.97] border border-border transition-all"
+              aria-label={
+                mounted
+                  ? resolvedTheme === "dark"
+                    ? "Ganti ke mode terang"
+                    : "Ganti ke mode gelap"
+                  : "Ganti tema"
+              }
             >
               {mounted ? (
                 resolvedTheme === "dark" ? (
-                  <Sun className="w-4 h-4" />
+                  <Sun className="w-4 h-4" aria-hidden="true" />
                 ) : (
-                  <Moon className="w-4 h-4" />
+                  <Moon className="w-4 h-4" aria-hidden="true" />
                 )
               ) : (
-                <Moon className="w-4 h-4" />
+                <Moon className="w-4 h-4" aria-hidden="true" />
               )}
             </button>
 
             <Link
               href="#kontak"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium bg-foreground text-background hover:opacity-90 transition-opacity"
+              className="hidden md:inline-flex items-center justify-center min-h-[38px] px-3.5 rounded-md text-xs font-semibold bg-foreground text-background hover:opacity-90 active:scale-[0.98] transition-all"
             >
-              <span>Kontak</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              Kontak
             </Link>
 
-            {/* Mobile Menu Button */}
             <button
+              ref={menuButtonRef}
               type="button"
               onClick={() => setIsMenuOpen((prev) => !prev)}
               aria-expanded={isMenuOpen}
-              className="md:hidden w-9 h-9 rounded-lg flex items-center justify-center text-foreground hover:bg-secondary border border-border/60 transition-colors"
-              aria-label={isMenuOpen ? "Tutup menu" : "Buka menu"}
+              aria-controls="mobile-nav-drawer"
+              aria-label={isMenuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
+              className="md:hidden min-h-[44px] px-3 rounded-md inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-foreground bg-card/80 hover:bg-secondary active:scale-[0.97] border border-border transition-all"
             >
-              {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {isMenuOpen ? (
+                <>
+                  <X className="w-4 h-4" aria-hidden="true" />
+                  <span>Tutup</span>
+                </>
+              ) : (
+                <>
+                  <Menu className="w-4 h-4" aria-hidden="true" />
+                  <span>Menu</span>
+                </>
+              )}
             </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile Drawer */}
       {isMenuOpen && (
-        <div className="fixed inset-0 z-40 md:hidden bg-background/95 backdrop-blur-md flex flex-col justify-between pt-24 pb-12 px-6">
-          <nav className="flex flex-col gap-4" aria-label="Navigasi seluler">
-            <span className="text-xs uppercase tracking-widest text-muted-foreground font-mono mb-2">
-              Navigasi
-            </span>
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setIsMenuOpen(false)}
-                className="text-2xl font-bold text-foreground hover:text-muted-foreground transition-colors py-2 border-b border-border/40"
-              >
-                {item.label}
-              </Link>
-            ))}
+        <div
+          id="mobile-nav-drawer"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu navigasi seluler"
+          className="fixed inset-0 top-14 z-40 md:hidden bg-background/95 backdrop-blur-md flex flex-col justify-between pt-8 pb-[max(2rem,env(safe-area-inset-bottom))] px-5 overflow-y-auto"
+        >
+          <nav className="flex flex-col divide-y divide-border border-t border-b border-border" aria-label="Navigasi seluler">
+            {navItems.map((item, idx) => {
+              const isActive = activeSection === item.href.substring(1);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={closeMenu}
+                  className={`min-h-[56px] flex items-center justify-between py-3 text-xl font-bold transition-colors ${
+                    isActive
+                      ? "text-accent"
+                      : "text-foreground hover:text-accent"
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  <span className="font-mono text-xs text-muted-foreground">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                </Link>
+              );
+            })}
           </nav>
 
-          <div className="flex flex-col gap-3 pt-6 border-t border-border">
-            <p className="text-xs text-muted-foreground">{personalInfo.contact.email}</p>
+          <div className="flex flex-col gap-3 pt-6">
+            <p className="text-xs font-mono text-muted-foreground break-all">
+              {personalInfo.contact.email}
+            </p>
             <Link
               href="#kontak"
-              onClick={() => setIsMenuOpen(false)}
-              className="inline-flex items-center justify-center gap-2 py-3 rounded-lg bg-foreground text-background font-semibold text-sm"
+              onClick={closeMenu}
+              className="min-h-[48px] inline-flex items-center justify-center rounded-md bg-foreground text-background font-semibold text-sm hover:opacity-90 active:scale-[0.98] transition-all"
             >
-              <span>Hubungi Sekarang</span>
-              <ArrowUpRight className="w-4 h-4" />
+              Hubungi Sekarang
             </Link>
           </div>
         </div>

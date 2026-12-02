@@ -8,13 +8,13 @@ export default function SmoothScroll({ children }) {
 
     const lenis = new Lenis({
       autoRaf: true,
-      duration: 1.2,
+      duration: 1.1,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: "vertical",
       gestureOrientation: "vertical",
       smoothWheel: true,
       wheelMultiplier: 0.9,
-      touchMultiplier: 1.4,
+      touchMultiplier: 1.35,
       infinite: false,
     });
 
@@ -27,9 +27,13 @@ export default function SmoothScroll({ children }) {
         const targetElement = document.querySelector(href);
         if (targetElement) {
           e.preventDefault();
+          // Ensure scrolling works even if triggered while the mobile drawer had paused Lenis.
+          document.body.style.overflow = "";
+          lenis.start();
           lenis.scrollTo(targetElement, {
-            offset: -76,
-            duration: 1.2,
+            offset: -72,
+            duration: 1.1,
+            force: true,
             easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
           });
         }
