@@ -1,6 +1,6 @@
 import React from "react";
 import { GraduationCap, Briefcase, Award, ArrowUpRight } from "lucide-react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { personalInfo, education, experiences, certifications } from "@/data/portfolioData";
 import { fadeUpVariant, staggerContainer, handleSpatialPointerMove } from "@/lib/animations";
 
@@ -13,25 +13,25 @@ const corePrinciples = [
 export default function About() {
   return (
     <section id="tentang" className="py-12 sm:py-20 lg:py-24 border-t border-foreground/[0.07]">
-      <motion.div
+      <m.div
         className="max-w-5xl mx-auto"
         variants={staggerContainer(0.08, 0.04)}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-60px" }}
       >
-        <motion.div variants={fadeUpVariant} className="mb-8 sm:mb-12">
+        <m.div variants={fadeUpVariant} className="mb-8 sm:mb-12">
           <p className="text-xs font-medium tracking-wide text-muted-foreground mb-2">
             Tentang Saya
           </p>
           <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
             Latar belakang &amp; prinsip kerja
           </h2>
-        </motion.div>
+        </m.div>
 
         {/* Row 1: Editorial Bio + Education Spatial Card */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start mb-10 sm:mb-14">
-          <motion.div variants={fadeUpVariant} className="lg:col-span-7 flex flex-col justify-between">
+          <m.div variants={fadeUpVariant} className="lg:col-span-7 flex flex-col justify-between">
             <h3 className="text-lg sm:text-xl font-semibold tracking-tight text-foreground mb-3 leading-snug">
               Fokus pada kode yang bersih, terukur, dan siap dipakai di produksi.
             </h3>
@@ -54,9 +54,9 @@ export default function About() {
                 </div>
               ))}
             </div>
-          </motion.div>
+          </m.div>
 
-          <motion.div
+          <m.div
             variants={fadeUpVariant}
             onMouseMove={handleSpatialPointerMove}
             className="spatial-panel lg:col-span-5 rounded-2xl p-5 sm:p-6"
@@ -82,7 +82,7 @@ export default function About() {
                 {education.description}
               </p>
             </div>
-          </motion.div>
+          </m.div>
         </div>
 
         {/* Row 2: Experience Spatial Cards */}
@@ -98,7 +98,7 @@ export default function About() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
             {experiences.map((exp, idx) => (
-              <motion.article
+              <m.article
                 key={exp.title}
                 variants={fadeUpVariant}
                 onMouseMove={handleSpatialPointerMove}
@@ -142,7 +142,7 @@ export default function About() {
                     ))}
                   </ul>
                 </div>
-              </motion.article>
+              </m.article>
             ))}
           </div>
         </div>
@@ -189,7 +189,7 @@ export default function About() {
             </div>
           </div>
         )}
-      </motion.div>
+      </m.div>
     </section>
   );
 }

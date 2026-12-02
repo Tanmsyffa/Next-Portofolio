@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { m, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { ArrowRight, Mail, Github, Linkedin, MapPin, FileText } from "lucide-react";
 import { personalInfo, education } from "@/data/portfolioData";
 import { fadeUpVariant, staggerContainer } from "@/lib/animations";
@@ -46,13 +46,13 @@ export default function Hero() {
     <section id="beranda" className="pt-5 pb-12 sm:pt-12 sm:pb-20 lg:pt-16 lg:pb-24">
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
         {/* Left Column: Core Narrative & Actions */}
-        <motion.div
+        <m.div
           className="md:col-span-7 flex flex-col items-start order-2 md:order-1"
           variants={staggerContainer(0.07, 0.04)}
           initial="hidden"
           animate="visible"
         >
-          <motion.div
+          <m.div
             variants={fadeUpVariant}
             className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-muted-foreground mb-3 sm:mb-4"
           >
@@ -67,25 +67,25 @@ export default function Hero() {
               />
               <span>{personalInfo.status}</span>
             </span>
-          </motion.div>
+          </m.div>
 
-          <motion.h1
+          <m.h1
             variants={fadeUpVariant}
             className="text-[clamp(1.75rem,4.5vw,3rem)] font-semibold tracking-[-0.025em] text-foreground leading-[1.12] mb-4 sm:mb-5"
           >
             Membangun aplikasi web dan mobile yang fungsional, terstruktur, dan andal.
-          </motion.h1>
+          </m.h1>
 
-          <motion.p
+          <m.p
             variants={fadeUpVariant}
             className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl mb-6 sm:mb-8"
           >
             Halo, saya <span className="font-medium text-foreground">{personalInfo.name}</span>.
             Mahasiswa {education.degree.replace("S1 ", "")} di {education.institution} yang berfokus
             pada pengembangan web full-stack dan aplikasi mobile Android.
-          </motion.p>
+          </m.p>
 
-          <motion.div
+          <m.div
             variants={fadeUpVariant}
             className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 mb-6 sm:mb-8 w-full sm:w-auto"
           >
@@ -111,9 +111,9 @@ export default function Hero() {
               <FileText className="w-4 h-4" aria-hidden="true" />
               <span>Lihat CV</span>
             </Link>
-          </motion.div>
+          </m.div>
 
-          <motion.div
+          <m.div
             variants={fadeUpVariant}
             className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs font-medium text-muted-foreground pt-4 border-t border-foreground/[0.07] w-full"
           >
@@ -146,18 +146,18 @@ export default function Hero() {
               <Mail className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span className="truncate">{personalInfo.contact.email}</span>
             </a>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
 
         {/* Right Column: Spatial Portrait Card (compact horizontal on mobile, 3D tilt on desktop) */}
-        <motion.div
+        <m.div
           className="md:col-span-5 flex justify-start md:justify-end order-1 md:order-2 w-full"
           initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.45, ease: "easeOut" }}
           style={enableTilt ? { perspective: 1000 } : undefined}
         >
-          <motion.div
+          <m.div
             className="spatial-panel relative w-full md:max-w-[300px] rounded-2xl p-3 flex flex-row md:flex-col items-center md:items-stretch gap-3.5 md:gap-0"
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
@@ -204,8 +204,8 @@ export default function Hero() {
                 <span>{education.shortInstitution}</span>
               </div>
             </div>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       </div>
     </section>
   );

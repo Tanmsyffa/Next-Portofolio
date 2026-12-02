@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import {
   Mail,
   Copy,
@@ -157,14 +157,14 @@ export default function Contact() {
 
   return (
     <section id="kontak" className="py-12 sm:py-20 lg:py-24 border-t border-foreground/[0.07]">
-      <motion.div
+      <m.div
         className="max-w-5xl mx-auto"
         variants={staggerContainer(0.08, 0.04)}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-60px" }}
       >
-        <motion.div variants={fadeUpVariant} className="mb-8 sm:mb-12">
+        <m.div variants={fadeUpVariant} className="mb-8 sm:mb-12">
           <p className="text-xs font-medium tracking-wide text-muted-foreground mb-2">
             Kontak
           </p>
@@ -174,11 +174,11 @@ export default function Contact() {
           <p className="text-sm text-muted-foreground mt-2 max-w-lg leading-relaxed">
             Terbuka untuk peluang kerja freelance, magang, full-time, maupun diskusi proyek web dan Android.
           </p>
-        </motion.div>
+        </m.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
           {/* Direct Message Form */}
-          <motion.div
+          <m.div
             variants={fadeUpVariant}
             onMouseMove={handleSpatialPointerMove}
             className="spatial-panel lg:col-span-7 rounded-2xl p-5 sm:p-7"
@@ -306,11 +306,11 @@ export default function Contact() {
                 )}
               </div>
             </form>
-          </motion.div>
+          </m.div>
 
           {/* Right Column: Direct Email + Local Time + Social Profiles */}
           <div className="lg:col-span-5 flex flex-col gap-4 sm:gap-5">
-            <motion.div
+            <m.div
               variants={fadeUpVariant}
               onMouseMove={handleSpatialPointerMove}
               className="spatial-panel rounded-2xl p-5 sm:p-6"
@@ -379,9 +379,9 @@ export default function Contact() {
                   </span>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
 
-            <motion.div
+            <m.div
               variants={fadeUpVariant}
               className="spatial-panel rounded-2xl overflow-hidden flex flex-col"
             >
@@ -424,10 +424,10 @@ export default function Contact() {
                   );
                 })}
               </div>
-            </motion.div>
+            </m.div>
           </div>
         </div>
-      </motion.div>
+      </m.div>
     </section>
   );
 }

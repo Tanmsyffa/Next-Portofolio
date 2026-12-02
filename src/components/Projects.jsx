@@ -12,7 +12,7 @@ import {
   X,
   ArrowUpRight,
 } from "lucide-react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { projects, projectCategories } from "@/data/portfolioData";
 import { fadeUpVariant, staggerContainer, handleSpatialPointerMove } from "@/lib/animations";
 
@@ -146,7 +146,7 @@ export default function Projects() {
       ref={sectionRef}
       className="py-12 sm:py-20 lg:py-24 border-t border-foreground/[0.07]"
     >
-      <motion.div
+      <m.div
         className="max-w-5xl mx-auto"
         variants={staggerContainer(0.08, 0.04)}
         initial="hidden"
@@ -154,7 +154,7 @@ export default function Projects() {
         viewport={{ once: true, margin: "-60px" }}
       >
         {/* Header & Controls */}
-        <motion.div
+        <m.div
           variants={fadeUpVariant}
           className="flex flex-col gap-5 mb-6 sm:mb-8"
         >
@@ -241,7 +241,7 @@ export default function Projects() {
               )}
             </div>
           </div>
-        </motion.div>
+        </m.div>
 
         {/* Projects Spatial Grid */}
         {paginatedProjects.length === 0 ? (
@@ -419,7 +419,7 @@ export default function Projects() {
             </button>
           </nav>
         )}
-      </motion.div>
+      </m.div>
 
       {/* Accessible Project Detail Modal */}
       {selectedProject && (

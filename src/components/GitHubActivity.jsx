@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { Github, ArrowUpRight, RefreshCw, Star, GitCommitHorizontal } from "lucide-react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { personalInfo } from "@/data/portfolioData";
 import { fadeUpVariant, staggerContainer, handleSpatialPointerMove } from "@/lib/animations";
 
@@ -61,14 +61,14 @@ export default function GitHubActivity() {
       id="github"
       className="py-12 sm:py-16 lg:py-20 border-t border-foreground/[0.07]"
     >
-      <motion.div
+      <m.div
         className="max-w-5xl mx-auto"
         variants={staggerContainer(0.08, 0.04)}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-60px" }}
       >
-        <motion.div
+        <m.div
           variants={fadeUpVariant}
           className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7 sm:mb-9"
         >
@@ -91,7 +91,7 @@ export default function GitHubActivity() {
             <span>{githubSocial?.username || "@Tanmsyffa"}</span>
             <ArrowUpRight className="w-3.5 h-3.5 text-muted-foreground" aria-hidden="true" />
           </a>
-        </motion.div>
+        </m.div>
 
         {status === "loading" && (
           <div
@@ -264,7 +264,7 @@ export default function GitHubActivity() {
             </div>
           </div>
         )}
-      </motion.div>
+      </m.div>
     </section>
   );
 }

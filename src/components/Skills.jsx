@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { skillCategories, additionalExpertise, projects } from "@/data/portfolioData";
 import { fadeUpVariant, staggerContainer, handleSpatialPointerMove } from "@/lib/animations";
 
@@ -65,7 +65,7 @@ export default function Skills() {
 
   return (
     <section id="kemampuan" className="py-12 sm:py-20 lg:py-24 border-t border-foreground/[0.07] relative">
-      <motion.div
+      <m.div
         className="max-w-5xl mx-auto"
         variants={staggerContainer(0.08, 0.04)}
         initial="hidden"
@@ -73,7 +73,7 @@ export default function Skills() {
         viewport={{ once: true, margin: "-60px" }}
       >
         {/* Header & Domain Switcher */}
-        <motion.div
+        <m.div
           variants={fadeUpVariant}
           className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8 sm:mb-12"
         >
@@ -128,7 +128,7 @@ export default function Skills() {
               );
             })}
           </div>
-        </motion.div>
+        </m.div>
 
         {/* Open Horizontal Domain Bands with Interactive Spatial Tiles */}
         <div className="divide-y divide-foreground/[0.07] border-t border-foreground/[0.07]">
@@ -230,7 +230,7 @@ export default function Skills() {
         </div>
 
         {/* Open Airy Hairline Grid for Engineering Standards */}
-        <motion.div
+        <m.div
           variants={fadeUpVariant}
           className="mt-8 sm:mt-12 pt-8 sm:pt-10 border-t border-foreground/[0.07]"
         >
@@ -263,8 +263,8 @@ export default function Skills() {
               </div>
             ))}
           </div>
-        </motion.div>
-      </motion.div>
+        </m.div>
+      </m.div>
     </section>
   );
 }

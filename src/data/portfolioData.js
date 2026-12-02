@@ -180,7 +180,8 @@ export const projects = [
       },
     ],
     tags: ["TypeScript", "Python", "Deep Learning", "Security"],
-    link: "https://phishdeep.vercel.app",
+    // Previous Vercel URL returned 404; restore once redeployed.
+    link: null,
     github: "https://github.com/Tanmsyffa/phishdeep",
     screenshots: [],
   },
@@ -260,7 +261,8 @@ export const projects = [
       "Strategi caching API untuk menjaga responsivitas dan batas request",
     ],
     tags: ["Next.js", "TypeScript", "Crypto API"],
-    link: "https://info-kripto.vercel.app",
+    // Previous Vercel URL returned 404; restore once redeployed.
+    link: null,
     github: "https://github.com/Tanmsyffa/Info-Kripto",
     screenshots: [],
   },
@@ -288,7 +290,8 @@ export const projects = [
     description:
       "Platform katalog akun game berbasis Next.js dengan integrasi backend Supabase, pemindaian teks otomatis (Tesseract.js), dan antarmuka responsif.",
     tags: ["Next.js", "Supabase", "Tesseract.js", "Tailwind CSS"],
-    link: "https://lungsgames.vercel.app",
+    // Previous Vercel URL returned 404; restore once redeployed.
+    link: null,
     github: "https://github.com/Tanmsyffa/Lungs-games",
     screenshots: [],
   },
@@ -302,7 +305,8 @@ export const projects = [
     description:
       "Aplikasi Progressive Web App (PWA) untuk mood tracker dan jurnal harian dengan validasi Zod, navigasi mobile-first, dan sinkronisasi cloud Supabase.",
     tags: ["Next.js", "TypeScript", "PWA", "Supabase"],
-    link: "https://pinocare.vercel.app",
+    // Previous Vercel URL returned 404; restore once redeployed.
+    link: null,
     github: "https://github.com/Tanmsyffa/PinoCare-v2",
     screenshots: [],
   },

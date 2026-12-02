@@ -15,6 +15,7 @@ import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import ProjectArchitecture from "../../components/ProjectArchitecture";
 import LiveProjectPreview from "../../components/LiveProjectPreview";
+import GitHubRepoMeta from "../../components/GitHubRepoMeta";
 import { personalInfo, projects } from "../../data/portfolioData";
 import { handleSpatialPointerMove } from "../../lib/animations";
 
@@ -145,10 +146,12 @@ export default function ProjectDetailPage({ project, prevProject, nextProject })
               </h1>
 
               {project.role && (
-                <p className="text-xs sm:text-sm font-medium text-muted-foreground mb-6">
+                <p className="text-xs sm:text-sm font-medium text-muted-foreground mb-5">
                   Peran: {project.role}
                 </p>
               )}
+
+              {project.github && <GitHubRepoMeta githubUrl={project.github} />}
 
               {project.screenshots && project.screenshots.length > 0 && (
                 <div className="grid grid-cols-1 gap-4 mb-7">
