@@ -40,6 +40,8 @@ export default function Home() {
         <meta property="og:type" content="website" />
         <meta property="og:url" content={personalInfo.siteUrl} />
         <meta property="og:image" content={personalInfo.ogImage} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
 
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={pageTitle} />
@@ -62,7 +64,7 @@ export default function Home() {
         <Header />
         <main
           id="konten-utama"
-          className="flex-1 max-w-5xl mx-auto w-full px-4 sm:px-6 lg:px-8"
+          className="flex-1 max-w-5xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-14 sm:pt-16"
         >
           <Hero />
           <About />

@@ -19,16 +19,19 @@ export default function SmoothScroll({ children }) {
     });
 
     const handleAnchorClick = (e) => {
-      const target = e.target.closest('a[href^="#"]');
+      const target = e.target.closest('a[href^="#"], a[href^="/#"]');
       if (!target) return;
 
       const href = target.getAttribute("href");
-      if (href && href.startsWith("#") && href.length > 1) {
-        const targetElement = document.querySelector(href);
+      if (!href) return;
+      if (href.startsWith("/#") && window.location.pathname !== "/") return;
+
+      const hash = href.startsWith("/#") ? href.slice(1) : href;
+      if (hash.startsWith("#") && hash.length > 1) {
+        const targetElement = document.querySelector(hash);
         if (targetElement) {
           e.preventDefault();
-          // Ensure scrolling works even if triggered while the mobile drawer had paused Lenis.
-          document.body.style.overflow = "";
+          document.documentElement.style.overflow = "";
           lenis.start();
           lenis.scrollTo(targetElement, {
             offset: -72,

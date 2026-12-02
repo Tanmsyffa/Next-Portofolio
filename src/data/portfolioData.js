@@ -4,6 +4,8 @@ export const personalInfo = {
   role: "Web & Android Developer",
   status: "Open to Work & Collaboration",
   siteUrl: "https://sultanmsyffa.my.id",
+  // Set to "/cv-sultan-tammam.pdf" after placing your CV PDF inside public/.
+  resumeUrl: null,
   bio: "Mahasiswa Teknik Informatika yang berfokus pada pengembangan aplikasi web dan mobile yang responsif, terstruktur rapi, dan nyaman digunakan.",
   subBio: "Mengutamakan arsitektur kode yang bersih, performa stabil, serta antarmuka interaktif yang presisi di layar desktop maupun seluler.",
   location: "Jakarta, Indonesia",
@@ -44,6 +46,9 @@ export const education = {
     "Fokus pada Pengembangan Web, Rekayasa Perangkat Lunak, Struktur Data & Algoritma, Basis Data Relasional, dan Pengembangan Aplikasi Berorientasi Objek.",
 };
 
+// Add verified entries: { title, issuer, year, credentialUrl }
+export const certifications = [];
+
 export const experiences = [
   {
     type: "Pengalaman Magang",
@@ -83,11 +88,18 @@ export const projects = [
     featured: true,
     year: "2026",
     isPrivate: true,
+    role: "Web Developer Intern (PUSTEKINFO Setjen DPR RI)",
     description:
       "Sistem manajemen tugas kolaboratif untuk Setjen DPR RI dengan fitur Text-to-Speech & Speech-to-Text menggunakan model Whisper AI.",
+    highlights: [
+      "Workflow manajemen tugas dengan status Draft, On Progress, dan Done",
+      "Integrasi model Whisper AI untuk konversi suara ke teks dan teks ke suara",
+      "Autentikasi berbasis OTP dengan pemisahan peran Supervisor dan Employee",
+    ],
     tags: ["React", "Node.js", "Whisper AI", "Task Management"],
     link: null,
     github: null,
+    screenshots: [],
   },
   {
     id: "sebakul",
@@ -95,11 +107,18 @@ export const projects = [
     category: "Dashboard",
     featured: true,
     year: "2026",
+    role: "Full-Stack Web Developer",
     description:
       "Sistem manajemen operasional sentra kuliner berbasis web untuk pengelola kawasan, penyewa warung, dan administrator platform.",
+    highlights: [
+      "Pemisahan peran untuk pengelola kawasan, penyewa warung, dan administrator",
+      "Dibangun dengan Next.js 15, TypeScript, dan Tailwind CSS",
+      "Pengelolaan operasional tenant dan data sentra kuliner terpusat",
+    ],
     tags: ["Next.js 15", "TypeScript", "Tailwind CSS"],
     link: "https://www.sebakul.my.id",
     github: "https://github.com/Tanmsyffa/SebakulWEB",
+    screenshots: [],
   },
   {
     id: "phishdeep",
@@ -107,11 +126,18 @@ export const projects = [
     category: "Web",
     featured: true,
     year: "2026",
+    role: "Full-Stack & Security Web Developer",
     description:
       "Platform deteksi ancaman phishing dan malware pada tautan, file APK, serta dokumen dengan laporan forensik dan bukti visual otomatis.",
+    highlights: [
+      "Pemindaian tautan, berkas APK Android, dan dokumen dalam satu alur analisis",
+      "Integrasi layanan backend Python dan model Deep Learning untuk klasifikasi ancaman",
+      "Penyajian laporan forensik terstruktur beserta bukti visual otomatis",
+    ],
     tags: ["TypeScript", "Python", "Deep Learning", "Security"],
     link: "https://phishdeep.vercel.app",
     github: "https://github.com/Tanmsyffa/phishdeep",
+    screenshots: [],
   },
   {
     id: "web-interior",
@@ -119,11 +145,18 @@ export const projects = [
     category: "Web",
     featured: true,
     year: "2026",
+    role: "Frontend Web Developer",
     description:
       "Website portofolio studio desain interior dan custom furniture yang menyajikan layanan, kurasi visual proyek, alur kerja, dan konsultasi klien.",
+    highlights: [
+      "Penyajian katalog layanan interior dan custom furniture yang terstruktur",
+      "Kurasi visual proyek dan alur kerja konsultasi untuk calon klien",
+      "Tata letak responsif dibangun dengan Next.js dan Tailwind CSS",
+    ],
     tags: ["Next.js", "JavaScript", "Tailwind CSS"],
     link: "https://griyacipta-kreasi-perdana.vercel.app",
     github: "https://github.com/Tanmsyffa/Web-Interior",
+    screenshots: [],
   },
   {
     id: "splitz",
@@ -131,11 +164,18 @@ export const projects = [
     category: "Android",
     featured: true,
     year: "2026",
+    role: "Mobile Developer (Flutter)",
     description:
       "Aplikasi mobile split bill berbasis Flutter yang memanfaatkan Google ML Kit (OCR struk) dan Gemini AI untuk membagi pengeluaran grup secara otomatis.",
+    highlights: [
+      "Pemindaian struk belanja otomatis menggunakan OCR Google ML Kit",
+      "Ekstraksi item dan pembagian tagihan grup dibantu Gemini AI",
+      "Antarmuka mobile lintas platform berbasis Flutter dan Dart",
+    ],
     tags: ["Flutter", "Dart", "Gemini AI", "ML Kit"],
     link: null,
     github: "https://github.com/Tanmsyffa/Splitz",
+    screenshots: [],
   },
   {
     id: "info-kripto",
@@ -143,11 +183,18 @@ export const projects = [
     category: "Dashboard",
     featured: true,
     year: "2026",
+    role: "Full-Stack Web Developer",
     description:
       "Dashboard monitoring pasar kripto real-time berbasis Next.js dengan Indeks Fear & Greed, perbandingan koin (VS Mode), kalkulator profit, dan caching cerdas.",
+    highlights: [
+      "Pemantauan harga pasar kripto dan Indeks Fear & Greed secara langsung",
+      "Fitur perbandingan antar koin (VS Mode) dan kalkulator estimasi profit",
+      "Strategi caching API untuk menjaga responsivitas dan batas request",
+    ],
     tags: ["Next.js", "TypeScript", "Crypto API"],
     link: "https://info-kripto.vercel.app",
     github: "https://github.com/Tanmsyffa/Info-Kripto",
+    screenshots: [],
   },
   {
     id: "senti-knn",
@@ -155,11 +202,13 @@ export const projects = [
     category: "Dashboard",
     featured: false,
     year: "2026",
+    role: "Web & Data Visualization Developer",
     description:
       "Dashboard analisis sentimen masyarakat pada platform X menggunakan algoritma K-Nearest Neighbor (KNN), dilengkapi ringkasan pipeline, evaluasi model, dan word cloud.",
     tags: ["Next.js", "KNN", "Text Mining", "Data Viz"],
     link: "https://senti-knn.vercel.app",
     github: null,
+    screenshots: [],
   },
   {
     id: "lungs-games",
@@ -167,11 +216,13 @@ export const projects = [
     category: "Web",
     featured: false,
     year: "2026",
+    role: "Full-Stack Web Developer",
     description:
       "Platform katalog akun game berbasis Next.js dengan integrasi backend Supabase, pemindaian teks otomatis (Tesseract.js), dan antarmuka responsif.",
     tags: ["Next.js", "Supabase", "Tesseract.js", "Tailwind CSS"],
     link: "https://lungsgames.vercel.app",
     github: "https://github.com/Tanmsyffa/Lungs-games",
+    screenshots: [],
   },
   {
     id: "pinocare",
@@ -179,11 +230,13 @@ export const projects = [
     category: "Web",
     featured: false,
     year: "2026",
+    role: "Full-Stack Web Developer",
     description:
       "Aplikasi Progressive Web App (PWA) untuk mood tracker dan jurnal harian dengan validasi Zod, navigasi mobile-first, dan sinkronisasi cloud Supabase.",
     tags: ["Next.js", "TypeScript", "PWA", "Supabase"],
     link: "https://pinocare.vercel.app",
     github: "https://github.com/Tanmsyffa/PinoCare-v2",
+    screenshots: [],
   },
   {
     id: "rempoa-weather",
@@ -191,11 +244,13 @@ export const projects = [
     category: "Dashboard",
     featured: false,
     year: "2026",
+    role: "Full-Stack & ML Integration Developer",
     description:
       "Aplikasi web cuaca real-time, prediksi berbasis Machine Learning, dan analisis historis kawasan Rempoa menggunakan Open-Meteo, OpenWeather, dan OpenAQ.",
     tags: ["Laravel", "PHP", "Python ML", "Docker"],
     link: null,
     github: "https://github.com/Tanmsyffa/Rempoa_Weather_Insight",
+    screenshots: [],
   },
   {
     id: "wisma-dpr-chatbot",
@@ -203,11 +258,13 @@ export const projects = [
     category: "Web",
     featured: false,
     year: "2026",
+    role: "Backend & AI Web Developer",
     description:
       "Asisten virtual chatbot berbasis web untuk informasi layanan Wisma DPR RI yang dibangun menggunakan Express.js dan Google Gemini AI.",
     tags: ["Express.js", "Node.js", "Gemini AI", "JavaScript"],
     link: null,
     github: "https://github.com/Tanmsyffa/Wisma_dpr_chatbot",
+    screenshots: [],
   },
   {
     id: "stockflow",
@@ -215,11 +272,13 @@ export const projects = [
     category: "Dashboard",
     featured: false,
     year: "2025",
+    role: "Full-Stack Web Developer",
     description:
       "Sistem manajemen stok & inventaris web dengan autentikasi NextAuth, manajemen user, pencatatan barang masuk/keluar, serta ekspor laporan PDF dan Excel.",
     tags: ["Next.js", "MongoDB", "NextAuth", "PDF/Excel"],
     link: "https://stock-flow-five.vercel.app",
     github: "https://github.com/Tanmsyffa/StockFlow",
+    screenshots: [],
   },
   {
     id: "prakiraan-cuaca-bmkg",
@@ -227,11 +286,13 @@ export const projects = [
     category: "Web",
     featured: false,
     year: "2026",
+    role: "Python Developer",
     description:
       "Aplikasi pemantau prakiraan cuaca berbasis Python yang terintegrasi dengan API resmi BMKG untuk menyajikan informasi iklim secara akurat.",
     tags: ["Python", "BMKG API", "Weather"],
     link: null,
     github: "https://github.com/Tanmsyffa/Prakiraan_cuaca_BMKG",
+    screenshots: [],
   },
   {
     id: "kantin-kita",
@@ -239,11 +300,13 @@ export const projects = [
     category: "Web",
     featured: false,
     year: "2025",
+    role: "Full-Stack Web Developer",
     description:
       "Aplikasi pemesanan makanan online berbasis Laravel dengan manajemen katalog menu, keranjang belanja, dan alur transaksi terstruktur.",
     tags: ["Laravel", "PHP", "Blade", "MySQL"],
     link: null,
     github: "https://github.com/Tanmsyffa/Kantin-Kita",
+    screenshots: [],
   },
   {
     id: "arisan-kami",
@@ -251,11 +314,13 @@ export const projects = [
     category: "Web",
     featured: false,
     year: "2025",
+    role: "Full-Stack Web Developer",
     description:
       "Platform digital berbasis Laravel untuk pengelolaan grup arisan, pencatatan anggota, pengundian pemenang, dan pembayaran iuran secara transparan.",
     tags: ["Laravel", "PHP", "Blade", "MySQL"],
     link: null,
     github: "https://github.com/Tanmsyffa/Arisan-Kami",
+    screenshots: [],
   },
   {
     id: "warkopnote-android",
@@ -263,11 +328,13 @@ export const projects = [
     category: "Android",
     featured: false,
     year: "2025",
+    role: "Android Developer (Java)",
     description:
       "Aplikasi Android native berbasis Java untuk pencatatan operasional warung kopi, transaksi harian, dan pemantauan stok secara praktis.",
     tags: ["Java", "Android Studio", "Mobile"],
     link: null,
     github: "https://github.com/Tanmsyffa/WarkopNote",
+    screenshots: [],
   },
   {
     id: "makanyuk-android",
@@ -276,11 +343,18 @@ export const projects = [
     featured: false,
     year: "2025",
     isPrivate: true,
+    role: "Android Developer (Java)",
     description:
       "Aplikasi mobile Android untuk pemesanan makanan cepat saji dengan alur multi-tenant foodcourt modern dan antarmuka Material Design.",
+    highlights: [
+      "Alur pemesanan multi-tenant untuk lingkungan foodcourt",
+      "Integrasi basis data MySQL dengan antarmuka Material Design",
+      "Dibangun native menggunakan Java di Android Studio",
+    ],
     tags: ["Java", "Android Studio", "MySQL", "Material UI"],
     link: null,
     github: null,
+    screenshots: [],
   },
   {
     id: "personal-portfolio",
@@ -288,11 +362,13 @@ export const projects = [
     category: "Web",
     featured: false,
     year: "2026",
+    role: "Frontend Developer & Designer",
     description:
       "Portofolio digital interaktif dengan latar 3D wireframe Three.js, smooth scrolling Lenis, dukungan dark/light mode, dan arsitektur Next.js teroptimasi.",
     tags: ["Next.js", "React", "Three.js", "Tailwind CSS"],
     link: "https://sultanmsyffa.my.id",
     github: "https://github.com/Tanmsyffa/Next-Portofolio",
+    screenshots: [],
   },
 ];
 

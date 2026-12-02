@@ -1,7 +1,7 @@
 import React from "react";
-import { GraduationCap, Briefcase } from "lucide-react";
+import { GraduationCap, Briefcase, Award, ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
-import { personalInfo, education, experiences } from "@/data/portfolioData";
+import { personalInfo, education, experiences, certifications } from "@/data/portfolioData";
 import { fadeUpVariant, staggerContainer, handleSpatialPointerMove } from "@/lib/animations";
 
 const corePrinciples = [
@@ -146,6 +146,49 @@ export default function About() {
             ))}
           </div>
         </div>
+
+        {/* Optional Verified Certifications */}
+        {certifications.length > 0 && (
+          <div className="mt-10 sm:mt-12">
+            <div className="flex items-baseline justify-between mb-4">
+              <h3 className="text-sm sm:text-base font-semibold tracking-tight text-foreground">
+                Sertifikasi &amp; Kredensial
+              </h3>
+              <span className="text-xs tabular-nums text-muted-foreground">
+                {certifications.length} sertifikat
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+              {certifications.map((cert) => (
+                <a
+                  key={`${cert.title}-${cert.year}`}
+                  href={cert.credentialUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onMouseMove={handleSpatialPointerMove}
+                  className="spatial-panel rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-3 group"
+                >
+                  <div className="flex items-start gap-3 min-w-0 relative z-10">
+                    <Award className="w-4 h-4 text-foreground shrink-0 mt-0.5" aria-hidden="true" />
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-foreground tracking-tight truncate">
+                        {cert.title}
+                      </p>
+                      <p className="text-xs text-muted-foreground mt-0.5">
+                        {cert.issuer} · <span className="tabular-nums">{cert.year}</span>
+                      </p>
+                    </div>
+                  </div>
+                  <ArrowUpRight
+                    className="w-4 h-4 text-muted-foreground group-hover:text-foreground shrink-0 relative z-10 transition-colors"
+                    aria-hidden="true"
+                  />
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
       </motion.div>
     </section>
   );

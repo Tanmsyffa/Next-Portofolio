@@ -38,7 +38,8 @@
   }
 
   body {
-    @apply bg-background text-foreground overflow-x-hidden antialiased;
+    @apply bg-background text-foreground antialiased;
+    overflow-x: clip;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
@@ -62,6 +63,7 @@
 
   a:focus-visible,
   button:focus-visible,
+  input:focus-visible,
   [role="tab"]:focus-visible,
   [role="button"]:focus-visible {
     outline: 1.5px solid hsl(var(--foreground));

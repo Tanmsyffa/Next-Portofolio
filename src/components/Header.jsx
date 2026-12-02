@@ -5,10 +5,10 @@ import { Moon, Sun, Menu, X } from "lucide-react";
 import { personalInfo } from "@/data/portfolioData";
 
 const navItems = [
-  { label: "Tentang", href: "#tentang" },
-  { label: "Proyek", href: "#proyek" },
-  { label: "Kemampuan", href: "#kemampuan" },
-  { label: "Kontak", href: "#kontak" },
+  { label: "Tentang", href: "/#tentang" },
+  { label: "Proyek", href: "/#proyek" },
+  { label: "Kemampuan", href: "/#kemampuan" },
+  { label: "Kontak", href: "/#kontak" },
 ];
 
 export default function Header() {
@@ -27,7 +27,7 @@ export default function Header() {
         return;
       }
 
-      const sections = navItems.map((item) => item.href.substring(1));
+      const sections = navItems.map((item) => item.href.replace(/^\/?#/, ""));
       const scrollPos = window.scrollY + 180;
 
       for (const section of sections) {
@@ -65,14 +65,14 @@ export default function Header() {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = isMenuOpen ? "hidden" : "";
+    document.documentElement.style.overflow = isMenuOpen ? "hidden" : "";
     if (isMenuOpen) {
       window.__lenis?.stop();
     } else {
       window.__lenis?.start();
     }
     return () => {
-      document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
       window.__lenis?.start();
     };
   }, [isMenuOpen]);
@@ -87,10 +87,10 @@ export default function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 bg-background/85 backdrop-blur-md border-b border-foreground/[0.07] transition-colors">
+      <header className="fixed top-0 inset-x-0 z-50 bg-background/85 backdrop-blur-md border-b border-foreground/[0.07] transition-colors">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-3">
           <Link
-            href="#beranda"
+            href="/#beranda"
             onClick={closeMenu}
             className="min-h-[44px] inline-flex items-center group min-w-0"
           >
@@ -104,7 +104,7 @@ export default function Header() {
 
           <nav className="hidden md:flex items-center gap-1" aria-label="Navigasi utama">
             {navItems.map((item) => {
-              const isActive = activeSection === item.href.substring(1);
+              const isActive = activeSection === item.href.replace(/^\/?#/, "");
               return (
                 <Link
                   key={item.href}
@@ -153,7 +153,7 @@ export default function Header() {
             </button>
 
             <Link
-              href="#kontak"
+              href="/#kontak"
               className="hidden md:inline-flex items-center justify-center min-h-[38px] px-4 rounded-xl text-xs font-medium bg-foreground text-background hover:opacity-90 active:scale-[0.98] transition-all"
             >
               Kontak
@@ -190,14 +190,14 @@ export default function Header() {
           role="dialog"
           aria-modal="true"
           aria-label="Menu navigasi seluler"
-          className="fixed inset-0 top-14 z-40 md:hidden bg-background/95 backdrop-blur-md flex flex-col justify-between pt-8 pb-[max(2rem,env(safe-area-inset-bottom))] px-5 overflow-y-auto"
+          className="fixed inset-0 z-40 h-[100dvh] md:hidden bg-background/95 backdrop-blur-md flex flex-col justify-between pt-20 pb-[max(2rem,env(safe-area-inset-bottom))] px-5 overflow-y-auto overscroll-contain"
         >
           <nav
             className="flex flex-col divide-y divide-foreground/[0.07] border-t border-b border-foreground/[0.07]"
             aria-label="Navigasi seluler"
           >
             {navItems.map((item, idx) => {
-              const isActive = activeSection === item.href.substring(1);
+              const isActive = activeSection === item.href.replace(/^\/?#/, "");
               return (
                 <Link
                   key={item.href}
@@ -223,7 +223,7 @@ export default function Header() {
               {personalInfo.contact.email}
             </p>
             <Link
-              href="#kontak"
+              href="/#kontak"
               onClick={closeMenu}
               className="min-h-[48px] inline-flex items-center justify-center rounded-xl bg-foreground text-background font-medium text-sm hover:opacity-90 active:scale-[0.98] transition-all"
             >
