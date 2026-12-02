@@ -1,5 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { useRouter } from "next/router";
 import {
   Github,
   ExternalLink,
@@ -24,6 +26,28 @@ export default function Projects() {
   const sectionRef = useRef(null);
   const lastTriggerRef = useRef(null);
   const closeModalButtonRef = useRef(null);
+  const router = useRouter();
+
+  useEffect(() => {
+    const onExternalFilter = (e) => {
+      const nextQuery = e.detail?.query || "";
+      setActiveCategory("Semua");
+      setSearchQuery(nextQuery);
+      setCurrentPage(1);
+    };
+    window.addEventListener("portfolio:filter-project", onExternalFilter);
+    return () => window.removeEventListener("portfolio:filter-project", onExternalFilter);
+  }, []);
+
+  useEffect(() => {
+    if (!router.isReady) return;
+    const techParam = router.query.tech;
+    if (typeof techParam === "string" && techParam.trim()) {
+      setActiveCategory("Semua");
+      setSearchQuery(techParam.trim());
+      setCurrentPage(1);
+    }
+  }, [router.isReady, router.query.tech]);
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
@@ -504,6 +528,14 @@ export default function Projects() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5 pt-4 border-t border-foreground/[0.08]">
+              <Link
+                href={`/proyek/${selectedProject.id}`}
+                onClick={() => setSelectedProject(null)}
+                className="min-h-[44px] inline-flex items-center gap-1.5 px-4 rounded-xl border border-foreground/[0.1] bg-foreground/[0.04] text-foreground text-xs font-medium hover:bg-foreground/[0.08] transition-colors"
+              >
+                <span>Buka Halaman Penuh</span>
+                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
               {selectedProject.link && (
                 <a
                   href={selectedProject.link}

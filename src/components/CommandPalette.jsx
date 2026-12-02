@@ -1,0 +1,401 @@
+import React, { useState, useEffect, useRef, useMemo } from "react";
+import { useRouter } from "next/router";
+import { useTheme } from "next-themes";
+import {
+  Search,
+  X,
+  ArrowUpRight,
+  Compass,
+  FolderCode,
+  Sun,
+  Moon,
+  Pause,
+  Play,
+  Copy,
+  Check,
+  Github,
+  Linkedin,
+} from "lucide-react";
+import { personalInfo, projects } from "@/data/portfolioData";
+
+export default function CommandPalette() {
+  const [isOpen, setIsOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [bgPaused, setBgPaused] = useState(false);
+  const inputRef = useRef(null);
+  const lastFocusRef = useRef(null);
+  const router = useRouter();
+  const { resolvedTheme, setTheme } = useTheme();
+
+  useEffect(() => {
+    setBgPaused(Boolean(window.__bgPaused));
+
+    const handleGlobalKeyDown = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setIsOpen((prev) => {
+          if (!prev) lastFocusRef.current = document.activeElement;
+          return !prev;
+        });
+      }
+    };
+
+    const handleOpenEvent = () => {
+      lastFocusRef.current = document.activeElement;
+      setIsOpen(true);
+    };
+
+    const handleMotionSync = (e) => {
+      setBgPaused(Boolean(e.detail?.paused));
+    };
+
+    window.addEventListener("keydown", handleGlobalKeyDown);
+    window.addEventListener("portfolio:open-command-palette", handleOpenEvent);
+    window.addEventListener("portfolio:bg-motion", handleMotionSync);
+    return () => {
+      window.removeEventListener("keydown", handleGlobalKeyDown);
+      window.removeEventListener("portfolio:open-command-palette", handleOpenEvent);
+      window.removeEventListener("portfolio:bg-motion", handleMotionSync);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    setQuery("");
+    setActiveIndex(0);
+    document.documentElement.style.overflow = "hidden";
+    window.__lenis?.stop();
+
+    const frame = requestAnimationFrame(() => {
+      inputRef.current?.focus();
+    });
+
+    return () => {
+      cancelAnimationFrame(frame);
+      document.documentElement.style.overflow = "";
+      window.__lenis?.start();
+      lastFocusRef.current?.focus?.();
+    };
+  }, [isOpen]);
+
+  const navigateToSection = (hash) => {
+    setIsOpen(false);
+    if (router.pathname === "/") {
+      const target = document.querySelector(hash);
+      if (target) {
+        requestAnimationFrame(() => {
+          if (window.__lenis) {
+            window.__lenis.start();
+            window.__lenis.scrollTo(target, { offset: -72, duration: 1, force: true });
+          } else {
+            target.scrollIntoView({ behavior: "auto", block: "start" });
+          }
+        });
+      }
+    } else {
+      router.push(`/${hash}`);
+    }
+  };
+
+  const copyEmail = async () => {
+    const email = personalInfo.contact.email;
+    try {
+      await navigator.clipboard.writeText(email);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = email;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    }
+    setCopiedEmail(true);
+    setTimeout(() => {
+      setCopiedEmail(false);
+      setIsOpen(false);
+    }, 800);
+  };
+
+  const allItems = useMemo(() => {
+    const githubSocial = personalInfo.socials.find((s) => s.id === "github");
+    const linkedinSocial = personalInfo.socials.find((s) => s.id === "linkedin");
+
+    const navActions = [
+      {
+        id: "nav-beranda",
+        group: "Navigasi",
+        label: "Beranda",
+        keywords: "home hero awal",
+        icon: Compass,
+        action: () => navigateToSection("#beranda"),
+      },
+      {
+        id: "nav-tentang",
+        group: "Navigasi",
+        label: "Tentang Saya",
+        keywords: "about pendidikan pengalaman bio",
+        icon: Compass,
+        action: () => navigateToSection("#tentang"),
+      },
+      {
+        id: "nav-proyek",
+        group: "Navigasi",
+        label: "Proyek Pilihan",
+        keywords: "projects portfolio karya",
+        icon: Compass,
+        action: () => navigateToSection("#proyek"),
+      },
+      {
+        id: "nav-kemampuan",
+        group: "Navigasi",
+        label: "Kemampuan Teknis",
+        keywords: "skills teknologi stack",
+        icon: Compass,
+        action: () => navigateToSection("#kemampuan"),
+      },
+      {
+        id: "nav-kontak",
+        group: "Navigasi",
+        label: "Kontak",
+        keywords: "contact email pesan",
+        icon: Compass,
+        action: () => navigateToSection("#kontak"),
+      },
+    ];
+
+    const quickActions = [
+      {
+        id: "act-theme",
+        group: "Aksi Cepat",
+        label: resolvedTheme === "dark" ? "Ganti ke Mode Terang" : "Ganti ke Mode Gelap",
+        keywords: "theme dark light tema mode",
+        icon: resolvedTheme === "dark" ? Sun : Moon,
+        action: () => {
+          setTheme(resolvedTheme === "dark" ? "light" : "dark");
+          setIsOpen(false);
+        },
+      },
+      {
+        id: "act-motion",
+        group: "Aksi Cepat",
+        label: bgPaused ? "Jalankan Animasi Latar 3D" : "Jeda Animasi Latar 3D",
+        keywords: "3d wireframe animasi pause play",
+        icon: bgPaused ? Play : Pause,
+        action: () => {
+          const next = !bgPaused;
+          window.dispatchEvent(
+            new CustomEvent("portfolio:bg-motion", { detail: { paused: next } })
+          );
+          setIsOpen(false);
+        },
+      },
+      {
+        id: "act-email",
+        group: "Aksi Cepat",
+        label: copiedEmail ? "Email Tersalin" : `Salin Email (${personalInfo.contact.email})`,
+        keywords: "copy mail email kontak",
+        icon: copiedEmail ? Check : Copy,
+        action: copyEmail,
+      },
+      ...(githubSocial
+        ? [
+            {
+              id: "act-github",
+              group: "Aksi Cepat",
+              label: `Buka GitHub (${githubSocial.username})`,
+              keywords: "github repo kode",
+              icon: Github,
+              external: true,
+              action: () => {
+                window.open(githubSocial.url, "_blank", "noopener,noreferrer");
+                setIsOpen(false);
+              },
+            },
+          ]
+        : []),
+      ...(linkedinSocial
+        ? [
+            {
+              id: "act-linkedin",
+              group: "Aksi Cepat",
+              label: `Buka LinkedIn (${linkedinSocial.username})`,
+              keywords: "linkedin profil karir",
+              icon: Linkedin,
+              external: true,
+              action: () => {
+                window.open(linkedinSocial.url, "_blank", "noopener,noreferrer");
+                setIsOpen(false);
+              },
+            },
+          ]
+        : []),
+    ];
+
+    const projectItems = projects.map((project) => ({
+      id: `proj-${project.id}`,
+      group: "Proyek",
+      label: project.title,
+      meta: `${project.category} · ${project.year}`,
+      keywords: `${project.description} ${project.category} ${project.year} ${project.tags.join(" ")}`,
+      icon: FolderCode,
+      action: () => {
+        setIsOpen(false);
+        router.push(`/proyek/${project.id}`);
+      },
+    }));
+
+    return [...navActions, ...quickActions, ...projectItems];
+  }, [resolvedTheme, bgPaused, copiedEmail, router]);
+
+  const filteredItems = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return allItems.slice(0, 14);
+    return allItems.filter(
+      (item) =>
+        item.label.toLowerCase().includes(q) ||
+        item.group.toLowerCase().includes(q) ||
+        item.keywords.toLowerCase().includes(q)
+    );
+  }, [allItems, query]);
+
+  useEffect(() => {
+    setActiveIndex(0);
+  }, [query]);
+
+  const handleKeyDown = (e) => {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      setIsOpen(false);
+      return;
+    }
+    if (filteredItems.length === 0) return;
+
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setActiveIndex((prev) => (prev + 1) % filteredItems.length);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setActiveIndex((prev) => (prev - 1 + filteredItems.length) % filteredItems.length);
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      filteredItems[activeIndex]?.action();
+    }
+  };
+
+  if (!isOpen) return null;
+
+  const groupedOrder = ["Navigasi", "Aksi Cepat", "Proyek"];
+
+  return (
+    <div
+      className="fixed inset-0 z-[80] bg-background/85 flex items-start justify-center pt-16 sm:pt-24 px-4 pb-6"
+      onClick={() => setIsOpen(false)}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Command Palette"
+        onClick={(e) => e.stopPropagation()}
+        onKeyDown={handleKeyDown}
+        className="w-full max-w-lg rounded-2xl border border-foreground/[0.12] bg-card shadow-2xl overflow-hidden flex flex-col max-h-[75dvh]"
+      >
+        <div className="flex items-center gap-3 px-4 border-b border-foreground/[0.08] focus-within:border-foreground/35 transition-colors">
+          <Search className="w-4 h-4 text-muted-foreground shrink-0" aria-hidden="true" />
+          <label htmlFor="cmd-palette-input" className="sr-only">
+            Cari halaman, proyek, atau aksi cepat
+          </label>
+          <input
+            ref={inputRef}
+            id="cmd-palette-input"
+            type="text"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Ketik perintah, section, atau nama proyek..."
+            className="w-full h-12 bg-transparent text-sm text-foreground placeholder:text-muted-foreground rounded-md"
+          />
+          <button
+            type="button"
+            onClick={() => setIsOpen(false)}
+            aria-label="Tutup Command Palette"
+            className="min-w-[36px] min-h-[36px] rounded-lg inline-flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-foreground/[0.06] shrink-0"
+          >
+            <X className="w-4 h-4" aria-hidden="true" />
+          </button>
+        </div>
+
+        <div className="overflow-y-auto overscroll-contain p-2 flex-1">
+          {filteredItems.length === 0 ? (
+            <div className="py-10 px-4 text-center">
+              <p className="text-sm font-medium text-foreground mb-1">
+                Tidak ada hasil untuk &ldquo;{query.trim()}&rdquo;
+              </p>
+              <p className="text-xs text-muted-foreground">
+                Coba ketik nama proyek (PhishDeep, SIKERJA, Splitz), teknologi, atau &ldquo;tema&rdquo;.
+              </p>
+            </div>
+          ) : (
+            groupedOrder.map((groupName) => {
+              const itemsInGroup = filteredItems
+                .map((item, globalIdx) => ({ ...item, globalIdx }))
+                .filter((item) => item.group === groupName);
+
+              if (itemsInGroup.length === 0) return null;
+
+              return (
+                <div key={groupName} className="mb-2 last:mb-0">
+                  <p className="px-3 py-1.5 text-[11px] font-medium text-muted-foreground">
+                    {groupName}
+                  </p>
+                  <div className="space-y-0.5">
+                    {itemsInGroup.map((item) => {
+                      const Icon = item.icon;
+                      const isActive = item.globalIdx === activeIndex;
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onMouseEnter={() => setActiveIndex(item.globalIdx)}
+                          onClick={item.action}
+                          className={`w-full min-h-[42px] px-3 py-2 rounded-xl flex items-center justify-between gap-3 text-left text-xs sm:text-sm transition-colors ${
+                            isActive
+                              ? "bg-foreground/[0.08] text-foreground font-medium"
+                              : "text-muted-foreground hover:text-foreground"
+                          }`}
+                        >
+                          <span className="flex items-center gap-2.5 min-w-0">
+                            <Icon className="w-4 h-4 shrink-0 opacity-75" aria-hidden="true" />
+                            <span className="truncate">{item.label}</span>
+                          </span>
+                          <span className="flex items-center gap-1.5 shrink-0">
+                            {item.meta && (
+                              <span className="text-[11px] tabular-nums text-muted-foreground hidden sm:inline">
+                                {item.meta}
+                              </span>
+                            )}
+                            {item.external && (
+                              <ArrowUpRight className="w-3.5 h-3.5 opacity-70" aria-hidden="true" />
+                            )}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })
+          )}
+        </div>
+
+        <div className="px-4 py-2.5 border-t border-foreground/[0.08] flex items-center justify-between text-[11px] text-muted-foreground">
+          <span>Gunakan panah atas/bawah dan Enter</span>
+          <span>Esc untuk tutup</span>
+        </div>
+      </div>
+    </div>
+  );
+}

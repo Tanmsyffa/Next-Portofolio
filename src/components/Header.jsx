@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useTheme } from "next-themes";
-import { Moon, Sun, Menu, X } from "lucide-react";
+import { Moon, Sun, Menu, X, Search } from "lucide-react";
 import { personalInfo } from "@/data/portfolioData";
 
 const navItems = [
@@ -16,12 +16,22 @@ export default function Header() {
   const [mounted, setMounted] = useState(false);
   const [activeSection, setActiveSection] = useState("");
   const menuButtonRef = useRef(null);
+  const progressRef = useRef(null);
   const { resolvedTheme, setTheme } = useTheme();
 
   useEffect(() => {
     setMounted(true);
 
     const handleScroll = () => {
+      if (progressRef.current) {
+        const maxScroll = Math.max(
+          1,
+          document.documentElement.scrollHeight - window.innerHeight
+        );
+        const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+        progressRef.current.style.transform = `scaleX(${ratio})`;
+      }
+
       if (window.scrollY < 120) {
         setActiveSection("");
         return;
@@ -54,6 +64,7 @@ export default function Header() {
       }
     };
 
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("resize", handleResize);
     window.addEventListener("keydown", handleKeyDown);
@@ -83,6 +94,11 @@ export default function Header() {
 
   const closeMenu = () => {
     setIsMenuOpen(false);
+  };
+
+  const openCommandPalette = () => {
+    setIsMenuOpen(false);
+    window.dispatchEvent(new CustomEvent("portfolio:open-command-palette"));
   };
 
   return (
@@ -129,6 +145,19 @@ export default function Header() {
           </nav>
 
           <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={openCommandPalette}
+              aria-label="Buka pencarian cepat (Ctrl+K)"
+              className="min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-[38px] sm:px-3 rounded-xl inline-flex items-center justify-center gap-2 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-foreground/[0.06] active:scale-[0.97] border border-foreground/[0.08] transition-all"
+            >
+              <Search className="w-3.5 h-3.5" aria-hidden="true" />
+              <span className="hidden lg:inline">Cari</span>
+              <kbd className="hidden lg:inline-flex items-center px-1.5 py-0.5 text-[10px] rounded-md bg-foreground/[0.06] text-muted-foreground">
+                Ctrl K
+              </kbd>
+            </button>
+
             <button
               type="button"
               onClick={toggleTheme}
@@ -182,6 +211,14 @@ export default function Header() {
             </button>
           </div>
         </div>
+
+        {/* 1px Scroll Progress Hairline */}
+        <div
+          ref={progressRef}
+          aria-hidden="true"
+          className="h-px w-full bg-foreground/45 origin-left will-change-transform"
+          style={{ transform: "scaleX(0)" }}
+        />
       </header>
 
       {isMenuOpen && (

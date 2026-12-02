@@ -16,6 +16,7 @@ export default function ThreeBackground() {
     const isMobile = window.innerWidth < 768;
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const initialDark = document.documentElement.classList.contains("dark");
+    userPausedRef.current = Boolean(window.__bgPaused);
 
     let renderer;
     try {
@@ -61,13 +62,27 @@ export default function ThreeBackground() {
     renderOnceRef.current = renderOnce;
 
     let mouseX = 0;
+    let scrollProgress = 0;
     let windowHalfX = window.innerWidth / 2;
+
+    const updateScrollProgress = () => {
+      const maxScroll = Math.max(
+        1,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+      scrollProgress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    };
 
     const onDocumentMouseMove = (event) => {
       mouseX = (event.clientX - windowHalfX) * 0.01;
     };
+
     if (!isMobile && !prefersReducedMotion) {
       document.addEventListener("mousemove", onDocumentMouseMove, { passive: true });
+    }
+    if (!prefersReducedMotion) {
+      updateScrollProgress();
+      window.addEventListener("scroll", updateScrollProgress, { passive: true });
     }
 
     const updateVertices = (time) => {
@@ -107,6 +122,13 @@ export default function ThreeBackground() {
         camera.position.x += (targetX - camera.position.x) * 0.05;
       }
 
+      // Gently shift camera elevation and depth with page scroll progress.
+      const targetY = 15 - scrollProgress * 4.5;
+      const targetZ = 30 - scrollProgress * 7;
+      camera.position.y += (targetY - camera.position.y) * 0.06;
+      camera.position.z += (targetZ - camera.position.z) * 0.06;
+      wireframe.rotation.y += (scrollProgress * 0.18 - wireframe.rotation.y) * 0.05;
+
       updateVertices(time);
       renderOnce();
     };
@@ -131,8 +153,10 @@ export default function ThreeBackground() {
     window.addEventListener("resize", onWindowResize, false);
 
     const onMotionToggle = (event) => {
-      userPausedRef.current = Boolean(event.detail?.paused);
-      if (userPausedRef.current) {
+      const paused = Boolean(event.detail?.paused);
+      userPausedRef.current = paused;
+      window.__bgPaused = paused;
+      if (paused) {
         stopLoop();
         renderOnce();
       } else {
@@ -158,6 +182,9 @@ export default function ThreeBackground() {
       if (!isMobile && !prefersReducedMotion) {
         document.removeEventListener("mousemove", onDocumentMouseMove);
       }
+      if (!prefersReducedMotion) {
+        window.removeEventListener("scroll", updateScrollProgress);
+      }
       window.removeEventListener("resize", onWindowResize);
       window.removeEventListener("portfolio:bg-motion", onMotionToggle);
       document.removeEventListener("visibilitychange", onVisibilityChange);
@@ -181,7 +208,6 @@ export default function ThreeBackground() {
     const isDark = resolvedTheme === "dark";
     material.color.setHex(isDark ? 0xffffff : 0x09090b);
     material.opacity = isDark ? 0.08 : 0.06;
-    // Re-render immediately so static frames (reduced motion or paused) reflect the new theme.
     renderOnceRef.current?.();
   }, [resolvedTheme]);
 

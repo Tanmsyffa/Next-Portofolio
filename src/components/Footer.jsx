@@ -1,10 +1,19 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { ArrowUp, Mail, Github, Linkedin, Pause, Play } from "lucide-react";
 import { personalInfo } from "@/data/portfolioData";
 
 export default function Footer() {
   const [bgPaused, setBgPaused] = useState(false);
+
+  useEffect(() => {
+    setBgPaused(Boolean(window.__bgPaused));
+    const onMotionSync = (e) => {
+      setBgPaused(Boolean(e.detail?.paused));
+    };
+    window.addEventListener("portfolio:bg-motion", onMotionSync);
+    return () => window.removeEventListener("portfolio:bg-motion", onMotionSync);
+  }, []);
   const currentYear = new Date().getFullYear();
   const githubSocial = personalInfo.socials.find((s) => s.id === "github");
   const linkedinSocial = personalInfo.socials.find((s) => s.id === "linkedin");
