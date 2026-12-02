@@ -49,7 +49,20 @@ export default function Contact() {
     const interval = setInterval(() => {
       setJakartaTime(formatJakartaTime());
     }, 60000);
-    return () => clearInterval(interval);
+
+    const onPrefill = (e) => {
+      const msg = e.detail?.message;
+      if (typeof msg === "string" && msg.trim()) {
+        setFormData((prev) => ({ ...prev, message: msg }));
+        setErrors((prev) => ({ ...prev, message: undefined }));
+      }
+    };
+    window.addEventListener("portfolio:prefill-contact", onPrefill);
+
+    return () => {
+      clearInterval(interval);
+      window.removeEventListener("portfolio:prefill-contact", onPrefill);
+    };
   }, []);
 
   const copyText = async (text) => {

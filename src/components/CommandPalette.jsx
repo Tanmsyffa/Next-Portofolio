@@ -17,8 +17,10 @@ import {
   Linkedin,
   FileText,
   Layers,
+  BookOpen,
 } from "lucide-react";
 import { personalInfo, projects } from "@/data/portfolioData";
+import { technicalNotes } from "@/data/notesData";
 
 export default function CommandPalette() {
   const [isOpen, setIsOpen] = useState(false);
@@ -170,6 +172,25 @@ export default function CommandPalette() {
         action: () => navigateToSection("#kemampuan"),
       },
       {
+        id: "nav-layanan",
+        group: "Navigasi",
+        label: "Layanan & Alur Kerja",
+        keywords: "services freelance kolaborasi alur kerja",
+        icon: Compass,
+        action: () => navigateToSection("#layanan"),
+      },
+      {
+        id: "nav-tulisan",
+        group: "Navigasi",
+        label: "Catatan Teknis (/tulisan)",
+        keywords: "blog tulisan notes arsitektur artikel",
+        icon: BookOpen,
+        action: () => {
+          setIsOpen(false);
+          router.push("/tulisan");
+        },
+      },
+      {
         id: "nav-kontak",
         group: "Navigasi",
         label: "Kontak",
@@ -288,7 +309,20 @@ export default function CommandPalette() {
       },
     }));
 
-    return [...navActions, ...quickActions, ...projectItems];
+    const noteItems = technicalNotes.map((note) => ({
+      id: `note-${note.slug}`,
+      group: "Catatan Teknis",
+      label: note.title,
+      meta: note.category,
+      keywords: `${note.summary} ${note.category}`,
+      icon: BookOpen,
+      action: () => {
+        setIsOpen(false);
+        router.push(`/tulisan/${note.slug}`);
+      },
+    }));
+
+    return [...navActions, ...quickActions, ...noteItems, ...projectItems];
   }, [resolvedTheme, bgPaused, bgMode, copiedEmail, router]);
 
   const filteredItems = useMemo(() => {
@@ -334,7 +368,7 @@ export default function CommandPalette() {
 
   if (!isOpen) return null;
 
-  const groupedOrder = ["Navigasi", "Aksi Cepat", "Proyek"];
+  const groupedOrder = ["Navigasi", "Aksi Cepat", "Catatan Teknis", "Proyek"];
 
   return (
     <div

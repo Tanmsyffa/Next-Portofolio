@@ -5,6 +5,7 @@ import About from "../components/About";
 import Projects from "../components/Projects";
 import GitHubActivity from "../components/GitHubActivity";
 import Skills from "../components/Skills";
+import Services from "../components/Services";
 import Contact from "../components/Contact";
 import Footer from "../components/Footer";
 import { personalInfo, education } from "../data/portfolioData";
@@ -72,6 +73,7 @@ export default function Home() {
           <Projects />
           <GitHubActivity />
           <Skills />
+          <Services />
           <Contact />
         </main>
         <Footer />

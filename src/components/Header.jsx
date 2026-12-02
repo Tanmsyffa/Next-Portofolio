@@ -1,14 +1,16 @@
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import { useRouter } from "next/router";
 import { useTheme } from "next-themes";
 import { Moon, Sun, Menu, X, Search } from "lucide-react";
 import { personalInfo } from "@/data/portfolioData";
 
 const navItems = [
-  { label: "Tentang", href: "/#tentang" },
-  { label: "Proyek", href: "/#proyek" },
-  { label: "Kemampuan", href: "/#kemampuan" },
-  { label: "Kontak", href: "/#kontak" },
+  { label: "Tentang", href: "/#tentang", section: "tentang" },
+  { label: "Proyek", href: "/#proyek", section: "proyek", routePrefix: "/proyek" },
+  { label: "Kemampuan", href: "/#kemampuan", section: "kemampuan" },
+  { label: "Catatan", href: "/tulisan", routePrefix: "/tulisan" },
+  { label: "CV", href: "/cv", routePrefix: "/cv" },
 ];
 
 export default function Header() {
@@ -17,6 +19,7 @@ export default function Header() {
   const [activeSection, setActiveSection] = useState("");
   const menuButtonRef = useRef(null);
   const progressRef = useRef(null);
+  const router = useRouter();
   const { resolvedTheme, setTheme } = useTheme();
 
   useEffect(() => {
@@ -32,12 +35,12 @@ export default function Header() {
         progressRef.current.style.transform = `scaleX(${ratio})`;
       }
 
-      if (window.scrollY < 120) {
+      if (window.location.pathname !== "/" || window.scrollY < 120) {
         setActiveSection("");
         return;
       }
 
-      const sections = navItems.map((item) => item.href.replace(/^\/?#/, ""));
+      const sections = ["tentang", "proyek", "kemampuan", "layanan", "kontak"];
       const scrollPos = window.scrollY + 180;
 
       for (const section of sections) {
@@ -73,7 +76,7 @@ export default function Header() {
       window.removeEventListener("resize", handleResize);
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, []);
+  }, [router.pathname]);
 
   useEffect(() => {
     document.documentElement.style.overflow = isMenuOpen ? "hidden" : "";
@@ -101,6 +104,16 @@ export default function Header() {
     window.dispatchEvent(new CustomEvent("portfolio:open-command-palette"));
   };
 
+  const isNavItemActive = (item) => {
+    if (item.routePrefix && router.pathname.startsWith(item.routePrefix)) {
+      return true;
+    }
+    if (router.pathname === "/" && item.section && activeSection === item.section) {
+      return true;
+    }
+    return false;
+  };
+
   return (
     <>
       <header className="fixed top-0 inset-x-0 z-50 bg-background/85 backdrop-blur-md border-b border-foreground/[0.07] transition-colors">
@@ -118,15 +131,15 @@ export default function Header() {
             </span>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-1" aria-label="Navigasi utama">
+          <nav className="hidden md:flex items-center gap-0.5" aria-label="Navigasi utama">
             {navItems.map((item) => {
-              const isActive = activeSection === item.href.replace(/^\/?#/, "");
+              const isActive = isNavItemActive(item);
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  aria-current={isActive ? "location" : undefined}
-                  className={`relative px-3.5 py-2 text-sm rounded-xl transition-colors ${
+                  aria-current={isActive ? "page" : undefined}
+                  className={`relative px-3 py-2 text-sm rounded-xl transition-colors ${
                     isActive
                       ? "text-foreground font-medium"
                       : "text-muted-foreground hover:text-foreground font-normal"
@@ -136,7 +149,7 @@ export default function Header() {
                   {isActive && (
                     <span
                       aria-hidden="true"
-                      className="absolute inset-x-3.5 -bottom-[13px] h-px bg-foreground"
+                      className="absolute inset-x-3 -bottom-[13px] h-px bg-foreground"
                     />
                   )}
                 </Link>
@@ -234,13 +247,13 @@ export default function Header() {
             aria-label="Navigasi seluler"
           >
             {navItems.map((item, idx) => {
-              const isActive = activeSection === item.href.replace(/^\/?#/, "");
+              const isActive = isNavItemActive(item);
               return (
                 <Link
                   key={item.href}
                   href={item.href}
                   onClick={closeMenu}
-                  className={`min-h-[56px] flex items-center justify-between py-3 text-xl font-semibold tracking-tight transition-opacity ${
+                  className={`min-h-[54px] flex items-center justify-between py-3 text-xl font-semibold tracking-tight transition-opacity ${
                     isActive
                       ? "text-foreground"
                       : "text-muted-foreground hover:text-foreground"

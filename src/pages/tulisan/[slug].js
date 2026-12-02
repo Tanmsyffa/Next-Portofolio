@@ -1,0 +1,209 @@
+import React, { useState } from "react";
+import Head from "next/head";
+import Link from "next/link";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Copy, Check } from "lucide-react";
+import Header from "../../components/Header";
+import Footer from "../../components/Footer";
+import { personalInfo, projects } from "../../data/portfolioData";
+import { technicalNotes } from "../../data/notesData";
+import { handleSpatialPointerMove } from "../../lib/animations";
+
+export async function getStaticPaths() {
+  return {
+    paths: technicalNotes.map((note) => ({ params: { slug: note.slug } })),
+    fallback: false,
+  };
+}
+
+export async function getStaticProps({ params }) {
+  const index = technicalNotes.findIndex((n) => n.slug === params.slug);
+  const note = technicalNotes[index];
+  const relatedProject = note.relatedProjectId
+    ? projects.find((p) => p.id === note.relatedProjectId) || null
+    : null;
+  const prevNote = index > 0 ? technicalNotes[index - 1] : null;
+  const nextNote = index < technicalNotes.length - 1 ? technicalNotes[index + 1] : null;
+
+  return {
+    props: {
+      note,
+      relatedProject: relatedProject
+        ? { id: relatedProject.id, title: relatedProject.title, category: relatedProject.category }
+        : null,
+      prevNote: prevNote ? { slug: prevNote.slug, title: prevNote.title } : null,
+      nextNote: nextNote ? { slug: nextNote.slug, title: nextNote.title } : null,
+    },
+  };
+}
+
+export default function TechnicalNotePage({ note, relatedProject, prevNote, nextNote }) {
+  const [copiedLink, setCopiedLink] = useState(false);
+
+  const pageUrl = `${personalInfo.siteUrl}/tulisan/${note.slug}`;
+  const pageTitle = `${note.title} - ${personalInfo.name}`;
+
+  const handleCopyLink = async () => {
+    const shareUrl = typeof window !== "undefined" ? window.location.href : pageUrl;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = shareUrl;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    }
+    setCopiedLink(true);
+    setTimeout(() => setCopiedLink(false), 2000);
+  };
+
+  return (
+    <>
+      <Head>
+        <title>{pageTitle}</title>
+        <meta name="description" content={note.summary} />
+        <link rel="canonical" href={pageUrl} />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={note.summary} />
+        <meta property="og:type" content="article" />
+        <meta property="og:url" content={pageUrl} />
+        <meta property="og:image" content={personalInfo.ogImage} />
+      </Head>
+
+      <div className="min-h-screen flex flex-col text-foreground">
+        <Header />
+
+        <main
+          id="konten-utama"
+          className="flex-1 max-w-3xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-24 pb-16 sm:pt-28 sm:pb-24"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
+            <Link
+              href="/tulisan"
+              className="min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-2 px-3.5 rounded-xl border border-foreground/[0.08] bg-card/60 text-xs font-medium text-muted-foreground hover:text-foreground hover:border-foreground/20 transition-all"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Semua Catatan</span>
+            </Link>
+
+            <button
+              type="button"
+              onClick={handleCopyLink}
+              className="min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-1.5 px-3.5 rounded-xl border border-foreground/[0.08] bg-card/60 text-xs font-medium text-muted-foreground hover:text-foreground hover:border-foreground/20 transition-all"
+            >
+              {copiedLink ? (
+                <>
+                  <Check className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
+                  <span className="text-emerald-700 dark:text-emerald-400">Tautan Tersalin</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Salin Tautan</span>
+                </>
+              )}
+            </button>
+            <span className="sr-only" aria-live="polite">
+              {copiedLink ? "Tautan catatan berhasil disalin." : ""}
+            </span>
+          </div>
+
+          <article className="spatial-panel rounded-2xl p-6 sm:p-9 mb-8">
+            <div className="relative z-10">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground mb-4">
+                <span className="px-2.5 py-0.5 rounded-lg bg-foreground/[0.06] text-foreground font-medium">
+                  {note.category}
+                </span>
+                <span className="tabular-nums">{note.date}</span>
+                <span>·</span>
+                <span>{note.readTime}</span>
+              </div>
+
+              <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground leading-snug mb-4">
+                {note.title}
+              </h1>
+
+              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed pb-6 mb-7 border-b border-foreground/[0.07]">
+                {note.summary}
+              </p>
+
+              <div className="space-y-7">
+                {note.sections.map((section) => (
+                  <section key={section.heading}>
+                    <h2 className="text-base sm:text-lg font-semibold tracking-tight text-foreground mb-2.5">
+                      {section.heading}
+                    </h2>
+                    <div className="space-y-3 text-sm sm:text-[15px] text-muted-foreground leading-relaxed">
+                      {section.paragraphs.map((paragraph) => (
+                        <p key={paragraph}>{paragraph}</p>
+                      ))}
+                    </div>
+                  </section>
+                ))}
+              </div>
+
+              {relatedProject && (
+                <div className="mt-8 pt-6 border-t border-foreground/[0.07] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <p className="text-xs text-muted-foreground">Proyek terkait</p>
+                    <p className="text-sm font-semibold text-foreground">
+                      {relatedProject.title}
+                    </p>
+                  </div>
+                  <Link
+                    href={`/proyek/${relatedProject.id}`}
+                    className="min-h-[44px] sm:min-h-[38px] inline-flex items-center justify-center gap-1.5 px-4 rounded-xl bg-foreground text-background text-xs font-medium hover:opacity-90 transition-opacity shrink-0"
+                  >
+                    <span>Lihat Studi Kasus Proyek</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </Link>
+                </div>
+              )}
+            </div>
+          </article>
+
+          <nav aria-label="Navigasi antar catatan" className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            {prevNote ? (
+              <Link
+                href={`/tulisan/${prevNote.slug}`}
+                onMouseMove={handleSpatialPointerMove}
+                className="spatial-panel rounded-2xl p-4 sm:p-5 flex flex-col gap-1 group"
+              >
+                <span className="text-xs text-muted-foreground inline-flex items-center gap-1.5 relative z-10">
+                  <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Catatan Sebelumnya</span>
+                </span>
+                <span className="text-sm font-semibold text-foreground tracking-tight line-clamp-1 relative z-10">
+                  {prevNote.title}
+                </span>
+              </Link>
+            ) : (
+              <div />
+            )}
+
+            {nextNote && (
+              <Link
+                href={`/tulisan/${nextNote.slug}`}
+                onMouseMove={handleSpatialPointerMove}
+                className="spatial-panel rounded-2xl p-4 sm:p-5 flex flex-col sm:items-end gap-1 group"
+              >
+                <span className="text-xs text-muted-foreground inline-flex items-center gap-1.5 relative z-10">
+                  <span>Catatan Selanjutnya</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </span>
+                <span className="text-sm font-semibold text-foreground tracking-tight line-clamp-1 relative z-10">
+                  {nextNote.title}
+                </span>
+              </Link>
+            )}
+          </nav>
+        </main>
+
+        <Footer />
+      </div>
+    </>
+  );
+}
