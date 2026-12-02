@@ -7,6 +7,7 @@ export default function ThreeBackground() {
   const materialRef = useRef(null);
   const renderOnceRef = useRef(null);
   const userPausedRef = useRef(false);
+  const modeRef = useRef("terrain");
   const { resolvedTheme } = useTheme();
 
   useEffect(() => {
@@ -17,6 +18,7 @@ export default function ThreeBackground() {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const initialDark = document.documentElement.classList.contains("dark");
     userPausedRef.current = Boolean(window.__bgPaused);
+    modeRef.current = window.__bgMode === "sphere" ? "sphere" : "terrain";
 
     let renderer;
     try {
@@ -32,19 +34,12 @@ export default function ThreeBackground() {
       0.1,
       1000
     );
-    camera.position.y = 15;
-    camera.position.z = 30;
-    camera.rotation.x = -Math.PI / 8;
+    camera.position.set(0, 15, 30);
 
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.5 : 2));
     container.appendChild(renderer.domElement);
 
-    const segments = isMobile ? 18 : 42;
-    const planeGeometry = new THREE.PlaneGeometry(150, 150, segments, segments);
-    planeGeometry.rotateX(-Math.PI / 2);
-
-    const wireframeGeometry = new THREE.WireframeGeometry(planeGeometry);
     const material = new THREE.LineBasicMaterial({
       color: initialDark ? 0xffffff : 0x09090b,
       transparent: true,
@@ -52,8 +47,27 @@ export default function ThreeBackground() {
     });
     materialRef.current = material;
 
-    const wireframe = new THREE.LineSegments(wireframeGeometry, material);
-    scene.add(wireframe);
+    // Geometry 1: Terrain wireframe plane
+    const segments = isMobile ? 18 : 42;
+    const planeGeometry = new THREE.PlaneGeometry(150, 150, segments, segments);
+    planeGeometry.rotateX(-Math.PI / 2);
+    const terrainWireGeometry = new THREE.WireframeGeometry(planeGeometry);
+    const terrainMesh = new THREE.LineSegments(terrainWireGeometry, material);
+    scene.add(terrainMesh);
+
+    // Geometry 2: Sculptural wireframe icosahedron sphere
+    const sphereBaseGeometry = new THREE.IcosahedronGeometry(16, isMobile ? 2 : 3);
+    const sphereWireGeometry = new THREE.WireframeGeometry(sphereBaseGeometry);
+    const sphereMesh = new THREE.LineSegments(sphereWireGeometry, material);
+    sphereMesh.position.set(0, 2, -4);
+    scene.add(sphereMesh);
+
+    const syncVisibility = () => {
+      const isSphere = modeRef.current === "sphere";
+      terrainMesh.visible = !isSphere;
+      sphereMesh.visible = isSphere;
+    };
+    syncVisibility();
 
     const renderOnce = () => {
       camera.lookAt(scene.position);
@@ -62,8 +76,13 @@ export default function ThreeBackground() {
     renderOnceRef.current = renderOnce;
 
     let mouseX = 0;
+    let mouseY = 0;
     let scrollProgress = 0;
     let windowHalfX = window.innerWidth / 2;
+    let windowHalfY = window.innerHeight / 2;
+
+    // Subtle decaying physics ripple triggered by clicks on non-interactive canvas area.
+    const ripple = { active: false, x: 0, z: 0, startTime: 0 };
 
     const updateScrollProgress = () => {
       const maxScroll = Math.max(
@@ -75,6 +94,25 @@ export default function ThreeBackground() {
 
     const onDocumentMouseMove = (event) => {
       mouseX = (event.clientX - windowHalfX) * 0.01;
+      mouseY = (event.clientY - windowHalfY) * 0.005;
+    };
+
+    const clock = new THREE.Clock();
+    let elapsedOffset = 0;
+    let animationFrameId = null;
+
+    const getCurrentTime = () =>
+      elapsedOffset + (clock.running ? clock.getElapsedTime() : 0);
+
+    const onDocumentClick = (event) => {
+      if (prefersReducedMotion || userPausedRef.current) return;
+      if (event.target.closest("a, button, input, textarea, [role='dialog']")) return;
+      const nx = (event.clientX / window.innerWidth) * 2 - 1;
+      const ny = (event.clientY / window.innerHeight) * 2 - 1;
+      ripple.active = true;
+      ripple.x = nx * 42;
+      ripple.z = ny * 36;
+      ripple.startTime = getCurrentTime();
     };
 
     if (!isMobile && !prefersReducedMotion) {
@@ -83,24 +121,37 @@ export default function ThreeBackground() {
     if (!prefersReducedMotion) {
       updateScrollProgress();
       window.addEventListener("scroll", updateScrollProgress, { passive: true });
+      document.addEventListener("click", onDocumentClick, { passive: true });
     }
 
-    const updateVertices = (time) => {
+    const updateTerrainVertices = (time) => {
       const waveSpeed = isMobile ? 0.28 : 0.45;
-      const positions = wireframeGeometry.attributes.position.array;
+      const positions = terrainWireGeometry.attributes.position.array;
+      const rippleAge = ripple.active ? time - ripple.startTime : 99;
+      if (rippleAge > 3.2) {
+        ripple.active = false;
+      }
+
       for (let i = 0; i < positions.length; i += 3) {
         const x = positions[i];
         const z = positions[i + 2];
-        positions[i + 1] =
+        let y =
           Math.sin(x * 0.1 + time * waveSpeed) * 2 +
           Math.cos(z * 0.1 + time * (waveSpeed * 0.8)) * 2;
-      }
-      wireframeGeometry.attributes.position.needsUpdate = true;
-    };
 
-    const clock = new THREE.Clock();
-    let elapsedOffset = 0;
-    let animationFrameId = null;
+        if (ripple.active) {
+          const dx = x - ripple.x;
+          const dz = z - ripple.z;
+          const dist = Math.sqrt(dx * dx + dz * dz);
+          const waveFront = rippleAge * 26;
+          const envelope = Math.exp(-Math.pow((dist - waveFront) / 10, 2)) * Math.exp(-rippleAge * 1.1);
+          y += Math.sin(dist * 0.35 - rippleAge * 8) * 3.2 * envelope;
+        }
+
+        positions[i + 1] = y;
+      }
+      terrainWireGeometry.attributes.position.needsUpdate = true;
+    };
 
     const stopLoop = () => {
       if (animationFrameId !== null) {
@@ -122,14 +173,30 @@ export default function ThreeBackground() {
         camera.position.x += (targetX - camera.position.x) * 0.05;
       }
 
-      // Gently shift camera elevation and depth with page scroll progress.
-      const targetY = 15 - scrollProgress * 4.5;
-      const targetZ = 30 - scrollProgress * 7;
-      camera.position.y += (targetY - camera.position.y) * 0.06;
-      camera.position.z += (targetZ - camera.position.z) * 0.06;
-      wireframe.rotation.y += (scrollProgress * 0.18 - wireframe.rotation.y) * 0.05;
+      if (modeRef.current === "sphere") {
+        const targetY = 3 - scrollProgress * 4 + (isMobile ? 0 : -mouseY * 0.6);
+        const targetZ = 34 - scrollProgress * 6;
+        camera.position.y += (targetY - camera.position.y) * 0.06;
+        camera.position.z += (targetZ - camera.position.z) * 0.06;
 
-      updateVertices(time);
+        sphereMesh.rotation.y = time * 0.12 + scrollProgress * 1.1;
+        sphereMesh.rotation.x = time * 0.07 + scrollProgress * 0.45;
+        const pulse = ripple.active
+          ? 1 + Math.max(0, 1 - (time - ripple.startTime) / 1.4) * 0.06
+          : 1;
+        sphereMesh.scale.setScalar(pulse);
+        if (ripple.active && time - ripple.startTime > 1.5) {
+          ripple.active = false;
+        }
+      } else {
+        const targetY = 15 - scrollProgress * 4.5;
+        const targetZ = 30 - scrollProgress * 7;
+        camera.position.y += (targetY - camera.position.y) * 0.06;
+        camera.position.z += (targetZ - camera.position.z) * 0.06;
+        terrainMesh.rotation.y += (scrollProgress * 0.18 - terrainMesh.rotation.y) * 0.05;
+        updateTerrainVertices(time);
+      }
+
       renderOnce();
     };
 
@@ -143,6 +210,7 @@ export default function ThreeBackground() {
 
     const onWindowResize = () => {
       windowHalfX = window.innerWidth / 2;
+      windowHalfY = window.innerHeight / 2;
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
@@ -165,6 +233,20 @@ export default function ThreeBackground() {
     };
     window.addEventListener("portfolio:bg-motion", onMotionToggle);
 
+    const onModeToggle = (event) => {
+      const nextMode = event.detail?.mode === "sphere" ? "sphere" : "terrain";
+      modeRef.current = nextMode;
+      window.__bgMode = nextMode;
+      syncVisibility();
+      if (nextMode === "sphere") {
+        camera.position.set(0, 3, 34);
+      } else {
+        camera.position.set(0, 15, 30);
+      }
+      renderOnce();
+    };
+    window.addEventListener("portfolio:bg-mode", onModeToggle);
+
     const onVisibilityChange = () => {
       if (document.hidden) {
         stopLoop();
@@ -174,7 +256,7 @@ export default function ThreeBackground() {
     };
     document.addEventListener("visibilitychange", onVisibilityChange);
 
-    updateVertices(0);
+    updateTerrainVertices(0);
     renderOnce();
     startLoop();
 
@@ -184,14 +266,18 @@ export default function ThreeBackground() {
       }
       if (!prefersReducedMotion) {
         window.removeEventListener("scroll", updateScrollProgress);
+        document.removeEventListener("click", onDocumentClick);
       }
       window.removeEventListener("resize", onWindowResize);
       window.removeEventListener("portfolio:bg-motion", onMotionToggle);
+      window.removeEventListener("portfolio:bg-mode", onModeToggle);
       document.removeEventListener("visibilitychange", onVisibilityChange);
       stopLoop();
 
       planeGeometry.dispose();
-      wireframeGeometry.dispose();
+      terrainWireGeometry.dispose();
+      sphereBaseGeometry.dispose();
+      sphereWireGeometry.dispose();
       material.dispose();
       materialRef.current = null;
       renderOnceRef.current = null;

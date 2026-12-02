@@ -96,6 +96,28 @@ export const projects = [
       "Integrasi model Whisper AI untuk konversi suara ke teks dan teks ke suara",
       "Autentikasi berbasis OTP dengan pemisahan peran Supervisor dan Employee",
     ],
+    architecture: [
+      {
+        layer: "Client",
+        step: "React Workspace",
+        detail: "Antarmuka manajemen tugas kolaboratif untuk peran Supervisor dan Employee dengan papan status Draft, On Progress, dan Done.",
+      },
+      {
+        layer: "Auth",
+        step: "OTP & Role Guard",
+        detail: "Alur otentikasi berbasis OTP serta pembatasan hak akses fitur berdasarkan peran pengguna.",
+      },
+      {
+        layer: "Backend",
+        step: "Node.js API",
+        detail: "Pengelolaan endpoint tugas, alur status workflow, serta jembatan pemrosesan audio/teks.",
+      },
+      {
+        layer: "AI Engine",
+        step: "Whisper AI",
+        detail: "Pemrosesan speech-to-text dan text-to-speech untuk mempercepat pencatatan dan pembacaan tugas.",
+      },
+    ],
     tags: ["React", "Node.js", "Whisper AI", "Task Management"],
     link: null,
     github: null,
@@ -134,6 +156,28 @@ export const projects = [
       "Integrasi layanan backend Python dan model Deep Learning untuk klasifikasi ancaman",
       "Penyajian laporan forensik terstruktur beserta bukti visual otomatis",
     ],
+    architecture: [
+      {
+        layer: "Frontend",
+        step: "TypeScript Web UI",
+        detail: "Antarmuka unggah tautan, file APK, atau dokumen sekaligus penampil laporan forensik dan bukti visual.",
+      },
+      {
+        layer: "Analysis",
+        step: "Python Engine",
+        detail: "Layanan ekstraksi metadata tautan, struktur APK, dan dokumen sebelum dikirim ke model klasifikasi.",
+      },
+      {
+        layer: "Model",
+        step: "Deep Learning",
+        detail: "Deteksi pola phishing dan malware untuk menghasilkan penilaian risiko ancaman.",
+      },
+      {
+        layer: "Output",
+        step: "Forensic Report",
+        detail: "Ringkasan temuan keamanan terstruktur dan bukti visual otomatis yang mudah dibaca pengguna.",
+      },
+    ],
     tags: ["TypeScript", "Python", "Deep Learning", "Security"],
     link: "https://phishdeep.vercel.app",
     github: "https://github.com/Tanmsyffa/phishdeep",
@@ -171,6 +215,28 @@ export const projects = [
       "Pemindaian struk belanja otomatis menggunakan OCR Google ML Kit",
       "Ekstraksi item dan pembagian tagihan grup dibantu Gemini AI",
       "Antarmuka mobile lintas platform berbasis Flutter dan Dart",
+    ],
+    architecture: [
+      {
+        layer: "Mobile UI",
+        step: "Flutter & Dart",
+        detail: "Pengambilan gambar struk, pengaturan peserta grup, dan tampilan ringkasan pembagian biaya.",
+      },
+      {
+        layer: "On-Device OCR",
+        step: "Google ML Kit",
+        detail: "Membaca teks mentah dari foto struk belanja secara cepat langsung di perangkat.",
+      },
+      {
+        layer: "AI Parsing",
+        step: "Gemini AI",
+        detail: "Mengelompokkan nama item, kuantitas, harga, pajak, dan subtotal menjadi data terstruktur.",
+      },
+      {
+        layer: "Calculator",
+        step: "Split Bill Engine",
+        detail: "Menghitung pembagian tagihan tiap anggota grup secara otomatis sesuai item yang dipilih.",
+      },
     ],
     tags: ["Flutter", "Dart", "Gemini AI", "ML Kit"],
     link: null,
@@ -247,6 +313,28 @@ export const projects = [
     role: "Full-Stack & ML Integration Developer",
     description:
       "Aplikasi web cuaca real-time, prediksi berbasis Machine Learning, dan analisis historis kawasan Rempoa menggunakan Open-Meteo, OpenWeather, dan OpenAQ.",
+    architecture: [
+      {
+        layer: "Data Feeds",
+        step: "Open-Meteo, OpenWeather, OpenAQ",
+        detail: "Pengumpulan data cuaca real-time, prakiraan, dan kualitas udara kawasan Rempoa.",
+      },
+      {
+        layer: "ML Service",
+        step: "Python ML",
+        detail: "Pemrosesan prediksi berbasis Machine Learning dan analisis tren historis.",
+      },
+      {
+        layer: "Web App",
+        step: "Laravel Dashboard",
+        detail: "Penyajian visualisasi kondisi cuaca, kualitas udara, dan histori dalam satu dashboard web.",
+      },
+      {
+        layer: "Deployment",
+        step: "Docker",
+        detail: "Isolasi environment layanan PHP/Laravel dan Python ML agar konsisten saat dijalankan.",
+      },
+    ],
     tags: ["Laravel", "PHP", "Python ML", "Docker"],
     link: null,
     github: "https://github.com/Tanmsyffa/Rempoa_Weather_Insight",

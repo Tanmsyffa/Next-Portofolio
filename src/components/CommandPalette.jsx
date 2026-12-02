@@ -15,6 +15,8 @@ import {
   Check,
   Github,
   Linkedin,
+  FileText,
+  Layers,
 } from "lucide-react";
 import { personalInfo, projects } from "@/data/portfolioData";
 
@@ -24,6 +26,7 @@ export default function CommandPalette() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [bgPaused, setBgPaused] = useState(false);
+  const [bgMode, setBgMode] = useState("terrain");
   const inputRef = useRef(null);
   const lastFocusRef = useRef(null);
   const router = useRouter();
@@ -31,6 +34,7 @@ export default function CommandPalette() {
 
   useEffect(() => {
     setBgPaused(Boolean(window.__bgPaused));
+    setBgMode(window.__bgMode === "sphere" ? "sphere" : "terrain");
 
     const handleGlobalKeyDown = (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
@@ -51,13 +55,19 @@ export default function CommandPalette() {
       setBgPaused(Boolean(e.detail?.paused));
     };
 
+    const handleModeSync = (e) => {
+      setBgMode(e.detail?.mode === "sphere" ? "sphere" : "terrain");
+    };
+
     window.addEventListener("keydown", handleGlobalKeyDown);
     window.addEventListener("portfolio:open-command-palette", handleOpenEvent);
     window.addEventListener("portfolio:bg-motion", handleMotionSync);
+    window.addEventListener("portfolio:bg-mode", handleModeSync);
     return () => {
       window.removeEventListener("keydown", handleGlobalKeyDown);
       window.removeEventListener("portfolio:open-command-palette", handleOpenEvent);
       window.removeEventListener("portfolio:bg-motion", handleMotionSync);
+      window.removeEventListener("portfolio:bg-mode", handleModeSync);
     };
   }, []);
 
@@ -170,6 +180,17 @@ export default function CommandPalette() {
 
     const quickActions = [
       {
+        id: "act-cv",
+        group: "Aksi Cepat",
+        label: "Buka CV / Cetak PDF (/cv)",
+        keywords: "cv resume pdf cetak print",
+        icon: FileText,
+        action: () => {
+          setIsOpen(false);
+          router.push("/cv");
+        },
+      },
+      {
         id: "act-theme",
         group: "Aksi Cepat",
         label: resolvedTheme === "dark" ? "Ganti ke Mode Terang" : "Ganti ke Mode Gelap",
@@ -177,6 +198,23 @@ export default function CommandPalette() {
         icon: resolvedTheme === "dark" ? Sun : Moon,
         action: () => {
           setTheme(resolvedTheme === "dark" ? "light" : "dark");
+          setIsOpen(false);
+        },
+      },
+      {
+        id: "act-bg-mode",
+        group: "Aksi Cepat",
+        label:
+          bgMode === "terrain"
+            ? "Ganti Geometri 3D ke Sphere"
+            : "Ganti Geometri 3D ke Terrain",
+        keywords: "3d wireframe sphere terrain bentuk mode",
+        icon: Layers,
+        action: () => {
+          const nextMode = bgMode === "terrain" ? "sphere" : "terrain";
+          window.dispatchEvent(
+            new CustomEvent("portfolio:bg-mode", { detail: { mode: nextMode } })
+          );
           setIsOpen(false);
         },
       },
@@ -250,7 +288,7 @@ export default function CommandPalette() {
     }));
 
     return [...navActions, ...quickActions, ...projectItems];
-  }, [resolvedTheme, bgPaused, copiedEmail, router]);
+  }, [resolvedTheme, bgPaused, bgMode, copiedEmail, router]);
 
   const filteredItems = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -322,7 +360,7 @@ export default function CommandPalette() {
             type="button"
             onClick={() => setIsOpen(false)}
             aria-label="Tutup Command Palette"
-            className="min-w-[36px] min-h-[36px] rounded-lg inline-flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-foreground/[0.06] shrink-0"
+            className="min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] rounded-lg inline-flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-foreground/[0.06] shrink-0"
           >
             <X className="w-4 h-4" aria-hidden="true" />
           </button>

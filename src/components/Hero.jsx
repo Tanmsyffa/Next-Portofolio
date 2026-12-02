@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { ArrowRight, Mail, Github, Linkedin, MapPin, Download } from "lucide-react";
+import { ArrowRight, Mail, Github, Linkedin, MapPin, FileText } from "lucide-react";
 import { personalInfo, education } from "@/data/portfolioData";
 import { fadeUpVariant, staggerContainer } from "@/lib/animations";
 
@@ -87,7 +87,7 @@ export default function Hero() {
 
           <motion.div
             variants={fadeUpVariant}
-            className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 mb-6 sm:mb-8 w-full sm:w-auto"
+            className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 mb-6 sm:mb-8 w-full sm:w-auto"
           >
             <Link
               href="#proyek"
@@ -104,16 +104,13 @@ export default function Hero() {
               <span>Hubungi Saya</span>
             </Link>
 
-            {personalInfo.resumeUrl && (
-              <a
-                href={personalInfo.resumeUrl}
-                download
-                className="min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 rounded-xl border border-foreground/[0.1] bg-card/60 text-foreground text-sm font-medium hover:bg-foreground/[0.06] hover:border-foreground/20 active:scale-[0.98] transition-all"
-              >
-                <Download className="w-4 h-4" aria-hidden="true" />
-                <span>Unduh CV</span>
-              </a>
-            )}
+            <Link
+              href="/cv"
+              className="min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 rounded-xl border border-foreground/[0.1] bg-card/60 text-muted-foreground hover:text-foreground text-sm font-medium hover:bg-foreground/[0.06] hover:border-foreground/20 active:scale-[0.98] transition-all"
+            >
+              <FileText className="w-4 h-4" aria-hidden="true" />
+              <span>Lihat CV</span>
+            </Link>
           </motion.div>
 
           <motion.div

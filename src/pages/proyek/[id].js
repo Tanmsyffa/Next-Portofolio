@@ -13,6 +13,8 @@ import {
 } from "lucide-react";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
+import ProjectArchitecture from "../../components/ProjectArchitecture";
+import LiveProjectPreview from "../../components/LiveProjectPreview";
 import { personalInfo, projects } from "../../data/portfolioData";
 import { handleSpatialPointerMove } from "../../lib/animations";
 
@@ -172,6 +174,14 @@ export default function ProjectDetailPage({ project, prevProject, nextProject })
                 {project.description}
               </p>
 
+              {project.architecture && project.architecture.length > 0 && (
+                <ProjectArchitecture nodes={project.architecture} />
+              )}
+
+              {project.link && project.id !== "personal-portfolio" && (
+                <LiveProjectPreview url={project.link} title={project.title} />
+              )}
+
               {project.highlights && project.highlights.length > 0 && (
                 <div className="mb-7 pt-6 border-t border-foreground/[0.07]">
                   <h2 className="text-sm font-semibold text-foreground tracking-tight mb-3">
@@ -200,7 +210,7 @@ export default function ProjectDetailPage({ project, prevProject, nextProject })
                     <Link
                       key={tag}
                       href={`/?tech=${encodeURIComponent(tag)}#proyek`}
-                      className="min-h-[36px] inline-flex items-center px-3 rounded-lg border border-foreground/[0.08] bg-foreground/[0.04] text-xs font-medium text-muted-foreground hover:text-foreground hover:border-foreground/20 transition-colors"
+                      className="min-h-[44px] sm:min-h-[36px] inline-flex items-center px-3 rounded-lg border border-foreground/[0.08] bg-foreground/[0.04] text-xs font-medium text-muted-foreground hover:text-foreground hover:border-foreground/20 transition-colors"
                     >
                       {tag}
                     </Link>

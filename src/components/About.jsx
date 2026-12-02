@@ -62,7 +62,7 @@ export default function About() {
             className="spatial-panel lg:col-span-5 rounded-2xl p-5 sm:p-6"
           >
             <div className="relative z-10">
-              <div className="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-foreground/[0.07]">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-foreground/[0.07]">
                 <div className="inline-flex items-center gap-2 text-muted-foreground">
                   <GraduationCap className="w-4 h-4 text-foreground" aria-hidden="true" />
                   <span className="text-xs font-medium">Pendidikan Formal</span>
@@ -105,7 +105,7 @@ export default function About() {
                 className="spatial-panel rounded-2xl p-5 sm:p-6 flex flex-col justify-between"
               >
                 <div className="relative z-10">
-                  <div className="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-foreground/[0.07]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-foreground/[0.07]">
                     <div className="inline-flex items-center gap-2 text-xs text-muted-foreground">
                       <Briefcase className="w-4 h-4 text-foreground shrink-0" aria-hidden="true" />
                       <span className="font-medium tabular-nums">

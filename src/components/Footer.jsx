@@ -1,18 +1,27 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { ArrowUp, Mail, Github, Linkedin, Pause, Play } from "lucide-react";
+import { ArrowUp, Mail, Github, Linkedin, Pause, Play, Layers } from "lucide-react";
 import { personalInfo } from "@/data/portfolioData";
 
 export default function Footer() {
   const [bgPaused, setBgPaused] = useState(false);
+  const [bgMode, setBgMode] = useState("terrain");
 
   useEffect(() => {
     setBgPaused(Boolean(window.__bgPaused));
+    setBgMode(window.__bgMode === "sphere" ? "sphere" : "terrain");
     const onMotionSync = (e) => {
       setBgPaused(Boolean(e.detail?.paused));
     };
+    const onModeSync = (e) => {
+      setBgMode(e.detail?.mode === "sphere" ? "sphere" : "terrain");
+    };
     window.addEventListener("portfolio:bg-motion", onMotionSync);
-    return () => window.removeEventListener("portfolio:bg-motion", onMotionSync);
+    window.addEventListener("portfolio:bg-mode", onModeSync);
+    return () => {
+      window.removeEventListener("portfolio:bg-motion", onMotionSync);
+      window.removeEventListener("portfolio:bg-mode", onModeSync);
+    };
   }, []);
   const currentYear = new Date().getFullYear();
   const githubSocial = personalInfo.socials.find((s) => s.id === "github");
@@ -34,6 +43,16 @@ export default function Footer() {
     if (typeof window !== "undefined") {
       window.dispatchEvent(
         new CustomEvent("portfolio:bg-motion", { detail: { paused: nextPaused } })
+      );
+    }
+  };
+
+  const toggleBackgroundMode = () => {
+    const nextMode = bgMode === "terrain" ? "sphere" : "terrain";
+    setBgMode(nextMode);
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(
+        new CustomEvent("portfolio:bg-mode", { detail: { mode: nextMode } })
       );
     }
   };
@@ -108,6 +127,15 @@ export default function Footer() {
             >
               <Mail className="w-4 h-4" aria-hidden="true" />
             </a>
+
+            <button
+              type="button"
+              onClick={toggleBackgroundMode}
+              className="min-h-[44px] sm:min-h-[38px] px-3 inline-flex items-center gap-1.5 rounded-xl border border-foreground/[0.08] text-xs font-medium text-muted-foreground hover:bg-foreground/[0.06] hover:text-foreground transition-colors"
+            >
+              <Layers className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>3D: {bgMode === "terrain" ? "Terrain" : "Sphere"}</span>
+            </button>
 
             <button
               type="button"

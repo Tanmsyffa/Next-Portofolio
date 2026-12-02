@@ -153,3 +153,31 @@ html.lenis body {
     background: hsl(var(--foreground) / 0.35);
   }
 }
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #09090b !important;
+  }
+
+  .no-print,
+  canvas {
+    display: none !important;
+  }
+
+  .cv-sheet {
+    background: #ffffff !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .cv-sheet::before {
+    display: none !important;
+  }
+}
