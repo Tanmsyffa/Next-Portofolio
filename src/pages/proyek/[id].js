@@ -10,6 +10,7 @@ import {
   Lock,
   Copy,
   Check,
+  BookOpen,
 } from "lucide-react";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
@@ -17,6 +18,7 @@ import ProjectArchitecture from "../../components/ProjectArchitecture";
 import LiveProjectPreview from "../../components/LiveProjectPreview";
 import GitHubRepoMeta from "../../components/GitHubRepoMeta";
 import { personalInfo, projects } from "../../data/portfolioData";
+import { technicalNotes } from "../../data/notesData";
 import { handleSpatialPointerMove } from "../../lib/animations";
 
 export async function getStaticPaths() {
@@ -31,10 +33,15 @@ export async function getStaticProps({ params }) {
   const project = projects[index];
   const prevProject = index > 0 ? projects[index - 1] : null;
   const nextProject = index < projects.length - 1 ? projects[index + 1] : null;
+  const relatedNote =
+    technicalNotes.find((note) => note.relatedProjectId === project.id) || null;
 
   return {
     props: {
       project,
+      relatedNote: relatedNote
+        ? { slug: relatedNote.slug, title: relatedNote.title }
+        : null,
       prevProject: prevProject
         ? { id: prevProject.id, title: prevProject.title, category: prevProject.category }
         : null,
@@ -45,7 +52,12 @@ export async function getStaticProps({ params }) {
   };
 }
 
-export default function ProjectDetailPage({ project, prevProject, nextProject }) {
+export default function ProjectDetailPage({
+  project,
+  relatedNote,
+  prevProject,
+  nextProject,
+}) {
   const [copiedLink, setCopiedLink] = useState(false);
 
   const pageUrl = `${personalInfo.siteUrl}/proyek/${project.id}`;
@@ -248,6 +260,16 @@ export default function ProjectDetailPage({ project, prevProject, nextProject })
                     <Github className="w-4 h-4" aria-hidden="true" />
                     <span>Lihat Kode di GitHub</span>
                   </a>
+                )}
+
+                {relatedNote && (
+                  <Link
+                    href={`/tulisan/${relatedNote.slug}`}
+                    className="min-h-[44px] inline-flex items-center gap-2 px-5 rounded-xl border border-foreground/[0.1] bg-card/60 text-foreground text-sm font-medium hover:bg-foreground/[0.06] active:scale-[0.98] transition-all"
+                  >
+                    <BookOpen className="w-4 h-4" aria-hidden="true" />
+                    <span>Baca Catatan Teknis</span>
+                  </Link>
                 )}
 
                 {!project.link && !project.github && (
