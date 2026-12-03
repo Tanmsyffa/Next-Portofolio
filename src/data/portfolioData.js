@@ -54,6 +54,10 @@ export const certifications = [
     date: "3 Agu 2026",
     credentialId: "10034/DL.01.04/8/2026",
     note: "Rata-rata penilaian: 91,625 (Sangat Memuaskan)",
+    previewImages: [
+      { src: "/images/certifications/magang-dpr-ri.jpg", label: "Sertifikat Magang" },
+      { src: "/images/certifications/magang-dpr-ri-nilai.jpg", label: "Lampiran Penilaian" },
+    ],
     credentialUrl:
       "/sertif/signed-2026726-SERTIFIKAT%20MAGANG%20SULTAN%20TAMMAM%20MUSYAFFA.pdf",
   },
@@ -63,6 +67,9 @@ export const certifications = [
     year: "2026",
     date: "28 Apr 2026",
     credentialId: "02253/H8/CSR/MBA2/IV/2026",
+    previewImages: [
+      { src: "/images/certifications/hacktiv8-ai.jpg", label: "Sertifikat" },
+    ],
     credentialUrl:
       "/sertif/AI_Productivity_and_AI_API_Integration_for_Developers.pdf",
   },
@@ -72,6 +79,9 @@ export const certifications = [
     year: "2025",
     date: "28 Jul 2025",
     credentialId: "F/UBL/FTI/000/031/07/25",
+    previewImages: [
+      { src: "/images/certifications/ubl-algorithm.jpg", label: "Sertifikat" },
+    ],
     credentialUrl: "/sertif/BasicAlgorithm.pdf",
   },
   {
@@ -80,6 +90,9 @@ export const certifications = [
     year: "2026",
     date: "4 Okt 2026",
     credentialId: "MS-WBNR1001-2026-014",
+    previewImages: [
+      { src: "/images/certifications/merdeka-siber-web-bugs.jpg", label: "Sertifikat" },
+    ],
     credentialUrl: "/sertif/MS-WBNR1001-2026-014.pdf",
   },
   {
@@ -87,6 +100,9 @@ export const certifications = [
     issuer: "Linuxhackingid",
     year: "2026",
     date: "3 Okt 2026",
+    previewImages: [
+      { src: "/images/certifications/linuxhackingid-bug-bounty.jpg", label: "Sertifikat" },
+    ],
     credentialUrl: "/sertif/sertifikat-sultan-tammam-musyaffa.pdf",
   },
   {
@@ -95,6 +111,9 @@ export const certifications = [
     year: "2026",
     date: "26 Sep 2026",
     credentialId: "B/1507/TI.02.01/09/2026",
+    previewImages: [
+      { src: "/images/certifications/pustekinfo-db-security.jpg", label: "Sertifikat" },
+    ],
     credentialUrl: "/sertif/Sertifikat%20Webinar%20Hackathon%20%234.pdf",
   },
   {
@@ -103,6 +122,9 @@ export const certifications = [
     year: "2026",
     date: "12 Sep 2026",
     credentialId: "B/1119/TI.02.01/08/2026",
+    previewImages: [
+      { src: "/images/certifications/pustekinfo-injection-prevention.jpg", label: "Sertifikat" },
+    ],
     credentialUrl:
       "/sertif/Signed_20260915_1096-Sertifikat_Webinar_3_Hackathon_8-24-1789441155.pdf",
   },

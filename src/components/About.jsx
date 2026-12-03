@@ -1,5 +1,16 @@
-import React from "react";
-import { GraduationCap, Briefcase, Award, ArrowUpRight } from "lucide-react";
+import React, { useState, useEffect, useRef } from "react";
+import Image from "next/image";
+import {
+  GraduationCap,
+  Briefcase,
+  Award,
+  Eye,
+  X,
+  ExternalLink,
+  Download,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 import { m } from "framer-motion";
 import { personalInfo, education, experiences, certifications } from "@/data/portfolioData";
 import { fadeUpVariant, staggerContainer, handleSpatialPointerMove } from "@/lib/animations";
@@ -11,6 +22,52 @@ const corePrinciples = [
 ];
 
 export default function About() {
+  const [selectedCertIndex, setSelectedCertIndex] = useState(null);
+  const [activePage, setActivePage] = useState(0);
+  const closeCertButtonRef = useRef(null);
+  const lastCertTriggerRef = useRef(null);
+
+  const selectedCert =
+    selectedCertIndex !== null ? certifications[selectedCertIndex] || null : null;
+
+  useEffect(() => {
+    if (!selectedCert) return;
+
+    document.documentElement.style.overflow = "hidden";
+    window.__lenis?.stop();
+    const frame = requestAnimationFrame(() => closeCertButtonRef.current?.focus());
+
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setSelectedCertIndex(null);
+      } else if (e.key === "ArrowRight") {
+        setActivePage(0);
+        setSelectedCertIndex((prev) =>
+          prev === null ? 0 : (prev + 1) % certifications.length
+        );
+      } else if (e.key === "ArrowLeft") {
+        setActivePage(0);
+        setSelectedCertIndex((prev) =>
+          prev === null ? 0 : (prev - 1 + certifications.length) % certifications.length
+        );
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      cancelAnimationFrame(frame);
+      document.documentElement.style.overflow = "";
+      window.__lenis?.start();
+      window.removeEventListener("keydown", onKeyDown);
+      lastCertTriggerRef.current?.focus?.();
+    };
+  }, [selectedCert]);
+
+  const openCertModal = (index, e) => {
+    lastCertTriggerRef.current = e.currentTarget;
+    setActivePage(0);
+    setSelectedCertIndex(index);
+  };
   return (
     <section id="tentang" className="py-12 sm:py-20 lg:py-24 border-t border-foreground/[0.07]">
       <m.div
@@ -147,54 +204,229 @@ export default function About() {
           </div>
         </div>
 
-        {/* Optional Verified Certifications */}
+        {/* Verified Certifications with Preview */}
         {certifications.length > 0 && (
           <div className="mt-10 sm:mt-12">
-            <div className="flex items-baseline justify-between mb-4">
-              <h3 className="text-sm sm:text-base font-semibold tracking-tight text-foreground">
-                Sertifikasi &amp; Kredensial
-              </h3>
+            <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+              <div>
+                <h3 className="text-sm sm:text-base font-semibold tracking-tight text-foreground">
+                  Sertifikasi &amp; Kredensial
+                </h3>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  Ketuk kartu untuk melihat pratinjau penuh atau membuka dokumen PDF resmi.
+                </p>
+              </div>
               <span className="text-xs tabular-nums text-muted-foreground">
                 {certifications.length} sertifikat
               </span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
-              {certifications.map((cert) => (
-                <a
-                  key={`${cert.title}-${cert.year}`}
-                  href={cert.credentialUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onMouseMove={handleSpatialPointerMove}
-                  className="spatial-panel rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-3 group"
-                >
-                  <div className="flex items-start gap-3 min-w-0 relative z-10">
-                    <Award className="w-4 h-4 text-foreground shrink-0 mt-0.5" aria-hidden="true" />
-                    <div className="min-w-0">
-                      <p className="text-sm font-semibold text-foreground tracking-tight leading-snug">
-                        {cert.title}
-                      </p>
-                      <p className="text-xs text-muted-foreground mt-1">
-                        {cert.issuer} · <span className="tabular-nums">{cert.date || cert.year}</span>
-                      </p>
-                      {(cert.credentialId || cert.note) && (
-                        <p className="text-[11px] text-muted-foreground/85 mt-0.5 tabular-nums break-words">
-                          {cert.note || `No: ${cert.credentialId}`}
-                        </p>
-                      )}
+              {certifications.map((cert, index) => {
+                const isLead = index === 0;
+                const cover = cert.previewImages?.[0];
+                return (
+                  <button
+                    key={`${cert.title}-${cert.year}`}
+                    type="button"
+                    onClick={(e) => openCertModal(index, e)}
+                    onMouseMove={handleSpatialPointerMove}
+                    className={`spatial-panel rounded-2xl p-4 sm:p-5 text-left group transition-all hover:border-foreground/20 active:scale-[0.99] ${
+                      isLead
+                        ? "sm:col-span-2 grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-5 items-center"
+                        : "flex flex-col justify-between gap-3.5"
+                    }`}
+                  >
+                    {cover && (
+                      <div
+                        className={`relative z-10 w-full overflow-hidden rounded-xl border border-foreground/[0.08] bg-secondary ${
+                          isLead ? "sm:col-span-5 aspect-[16/11]" : "aspect-[16/11]"
+                        }`}
+                      >
+                        <Image
+                          src={cover.src}
+                          alt={`Pratinjau ${cert.title}`}
+                          fill
+                          className="object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
+                          sizes={isLead ? "(max-width: 640px) 100vw, 400px" : "(max-width: 640px) 100vw, 460px"}
+                        />
+                        {cert.previewImages.length > 1 && (
+                          <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-background/85 border border-foreground/[0.12] text-[10px] font-medium text-foreground tabular-nums">
+                            {cert.previewImages.length} halaman
+                          </span>
+                        )}
+                      </div>
+                    )}
+
+                    <div
+                      className={`relative z-10 min-w-0 flex flex-col justify-between gap-3 ${
+                        isLead ? "sm:col-span-7" : "flex-1"
+                      }`}
+                    >
+                      <div className="flex items-start gap-2.5 min-w-0">
+                        <Award className="w-4 h-4 text-foreground shrink-0 mt-0.5" aria-hidden="true" />
+                        <div className="min-w-0">
+                          <p className="text-sm font-semibold text-foreground tracking-tight leading-snug">
+                            {cert.title}
+                          </p>
+                          <p className="text-xs text-muted-foreground mt-1">
+                            {cert.issuer} · <span className="tabular-nums">{cert.date || cert.year}</span>
+                          </p>
+                          {(cert.credentialId || cert.note) && (
+                            <p className="text-[11px] text-muted-foreground/85 mt-0.5 tabular-nums break-words">
+                              {cert.note || `No: ${cert.credentialId}`}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="flex items-center justify-between pt-2.5 border-t border-foreground/[0.07] text-xs font-medium text-muted-foreground group-hover:text-foreground transition-colors">
+                        <span className="inline-flex items-center gap-1.5">
+                          <Eye className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>Lihat Pratinjau</span>
+                        </span>
+                        <span className="text-[11px] tabular-nums">PDF</span>
+                      </div>
                     </div>
-                  </div>
-                  <ArrowUpRight
-                    className="w-4 h-4 text-muted-foreground group-hover:text-foreground shrink-0 relative z-10 transition-colors"
-                    aria-hidden="true"
-                  />
-                </a>
-              ))}
+                  </button>
+                );
+              })}
             </div>
           </div>
         )}
       </m.div>
+
+      {/* Accessible Certificate Preview Modal */}
+      {selectedCert && (
+        <div
+          className="fixed inset-0 z-[75] bg-background/85 flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
+          onClick={() => setSelectedCertIndex(null)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="cert-modal-title"
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-3xl max-h-[90dvh] overflow-y-auto overscroll-contain rounded-2xl border border-foreground/[0.12] bg-card p-4 sm:p-7 shadow-2xl my-auto"
+          >
+            <div className="flex items-start justify-between gap-3 pb-4 mb-4 border-b border-foreground/[0.08]">
+              <div className="min-w-0">
+                <p className="text-xs text-muted-foreground mb-1 tabular-nums">
+                  {selectedCert.issuer} · {selectedCert.date || selectedCert.year}
+                  {selectedCert.credentialId ? ` · No: ${selectedCert.credentialId}` : ""}
+                </p>
+                <h3
+                  id="cert-modal-title"
+                  className="text-base sm:text-xl font-semibold tracking-tight text-foreground leading-snug"
+                >
+                  {selectedCert.title}
+                </h3>
+                {selectedCert.note && (
+                  <p className="text-xs text-muted-foreground mt-1">{selectedCert.note}</p>
+                )}
+              </div>
+
+              <button
+                ref={closeCertButtonRef}
+                type="button"
+                onClick={() => setSelectedCertIndex(null)}
+                aria-label="Tutup pratinjau sertifikat"
+                className="min-w-[44px] min-h-[44px] sm:min-w-[38px] sm:min-h-[38px] rounded-xl inline-flex items-center justify-center border border-foreground/[0.08] text-muted-foreground hover:text-foreground hover:bg-foreground/[0.06] shrink-0 transition-colors"
+              >
+                <X className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
+
+            {selectedCert.previewImages && selectedCert.previewImages.length > 1 && (
+              <div className="flex flex-wrap items-center gap-1.5 mb-3">
+                {selectedCert.previewImages.map((page, pageIdx) => {
+                  const isCurrent = pageIdx === activePage;
+                  return (
+                    <button
+                      key={page.src}
+                      type="button"
+                      onClick={() => setActivePage(pageIdx)}
+                      aria-pressed={isCurrent}
+                      className={`min-h-[44px] sm:min-h-[36px] px-3 rounded-xl text-xs font-medium border transition-colors ${
+                        isCurrent
+                          ? "bg-foreground text-background border-foreground"
+                          : "border-foreground/[0.08] bg-foreground/[0.03] text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      {page.label}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            {selectedCert.previewImages?.[activePage] && (
+              <div className="relative w-full aspect-[16/11] rounded-xl overflow-hidden border border-foreground/[0.08] bg-secondary mb-5">
+                <Image
+                  src={selectedCert.previewImages[activePage].src}
+                  alt={`${selectedCert.title} - ${selectedCert.previewImages[activePage].label}`}
+                  fill
+                  className="object-contain"
+                  sizes="(max-width: 768px) 100vw, 720px"
+                  priority
+                />
+              </div>
+            )}
+
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-foreground/[0.08]">
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActivePage(0);
+                    setSelectedCertIndex(
+                      (selectedCertIndex - 1 + certifications.length) % certifications.length
+                    );
+                  }}
+                  aria-label="Sertifikat sebelumnya"
+                  className="min-w-[44px] min-h-[44px] sm:min-w-[38px] sm:min-h-[38px] rounded-xl inline-flex items-center justify-center border border-foreground/[0.08] text-muted-foreground hover:text-foreground hover:bg-foreground/[0.06] transition-colors"
+                >
+                  <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+                </button>
+                <span className="text-xs tabular-nums text-muted-foreground px-1">
+                  {selectedCertIndex + 1} / {certifications.length}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActivePage(0);
+                    setSelectedCertIndex((selectedCertIndex + 1) % certifications.length);
+                  }}
+                  aria-label="Sertifikat berikutnya"
+                  className="min-w-[44px] min-h-[44px] sm:min-w-[38px] sm:min-h-[38px] rounded-xl inline-flex items-center justify-center border border-foreground/[0.08] text-muted-foreground hover:text-foreground hover:bg-foreground/[0.06] transition-colors"
+                >
+                  <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                </button>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <a
+                  href={selectedCert.credentialUrl}
+                  download
+                  className="min-h-[44px] sm:min-h-[40px] flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 rounded-xl border border-foreground/[0.1] text-foreground text-xs font-medium hover:bg-foreground/[0.06] transition-colors"
+                >
+                  <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Unduh PDF</span>
+                </a>
+                <a
+                  href={selectedCert.credentialUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-[44px] sm:min-h-[40px] flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 rounded-xl bg-foreground text-background text-xs font-medium hover:opacity-90 transition-opacity"
+                >
+                  <span>Buka PDF Asli</span>
+                  <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
