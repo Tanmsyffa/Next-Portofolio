@@ -5,6 +5,7 @@ import {
   personalInfo,
   education,
   experiences,
+  certifications,
   projects,
   skillCategories,
 } from "@/data/portfolioData";
@@ -12,6 +13,7 @@ import { technicalNotes } from "@/data/notesData";
 
 const STARTER_QUESTIONS = [
   "Pernah magang di mana?",
+  "Apa saja sertifikat yang pernah diraih?",
   "Proyek AI apa saja yang pernah dibuat?",
   "Bisa membuat aplikasi Android?",
   "Apa stack utama untuk web?",
@@ -48,6 +50,19 @@ function answerFromPortfolioData(rawQuestion) {
       links: [
         { label: "Studi Kasus SIKERJA", href: "/proyek/sikerja" },
         { label: "Lihat CV Lengkap", href: "/cv" },
+      ],
+    };
+  }
+
+  // 2b. Certifications
+  if (/(sertifikat|sertifikasi|certificate|kredensial|kompetensi|hacktiv8|webinar)/.test(q)) {
+    return {
+      text: `Terdapat ${certifications.length} sertifikat resmi yang dilampirkan di portofolio, antara lain: ${certifications
+        .map((c) => `${c.title} (${c.issuer}, ${c.year})`)
+        .join("; ")}.`,
+      links: [
+        { label: "Lihat Daftar Sertifikat", href: "/#tentang" },
+        { label: "Lihat CV", href: "/cv" },
       ],
     };
   }

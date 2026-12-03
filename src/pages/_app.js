@@ -1,4 +1,5 @@
 import dynamic from "next/dynamic";
+import Head from "next/head";
 import { useRouter } from "next/router";
 import { ThemeProvider } from "next-themes";
 import { Outfit } from "next/font/google";
@@ -36,6 +37,11 @@ function MyApp({ Component, pageProps }) {
       enableSystem
       disableTransitionOnChange={false}
     >
+      <Head>
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+        <meta property="og:locale" content="id_ID" />
+        <meta property="og:site_name" content="Sultan Tammam Musyaffa" />
+      </Head>
       <MotionConfig reducedMotion="user">
         <LazyMotion features={domAnimation} strict>
           <SmoothScroll>

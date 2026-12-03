@@ -33,6 +33,23 @@ export default function CvPage() {
           content={`Curriculum Vitae ${personalInfo.name} - ${personalInfo.role}.`}
         />
         <link rel="canonical" href={`${personalInfo.siteUrl}/cv`} />
+        <meta property="og:title" content={`CV - ${personalInfo.name} (${personalInfo.role})`} />
+        <meta
+          property="og:description"
+          content={`Curriculum Vitae ${personalInfo.name} - ${personalInfo.role}.`}
+        />
+        <meta property="og:type" content="profile" />
+        <meta property="og:url" content={`${personalInfo.siteUrl}/cv`} />
+        <meta property="og:image" content={`${personalInfo.siteUrl}/images/og/cv.jpg`} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={`CV - ${personalInfo.name} (${personalInfo.role})`} />
+        <meta
+          name="twitter:description"
+          content={`Curriculum Vitae ${personalInfo.name} - ${personalInfo.role}.`}
+        />
+        <meta name="twitter:image" content={`${personalInfo.siteUrl}/images/og/cv.jpg`} />
       </Head>
 
       <div className="min-h-screen flex flex-col text-foreground">
@@ -230,7 +247,7 @@ export default function CvPage() {
                 </div>
               </section>
 
-              {/* Sertifikasi (otomatis tampil jika diisi) */}
+              {/* Sertifikasi */}
               {certifications.length > 0 && (
                 <section>
                   <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2 print:text-neutral-600">
@@ -239,7 +256,8 @@ export default function CvPage() {
                   <ul className="space-y-1 text-xs sm:text-sm text-foreground/90 list-disc pl-4 print:text-black">
                     {certifications.map((cert) => (
                       <li key={`${cert.title}-${cert.year}`}>
-                        {cert.title} - {cert.issuer} ({cert.year})
+                        {cert.title} - {cert.issuer} ({cert.date || cert.year})
+                        {cert.credentialId ? ` · ID: ${cert.credentialId}` : ""}
                       </li>
                     ))}
                   </ul>

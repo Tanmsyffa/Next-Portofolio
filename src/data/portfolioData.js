@@ -46,8 +46,67 @@ export const education = {
     "Fokus pada Pengembangan Web, Rekayasa Perangkat Lunak, Struktur Data & Algoritma, Basis Data Relasional, dan Pengembangan Aplikasi Berorientasi Objek.",
 };
 
-// Add verified entries: { title, issuer, year, credentialUrl }
-export const certifications = [];
+export const certifications = [
+  {
+    title: "Sertifikat Magang: Bidang Sistem Informasi dan Infrastruktur Teknologi Informasi",
+    issuer: "Sekretariat Jenderal DPR RI",
+    year: "2026",
+    date: "3 Agu 2026",
+    credentialId: "10034/DL.01.04/8/2026",
+    note: "Rata-rata penilaian: 91,625 (Sangat Memuaskan)",
+    credentialUrl:
+      "/sertif/signed-2026726-SERTIFIKAT%20MAGANG%20SULTAN%20TAMMAM%20MUSYAFFA.pdf",
+  },
+  {
+    title: "AI Productivity and AI API Integration for Developers",
+    issuer: "Hacktiv8 Indonesia (Maju Bareng AI)",
+    year: "2026",
+    date: "28 Apr 2026",
+    credentialId: "02253/H8/CSR/MBA2/IV/2026",
+    credentialUrl:
+      "/sertif/AI_Productivity_and_AI_API_Integration_for_Developers.pdf",
+  },
+  {
+    title: "Basic Computer Algorithm Competency",
+    issuer: "Fakultas Teknologi Informasi - Universitas Budi Luhur",
+    year: "2025",
+    date: "28 Jul 2025",
+    credentialId: "F/UBL/FTI/000/031/07/25",
+    credentialUrl: "/sertif/BasicAlgorithm.pdf",
+  },
+  {
+    title: "Webinar: Mastering High-Impact Web Bugs Access Control & App-Dos",
+    issuer: "Merdeka Siber",
+    year: "2026",
+    date: "4 Okt 2026",
+    credentialId: "MS-WBNR1001-2026-014",
+    credentialUrl: "/sertif/MS-WBNR1001-2026-014.pdf",
+  },
+  {
+    title: "Cybersecurity Webinar: Practical Bug Bounty Dari Desa To NASA",
+    issuer: "Linuxhackingid",
+    year: "2026",
+    date: "3 Okt 2026",
+    credentialUrl: "/sertif/sertifikat-sultan-tammam-musyaffa.pdf",
+  },
+  {
+    title: "Database Security in Practice: from Vulnerable Web App to Hardened Data Layer",
+    issuer: "PUSTEKINFO Setjen DPR RI",
+    year: "2026",
+    date: "26 Sep 2026",
+    credentialId: "B/1507/TI.02.01/09/2026",
+    credentialUrl: "/sertif/Sertifikat%20Webinar%20Hackathon%20%234.pdf",
+  },
+  {
+    title: "Teknik Injection Prevention & Database Hardening",
+    issuer: "PUSTEKINFO Setjen DPR RI",
+    year: "2026",
+    date: "12 Sep 2026",
+    credentialId: "B/1119/TI.02.01/08/2026",
+    credentialUrl:
+      "/sertif/Signed_20260915_1096-Sertifikat_Webinar_3_Hackathon_8-24-1789441155.pdf",
+  },
+];
 
 export const experiences = [
   {

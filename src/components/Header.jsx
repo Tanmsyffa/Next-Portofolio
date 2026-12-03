@@ -9,6 +9,7 @@ const navItems = [
   { label: "Tentang", href: "/#tentang", section: "tentang" },
   { label: "Proyek", href: "/#proyek", section: "proyek", routePrefix: "/proyek" },
   { label: "Kemampuan", href: "/#kemampuan", section: "kemampuan" },
+  { label: "Eksplorasi", href: "/eksplorasi", routePrefix: "/eksplorasi" },
   { label: "Catatan", href: "/tulisan", routePrefix: "/tulisan" },
   { label: "CV", href: "/cv", routePrefix: "/cv" },
 ];
@@ -139,7 +140,7 @@ export default function Header() {
                   key={item.href}
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}
-                  className={`relative px-2.5 lg:px-3 py-2 text-sm whitespace-nowrap rounded-xl transition-colors ${
+                  className={`relative px-2 lg:px-2.5 py-2 text-[13px] lg:text-sm whitespace-nowrap rounded-xl transition-colors ${
                     isActive
                       ? "text-foreground font-medium"
                       : "text-muted-foreground hover:text-foreground font-normal"

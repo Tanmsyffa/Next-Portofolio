@@ -172,12 +172,17 @@ export default function About() {
                   <div className="flex items-start gap-3 min-w-0 relative z-10">
                     <Award className="w-4 h-4 text-foreground shrink-0 mt-0.5" aria-hidden="true" />
                     <div className="min-w-0">
-                      <p className="text-sm font-semibold text-foreground tracking-tight truncate">
+                      <p className="text-sm font-semibold text-foreground tracking-tight leading-snug">
                         {cert.title}
                       </p>
-                      <p className="text-xs text-muted-foreground mt-0.5">
-                        {cert.issuer} · <span className="tabular-nums">{cert.year}</span>
+                      <p className="text-xs text-muted-foreground mt-1">
+                        {cert.issuer} · <span className="tabular-nums">{cert.date || cert.year}</span>
                       </p>
+                      {(cert.credentialId || cert.note) && (
+                        <p className="text-[11px] text-muted-foreground/85 mt-0.5 tabular-nums break-words">
+                          {cert.note || `No: ${cert.credentialId}`}
+                        </p>
+                      )}
                     </div>
                   </div>
                   <ArrowUpRight

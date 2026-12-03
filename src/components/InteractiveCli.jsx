@@ -2,12 +2,19 @@ import React, { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/router";
 import { useTheme } from "next-themes";
 import { Terminal, X, CornerDownLeft } from "lucide-react";
-import { personalInfo, education, projects, skillCategories } from "@/data/portfolioData";
+import {
+  personalInfo,
+  education,
+  certifications,
+  projects,
+  skillCategories,
+} from "@/data/portfolioData";
 import { technicalNotes } from "@/data/notesData";
 
 const HELP_LINES = [
   "Perintah tersedia:",
   "  whoami               Profil singkat & status",
+  "  certs                Daftar sertifikat & kredensial resmi",
   "  projects [kategori]  Daftar proyek (opsional: web, dashboard, android)",
   "  open <id>            Buka halaman studi kasus proyek (contoh: open sikerja)",
   "  notes                Daftar catatan teknis",
@@ -136,7 +143,18 @@ export default function InteractiveCli() {
         `Pendidikan : ${education.degree} - ${education.institution} (${education.period})`,
         `Lokasi     : ${personalInfo.location}`,
         `Status     : ${personalInfo.status}`,
+        `Sertifikat : ${certifications.length} dokumen terverifikasi (ketik "certs")`,
         `Email      : ${personalInfo.contact.email}`,
+      ]);
+      return;
+    }
+
+    if (cmd === "certs") {
+      appendEntry(trimmed, [
+        `Total ${certifications.length} sertifikat resmi:`,
+        ...certifications.map(
+          (c, i) => `  ${i + 1}. ${c.title} - ${c.issuer} (${c.date || c.year})`
+        ),
       ]);
       return;
     }

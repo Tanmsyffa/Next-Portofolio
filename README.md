@@ -1,38 +1,33 @@
-# Next-Portofolio — Sultan Tammam Musyaffa
+# Next-Portofolio - Sultan Tammam Musyaffa
 
-Personal developer portfolio website built with **Next.js (Pages Router)**, **Tailwind CSS**, **Framer Motion**, **Three.js**, and **Lenis**.
+Portofolio pengembang web & Android yang dibangun dengan **Next.js (Pages Router)**, **React 19**, **Tailwind CSS**, **Framer Motion**, **Three.js**, dan **Lenis**.
 
-## Features
+## Fitur Utama
 
-- **Matte Obsidian Monochrome Design** with light/dark mode support (`next-themes`)
-- **Interactive 3D Wireframe Terrain** (`Three.js`) with theme-aware styling, tab-visibility pause, and `prefers-reduced-motion` support
-- **Smooth Scrolling** powered by `Lenis`
-- **Filterable & Paginated Project Showcase** with Live Demo, GitHub repository links, and internal project badges
-- **Responsive Bento Layouts** across About, Skills, and Contact sections
+- **Monokrom Obsidian / Titanium** dengan dukungan mode terang & gelap (`next-themes`) dan tipografi terpadu `Outfit`
+- **Latar 3D GLSL Shader (`Three.js`)** dengan geometri `Terrain`, `Sphere`, dan `Torus`, kendali `Shader Studio` real-time, jeda otomatis saat tab tidak aktif, dan dukungan `prefers-reduced-motion`
+- **Etalase 18 Proyek & Halaman Detail (`/proyek/[id]`)** dengan filter kategori, pencarian, diagram arsitektur, metadata GitHub API, pratinjau langsung terproteksi, dan 7 sertifikat resmi (`public/sertif/`)
+- **Catatan Teknis (`/tulisan` & `/tulisan/[slug]`)** serta RSS feed (`/rss.xml`)
+- **Curriculum Vitae ATS Siap Cetak PDF (`/cv`)**
+- **Lab Eksplorasi Interaktif (`/eksplorasi`)**: Peta relasi 18 proyek & teknologi, Stack Match untuk rekruter, dan tanya jawab berbasis data nyata portofolio
+- **Command Palette (`Ctrl+K`) & Interactive CLI (`` ` ``)**
 
 ## Tech Stack
 
 - **Framework**: Next.js 15, React 19
-- **Styling**: Tailwind CSS 3, `next/font/google` (`Outfit` & `JetBrains Mono`)
-- **Animations & 3D**: Framer Motion, Three.js, Lenis
-- **Icons**: Lucide React
+- **Styling**: Tailwind CSS 3, `next/font/google` (`Outfit`)
+- **Animasi & 3D**: Framer Motion (`LazyMotion` strict), Three.js, Lenis
+- **Ikon**: Lucide React
+
+## Konfigurasi Opsional
+
+Salin `.env.example` menjadi `.env.local` jika ingin mengaktifkan pengiriman form kontak langsung via endpoint eksternal atau menaikkan batas rate GitHub API.
 
 ## Scripts
 
 ```bash
-npm run dev     # Start development server
-npm run build   # Build for production
-npm run start   # Start production server
-npm run lint    # Run ESLint
-```
-
-## Project Structure
-
-```text
-src/
-├── components/         # UI sections (Header, Hero, About, Projects, Skills, Contact, Footer)
-├── data/               # Centralized portfolio data (portfolioData.js)
-├── lib/                # Shared Framer Motion animation variants
-├── pages/              # Next.js Pages Router entrypoints (_app.js, _document.js, index.js)
-└── styles/             # Global styles and CSS theme tokens (globals.css)
+npm run dev     # Menjalankan server development
+npm run build   # Build produksi
+npm run start   # Menjalankan server produksi
+npm run lint    # Menjalankan ESLint
 ```
