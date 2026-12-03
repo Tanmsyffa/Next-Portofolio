@@ -191,8 +191,8 @@ export default function LiveProjectPreview({ url, title, allowEmbed = true }) {
           <div
             className={`relative w-full overflow-hidden rounded-xl border border-foreground/[0.08] bg-background transition-all duration-300 ${
               viewport === "mobile"
-                ? "max-w-[390px] h-[600px]"
-                : "aspect-[16/10] min-h-[340px]"
+                ? "max-w-[390px] h-[min(600px,70dvh)]"
+                : "aspect-[16/10] min-h-[240px] sm:min-h-[340px]"
             }`}
           >
             {!loaded && (

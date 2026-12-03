@@ -5,21 +5,22 @@ import * as THREE from "three";
 const TERRAIN_VERTEX_SHADER = `
   uniform float uTime;
   uniform float uWaveSpeed;
+  uniform float uWaveAmp;
   uniform float uRippleActive;
   uniform vec2 uRippleCenter;
   uniform float uRippleAge;
 
   void main() {
     vec3 pos = position;
-    float y = sin(pos.x * 0.1 + uTime * uWaveSpeed) * 2.0
-            + cos(pos.z * 0.1 + uTime * (uWaveSpeed * 0.8)) * 2.0;
+    float y = sin(pos.x * 0.1 + uTime * uWaveSpeed) * uWaveAmp
+            + cos(pos.z * 0.1 + uTime * (uWaveSpeed * 0.8)) * uWaveAmp;
 
     if (uRippleActive > 0.5 && uRippleAge < 3.2) {
       float dist = length(pos.xz - uRippleCenter);
       float waveFront = uRippleAge * 26.0;
       float diff = (dist - waveFront) / 10.0;
       float envelope = exp(-(diff * diff)) * exp(-uRippleAge * 1.1);
-      y += sin(dist * 0.35 - uRippleAge * 8.0) * 3.2 * envelope;
+      y += sin(dist * 0.35 - uRippleAge * 8.0) * (uWaveAmp * 1.6) * envelope;
     }
 
     pos.y = y;
@@ -36,13 +37,16 @@ const TERRAIN_FRAGMENT_SHADER = `
   }
 `;
 
+const VALID_MODES = new Set(["terrain", "sphere", "torus"]);
+
 export default function ThreeBackground() {
   const containerRef = useRef(null);
   const terrainMaterialRef = useRef(null);
-  const sphereMaterialRef = useRef(null);
+  const lineMaterialRef = useRef(null);
   const renderOnceRef = useRef(null);
   const userPausedRef = useRef(false);
   const modeRef = useRef("terrain");
+  const customOpacityRef = useRef(null);
   const { resolvedTheme } = useTheme();
 
   useEffect(() => {
@@ -59,7 +63,16 @@ export default function ThreeBackground() {
       const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const initialDark = document.documentElement.classList.contains("dark");
       userPausedRef.current = Boolean(window.__bgPaused);
-      modeRef.current = window.__bgMode === "sphere" ? "sphere" : "terrain";
+      modeRef.current = VALID_MODES.has(window.__bgMode) ? window.__bgMode : "terrain";
+
+      const defaultSpeed = isMobile ? 0.28 : 0.45;
+      const defaultAmp = 2.0;
+      const savedConfig = window.__shaderConfig || {};
+      const initialSpeed = typeof savedConfig.speed === "number" ? savedConfig.speed : defaultSpeed;
+      const initialAmp = typeof savedConfig.amplitude === "number" ? savedConfig.amplitude : defaultAmp;
+      if (typeof savedConfig.opacity === "number") {
+        customOpacityRef.current = savedConfig.opacity;
+      }
 
       let renderer;
       try {
@@ -86,7 +99,12 @@ export default function ThreeBackground() {
       container.appendChild(renderer.domElement);
 
       const initialColor = new THREE.Color(initialDark ? 0xffffff : 0x09090b);
-      const initialOpacity = initialDark ? 0.08 : 0.06;
+      const initialOpacity =
+        customOpacityRef.current !== null
+          ? customOpacityRef.current
+          : initialDark
+          ? 0.08
+          : 0.06;
 
       // Geometry 1: GPU-driven wireframe terrain
       const segments = isMobile ? 20 : 44;
@@ -97,7 +115,8 @@ export default function ThreeBackground() {
       const terrainMaterial = new THREE.ShaderMaterial({
         uniforms: {
           uTime: { value: 0 },
-          uWaveSpeed: { value: isMobile ? 0.28 : 0.45 },
+          uWaveSpeed: { value: initialSpeed },
+          uWaveAmp: { value: initialAmp },
           uRippleActive: { value: 0 },
           uRippleCenter: { value: new THREE.Vector2(0, 0) },
           uRippleAge: { value: 10 },
@@ -114,24 +133,36 @@ export default function ThreeBackground() {
       const terrainMesh = new THREE.LineSegments(terrainWireGeometry, terrainMaterial);
       scene.add(terrainMesh);
 
-      // Geometry 2: Sculptural wireframe icosahedron sphere
-      const sphereBaseGeometry = new THREE.IcosahedronGeometry(16, isMobile ? 2 : 3);
-      const sphereWireGeometry = new THREE.WireframeGeometry(sphereBaseGeometry);
-      const sphereMaterial = new THREE.LineBasicMaterial({
+      const sharedLineMaterial = new THREE.LineBasicMaterial({
         color: initialColor.clone(),
         transparent: true,
         opacity: initialOpacity,
       });
-      sphereMaterialRef.current = sphereMaterial;
+      lineMaterialRef.current = sharedLineMaterial;
 
-      const sphereMesh = new THREE.LineSegments(sphereWireGeometry, sphereMaterial);
+      // Geometry 2: Wireframe icosahedron sphere
+      const sphereBaseGeometry = new THREE.IcosahedronGeometry(16, isMobile ? 2 : 3);
+      const sphereWireGeometry = new THREE.WireframeGeometry(sphereBaseGeometry);
+      const sphereMesh = new THREE.LineSegments(sphereWireGeometry, sharedLineMaterial);
       sphereMesh.position.set(0, 2, -4);
       scene.add(sphereMesh);
 
+      // Geometry 3: Sculptural wireframe torus knot
+      const torusBaseGeometry = new THREE.TorusKnotGeometry(
+        10,
+        3,
+        isMobile ? 64 : 110,
+        isMobile ? 10 : 16
+      );
+      const torusWireGeometry = new THREE.WireframeGeometry(torusBaseGeometry);
+      const torusMesh = new THREE.LineSegments(torusWireGeometry, sharedLineMaterial);
+      torusMesh.position.set(0, 1.5, -4);
+      scene.add(torusMesh);
+
       const syncVisibility = () => {
-        const isSphere = modeRef.current === "sphere";
-        terrainMesh.visible = !isSphere;
-        sphereMesh.visible = isSphere;
+        terrainMesh.visible = modeRef.current === "terrain";
+        sphereMesh.visible = modeRef.current === "sphere";
+        torusMesh.visible = modeRef.current === "torus";
       };
       syncVisibility();
 
@@ -204,24 +235,26 @@ export default function ThreeBackground() {
       const animate = () => {
         animationFrameId = requestAnimationFrame(animate);
         const time = elapsedOffset + clock.getElapsedTime();
+        const speedFactor = terrainMaterial.uniforms.uWaveSpeed.value / 0.45;
 
         if (!isMobile) {
           const targetX = mouseX * 0.5;
           camera.position.x += (targetX - camera.position.x) * 0.05;
         }
 
-        if (modeRef.current === "sphere") {
+        if (modeRef.current === "sphere" || modeRef.current === "torus") {
+          const activeMesh = modeRef.current === "sphere" ? sphereMesh : torusMesh;
           const targetY = 3 - scrollProgress * 4 + (isMobile ? 0 : -mouseY * 0.6);
           const targetZ = 34 - scrollProgress * 6;
           camera.position.y += (targetY - camera.position.y) * 0.06;
           camera.position.z += (targetZ - camera.position.z) * 0.06;
 
-          sphereMesh.rotation.y = time * 0.12 + scrollProgress * 1.1;
-          sphereMesh.rotation.x = time * 0.07 + scrollProgress * 0.45;
+          activeMesh.rotation.y = time * 0.12 * speedFactor + scrollProgress * 1.1;
+          activeMesh.rotation.x = time * 0.07 * speedFactor + scrollProgress * 0.45;
           const pulse = ripple.active
             ? 1 + Math.max(0, 1 - (time - ripple.startTime) / 1.4) * 0.06
             : 1;
-          sphereMesh.scale.setScalar(pulse);
+          activeMesh.scale.setScalar(pulse);
           if (ripple.active && time - ripple.startTime > 1.5) {
             ripple.active = false;
           }
@@ -280,18 +313,43 @@ export default function ThreeBackground() {
       window.addEventListener("portfolio:bg-motion", onMotionToggle);
 
       const onModeToggle = (event) => {
-        const nextMode = event.detail?.mode === "sphere" ? "sphere" : "terrain";
+        const requested = event.detail?.mode;
+        const nextMode = VALID_MODES.has(requested) ? requested : "terrain";
         modeRef.current = nextMode;
         window.__bgMode = nextMode;
         syncVisibility();
-        if (nextMode === "sphere") {
-          camera.position.set(0, 3, 34);
-        } else {
+        if (nextMode === "terrain") {
           camera.position.set(0, 15, 30);
+        } else {
+          camera.position.set(0, 3, 34);
         }
         renderOnce();
       };
       window.addEventListener("portfolio:bg-mode", onModeToggle);
+
+      const onShaderConfig = (event) => {
+        const cfg = event.detail || {};
+        window.__shaderConfig = { ...(window.__shaderConfig || {}), ...cfg };
+        if (typeof cfg.speed === "number") {
+          terrainMaterial.uniforms.uWaveSpeed.value = cfg.speed;
+        }
+        if (typeof cfg.amplitude === "number") {
+          terrainMaterial.uniforms.uWaveAmp.value = cfg.amplitude;
+        }
+        if (cfg.opacity === null) {
+          customOpacityRef.current = null;
+          const dark = document.documentElement.classList.contains("dark");
+          const baseOp = dark ? 0.08 : 0.06;
+          terrainMaterial.uniforms.uOpacity.value = baseOp;
+          sharedLineMaterial.opacity = baseOp;
+        } else if (typeof cfg.opacity === "number") {
+          customOpacityRef.current = cfg.opacity;
+          terrainMaterial.uniforms.uOpacity.value = cfg.opacity;
+          sharedLineMaterial.opacity = cfg.opacity;
+        }
+        renderOnce();
+      };
+      window.addEventListener("portfolio:shader-config", onShaderConfig);
 
       const onVisibilityChange = () => {
         if (document.hidden) {
@@ -316,6 +374,7 @@ export default function ThreeBackground() {
         window.removeEventListener("resize", onWindowResize);
         window.removeEventListener("portfolio:bg-motion", onMotionToggle);
         window.removeEventListener("portfolio:bg-mode", onModeToggle);
+        window.removeEventListener("portfolio:shader-config", onShaderConfig);
         document.removeEventListener("visibilitychange", onVisibilityChange);
         stopLoop();
 
@@ -323,10 +382,12 @@ export default function ThreeBackground() {
         terrainWireGeometry.dispose();
         sphereBaseGeometry.dispose();
         sphereWireGeometry.dispose();
+        torusBaseGeometry.dispose();
+        torusWireGeometry.dispose();
         terrainMaterial.dispose();
-        sphereMaterial.dispose();
+        sharedLineMaterial.dispose();
         terrainMaterialRef.current = null;
-        sphereMaterialRef.current = null;
+        lineMaterialRef.current = null;
         renderOnceRef.current = null;
         if (container.contains(renderer.domElement)) {
           container.removeChild(renderer.domElement);
@@ -335,7 +396,6 @@ export default function ThreeBackground() {
       };
     };
 
-    // Defer WebGL initialization slightly until the browser finishes initial paint.
     let idleId = null;
     let timeoutId = null;
     if (typeof window.requestIdleCallback === "function") {
@@ -359,15 +419,20 @@ export default function ThreeBackground() {
   useEffect(() => {
     const isDark = resolvedTheme === "dark";
     const hex = isDark ? 0xffffff : 0x09090b;
-    const opacity = isDark ? 0.08 : 0.06;
+    const opacity =
+      customOpacityRef.current !== null
+        ? customOpacityRef.current
+        : isDark
+        ? 0.08
+        : 0.06;
 
     if (terrainMaterialRef.current) {
       terrainMaterialRef.current.uniforms.uColor.value.setHex(hex);
       terrainMaterialRef.current.uniforms.uOpacity.value = opacity;
     }
-    if (sphereMaterialRef.current) {
-      sphereMaterialRef.current.color.setHex(hex);
-      sphereMaterialRef.current.opacity = opacity;
+    if (lineMaterialRef.current) {
+      lineMaterialRef.current.color.setHex(hex);
+      lineMaterialRef.current.opacity = opacity;
     }
     renderOnceRef.current?.();
   }, [resolvedTheme]);

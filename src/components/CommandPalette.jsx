@@ -18,6 +18,9 @@ import {
   FileText,
   Layers,
   BookOpen,
+  Sliders,
+  Terminal,
+  Network,
 } from "lucide-react";
 import { personalInfo, projects } from "@/data/portfolioData";
 import { technicalNotes } from "@/data/notesData";
@@ -37,7 +40,11 @@ export default function CommandPalette() {
 
   useEffect(() => {
     setBgPaused(Boolean(window.__bgPaused));
-    setBgMode(window.__bgMode === "sphere" ? "sphere" : "terrain");
+    setBgMode(
+      window.__bgMode === "sphere" || window.__bgMode === "torus"
+        ? window.__bgMode
+        : "terrain"
+    );
 
     const handleGlobalKeyDown = (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
@@ -59,7 +66,8 @@ export default function CommandPalette() {
     };
 
     const handleModeSync = (e) => {
-      setBgMode(e.detail?.mode === "sphere" ? "sphere" : "terrain");
+      const m = e.detail?.mode;
+      setBgMode(m === "sphere" || m === "torus" ? m : "terrain");
     };
 
     window.addEventListener("keydown", handleGlobalKeyDown);
@@ -191,6 +199,17 @@ export default function CommandPalette() {
         },
       },
       {
+        id: "nav-eksplorasi",
+        group: "Navigasi",
+        label: "Lab Eksplorasi: Peta, Stack Match & Q&A (/eksplorasi)",
+        keywords: "peta graph constellation stack match tanya assistant eksplorasi",
+        icon: Network,
+        action: () => {
+          setIsOpen(false);
+          router.push("/eksplorasi");
+        },
+      },
+      {
         id: "nav-kontak",
         group: "Navigasi",
         label: "Kontak",
@@ -224,16 +243,36 @@ export default function CommandPalette() {
         },
       },
       {
+        id: "act-shader-studio",
+        group: "Aksi Cepat",
+        label: "Buka 3D GLSL Shader Studio",
+        keywords: "shader 3d glsl studio wireframe speed amplitude torus sphere",
+        icon: Sliders,
+        action: () => {
+          setIsOpen(false);
+          window.dispatchEvent(new CustomEvent("portfolio:open-shader-studio"));
+        },
+      },
+      {
+        id: "act-cli",
+        group: "Aksi Cepat",
+        label: "Buka Interactive CLI (Pintasan: `)",
+        keywords: "cli terminal console shell command",
+        icon: Terminal,
+        action: () => {
+          setIsOpen(false);
+          window.dispatchEvent(new CustomEvent("portfolio:open-cli"));
+        },
+      },
+      {
         id: "act-bg-mode",
         group: "Aksi Cepat",
-        label:
-          bgMode === "terrain"
-            ? "Ganti Geometri 3D ke Sphere"
-            : "Ganti Geometri 3D ke Terrain",
-        keywords: "3d wireframe sphere terrain bentuk mode",
+        label: `Ganti Geometri 3D (Saat ini: ${bgMode})`,
+        keywords: "3d wireframe sphere terrain torus bentuk mode",
         icon: Layers,
         action: () => {
-          const nextMode = bgMode === "terrain" ? "sphere" : "terrain";
+          const order = ["terrain", "sphere", "torus"];
+          const nextMode = order[(order.indexOf(bgMode) + 1) % order.length];
           window.dispatchEvent(
             new CustomEvent("portfolio:bg-mode", { detail: { mode: nextMode } })
           );
@@ -372,7 +411,7 @@ export default function CommandPalette() {
 
   return (
     <div
-      className="fixed inset-0 z-[80] bg-background/85 flex items-start justify-center pt-16 sm:pt-24 px-4 pb-6"
+      className="fixed inset-0 z-[80] bg-background/85 flex items-start justify-center pt-12 sm:pt-24 px-4 pb-6"
       onClick={() => setIsOpen(false)}
     >
       <div
@@ -381,7 +420,7 @@ export default function CommandPalette() {
         aria-label="Command Palette"
         onClick={(e) => e.stopPropagation()}
         onKeyDown={handleKeyDown}
-        className="w-full max-w-lg rounded-2xl border border-foreground/[0.12] bg-card shadow-2xl overflow-hidden flex flex-col max-h-[75dvh]"
+        className="w-full max-w-lg rounded-2xl border border-foreground/[0.12] bg-card shadow-2xl overflow-hidden flex flex-col max-h-[80dvh] sm:max-h-[75dvh]"
       >
         <div className="flex items-center gap-3 px-4 py-1 border-b border-foreground/[0.08] bg-foreground/[0.02] focus-within:border-foreground/30 focus-within:bg-foreground/[0.04] transition-colors">
           <Search className="w-4 h-4 text-muted-foreground shrink-0" aria-hidden="true" />
@@ -395,7 +434,7 @@ export default function CommandPalette() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Ketik perintah, section, atau nama proyek..."
-            className="cmd-search-input w-full h-11 bg-transparent text-sm text-foreground placeholder:text-muted-foreground"
+            className="cmd-search-input w-full h-11 bg-transparent text-base sm:text-sm text-foreground placeholder:text-muted-foreground"
           />
           <button
             type="button"
@@ -441,7 +480,7 @@ export default function CommandPalette() {
                           data-active={isActive}
                           onMouseEnter={() => setActiveIndex(item.globalIdx)}
                           onClick={item.action}
-                          className={`w-full min-h-[42px] px-3 py-2 rounded-xl flex items-center justify-between gap-3 text-left text-xs sm:text-sm transition-colors ${
+                          className={`w-full min-h-[44px] sm:min-h-[40px] px-3 py-2 rounded-xl flex items-center justify-between gap-3 text-left text-xs sm:text-sm transition-colors ${
                             isActive
                               ? "bg-foreground/[0.08] text-foreground font-medium"
                               : "text-muted-foreground hover:text-foreground"

@@ -229,7 +229,7 @@ export default function Projects() {
               })}
             </div>
 
-            <div className="flex items-center justify-between sm:justify-end gap-3 text-xs text-muted-foreground tabular-nums">
+            <div className="flex flex-wrap items-center justify-between sm:justify-end gap-x-3 gap-y-1.5 text-xs text-muted-foreground tabular-nums">
               <span>
                 Menampilkan {filteredProjects.length > 0 ? startIndex + 1 : 0}-{endIndex} dari{" "}
                 {filteredProjects.length} proyek
@@ -239,6 +239,13 @@ export default function Projects() {
                   Hal {currentPage}/{totalPages}
                 </span>
               )}
+              <Link
+                href="/eksplorasi?tab=peta"
+                className="min-h-[44px] sm:min-h-[32px] inline-flex items-center gap-1 font-medium text-foreground hover:opacity-75 transition-opacity"
+              >
+                <span>Peta Relasi</span>
+                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
             </div>
           </div>
         </m.div>

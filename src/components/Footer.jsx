@@ -1,26 +1,19 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { ArrowUp, Mail, Github, Linkedin, Pause, Play, Layers } from "lucide-react";
+import { ArrowUp, Mail, Github, Linkedin, Pause, Play, Sliders, Terminal, Compass } from "lucide-react";
 import { personalInfo } from "@/data/portfolioData";
 
 export default function Footer() {
   const [bgPaused, setBgPaused] = useState(false);
-  const [bgMode, setBgMode] = useState("terrain");
 
   useEffect(() => {
     setBgPaused(Boolean(window.__bgPaused));
-    setBgMode(window.__bgMode === "sphere" ? "sphere" : "terrain");
     const onMotionSync = (e) => {
       setBgPaused(Boolean(e.detail?.paused));
     };
-    const onModeSync = (e) => {
-      setBgMode(e.detail?.mode === "sphere" ? "sphere" : "terrain");
-    };
     window.addEventListener("portfolio:bg-motion", onMotionSync);
-    window.addEventListener("portfolio:bg-mode", onModeSync);
     return () => {
       window.removeEventListener("portfolio:bg-motion", onMotionSync);
-      window.removeEventListener("portfolio:bg-mode", onModeSync);
     };
   }, []);
   const currentYear = new Date().getFullYear();
@@ -47,13 +40,15 @@ export default function Footer() {
     }
   };
 
-  const toggleBackgroundMode = () => {
-    const nextMode = bgMode === "terrain" ? "sphere" : "terrain";
-    setBgMode(nextMode);
+  const openShaderStudio = () => {
     if (typeof window !== "undefined") {
-      window.dispatchEvent(
-        new CustomEvent("portfolio:bg-mode", { detail: { mode: nextMode } })
-      );
+      window.dispatchEvent(new CustomEvent("portfolio:open-shader-studio"));
+    }
+  };
+
+  const openCli = () => {
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new CustomEvent("portfolio:open-cli"));
     }
   };
 
@@ -79,7 +74,7 @@ export default function Footer() {
 
         <div className="w-full h-px bg-foreground/[0.07] mb-6 sm:mb-8" />
 
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
           <div className="flex items-center gap-3">
             <div
               aria-hidden="true"
@@ -128,13 +123,30 @@ export default function Footer() {
               <Mail className="w-4 h-4" aria-hidden="true" />
             </a>
 
-            <button
-              type="button"
-              onClick={toggleBackgroundMode}
+            <Link
+              href="/eksplorasi"
               className="min-h-[44px] sm:min-h-[38px] px-3 inline-flex items-center gap-1.5 rounded-xl border border-foreground/[0.08] text-xs font-medium text-muted-foreground hover:bg-foreground/[0.06] hover:text-foreground transition-colors"
             >
-              <Layers className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>3D: {bgMode === "terrain" ? "Terrain" : "Sphere"}</span>
+              <Compass className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Eksplorasi</span>
+            </Link>
+
+            <button
+              type="button"
+              onClick={openShaderStudio}
+              className="min-h-[44px] sm:min-h-[38px] px-3 inline-flex items-center gap-1.5 rounded-xl border border-foreground/[0.08] text-xs font-medium text-muted-foreground hover:bg-foreground/[0.06] hover:text-foreground transition-colors"
+            >
+              <Sliders className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Shader 3D</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={openCli}
+              className="min-h-[44px] sm:min-h-[38px] px-3 inline-flex items-center gap-1.5 rounded-xl border border-foreground/[0.08] text-xs font-medium text-muted-foreground hover:bg-foreground/[0.06] hover:text-foreground transition-colors"
+            >
+              <Terminal className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>CLI</span>
             </button>
 
             <button

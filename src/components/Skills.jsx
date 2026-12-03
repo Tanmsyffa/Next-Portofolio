@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { m } from "framer-motion";
 import { skillCategories, additionalExpertise, projects } from "@/data/portfolioData";
@@ -85,7 +86,14 @@ export default function Skills() {
               Teknologi &amp; keahlian
             </h2>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1.5">
-              Klik teknologi yang memiliki jumlah proyek untuk langsung memfilter daftar proyek terkait.
+              Klik teknologi yang memiliki jumlah proyek untuk langsung memfilter daftar proyek, atau buka{" "}
+              <Link
+                href="/eksplorasi?tab=stack"
+                className="font-medium text-foreground underline underline-offset-4 hover:opacity-75 transition-opacity"
+              >
+                Stack Match Rekruter
+              </Link>
+              .
             </p>
           </div>
 

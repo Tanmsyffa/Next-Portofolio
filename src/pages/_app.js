@@ -11,6 +11,14 @@ const ThreeBackground = dynamic(() => import("../components/ThreeBackground"), {
   ssr: false,
 });
 
+const ShaderStudio = dynamic(() => import("../components/ShaderStudio"), {
+  ssr: false,
+});
+
+const InteractiveCli = dynamic(() => import("../components/InteractiveCli"), {
+  ssr: false,
+});
+
 const outfit = Outfit({
   subsets: ["latin"],
   variable: "--font-outfit",
@@ -36,6 +44,8 @@ function MyApp({ Component, pageProps }) {
             >
               <ThreeBackground />
               <CommandPalette />
+              <ShaderStudio />
+              <InteractiveCli />
               <m.div
                 key={routeKey}
                 initial={{ opacity: 0, y: 6 }}

@@ -123,10 +123,10 @@ export default function Header() {
             onClick={closeMenu}
             className="min-h-[44px] inline-flex items-center group min-w-0"
           >
-            <span className="font-semibold text-sm text-foreground tracking-tight group-hover:opacity-75 transition-opacity truncate sm:hidden">
+            <span className="font-semibold text-sm sm:text-base text-foreground tracking-tight group-hover:opacity-75 transition-opacity truncate lg:hidden">
               {personalInfo.brandName}
             </span>
-            <span className="hidden sm:inline font-semibold text-base text-foreground tracking-tight group-hover:opacity-75 transition-opacity">
+            <span className="hidden lg:inline font-semibold text-base text-foreground tracking-tight group-hover:opacity-75 transition-opacity whitespace-nowrap">
               {personalInfo.name}
             </span>
           </Link>
@@ -139,7 +139,7 @@ export default function Header() {
                   key={item.href}
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}
-                  className={`relative px-3 py-2 text-sm rounded-xl transition-colors ${
+                  className={`relative px-2.5 lg:px-3 py-2 text-sm whitespace-nowrap rounded-xl transition-colors ${
                     isActive
                       ? "text-foreground font-medium"
                       : "text-muted-foreground hover:text-foreground font-normal"
