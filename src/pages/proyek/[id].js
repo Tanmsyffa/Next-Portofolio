@@ -62,6 +62,32 @@ export default function ProjectDetailPage({
 
   const pageUrl = `${personalInfo.siteUrl}/proyek/${project.id}`;
   const pageTitle = `${project.title} - ${personalInfo.name}`;
+  const ogImageUrl = `${personalInfo.siteUrl}/images/og/proyek-${project.id}.jpg`;
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Beranda", item: personalInfo.siteUrl },
+      { "@type": "ListItem", position: 2, name: "Proyek", item: `${personalInfo.siteUrl}/#proyek` },
+      { "@type": "ListItem", position: 3, name: project.title, item: pageUrl },
+    ],
+  };
+
+  const projectSchema = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: project.title,
+    description: project.description,
+    applicationCategory: project.category === "Android" ? "MobileApplication" : "WebApplication",
+    url: project.link || pageUrl,
+    author: {
+      "@type": "Person",
+      name: personalInfo.name,
+      url: personalInfo.siteUrl,
+    },
+    keywords: project.tags.join(", "),
+  };
 
   const handleCopyLink = async () => {
     const shareUrl = typeof window !== "undefined" ? window.location.href : pageUrl;
@@ -91,13 +117,21 @@ export default function ProjectDetailPage({
         <meta property="og:description" content={project.description} />
         <meta property="og:type" content="article" />
         <meta property="og:url" content={pageUrl} />
-        <meta property="og:image" content={personalInfo.ogImage} />
+        <meta property="og:image" content={ogImageUrl} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={pageTitle} />
         <meta name="twitter:description" content={project.description} />
-        <meta name="twitter:image" content={personalInfo.ogImage} />
+        <meta name="twitter:image" content={ogImageUrl} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(projectSchema) }}
+        />
       </Head>
 
       <div className="min-h-screen flex flex-col text-foreground">

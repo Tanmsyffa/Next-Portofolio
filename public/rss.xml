@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Catatan Teknis - Sultan Tammam Musyaffa</title>
+    <link>https://sultanmsyffa.my.id/tulisan</link>
+    <description>Catatan arsitektur dan studi kasus proyek web, dashboard, mobile Android, dan integrasi AI.</description>
+    <language>id-ID</language>
+    <atom:link href="https://sultanmsyffa.my.id/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Merancang Workflow Tugas, OTP, dan Integrasi Whisper AI pada SIKERJA</title>
+      <link>https://sultanmsyffa.my.id/tulisan/sikerja-whisper-otp</link>
+      <guid isPermaLink="true">https://sultanmsyffa.my.id/tulisan/sikerja-whisper-otp</guid>
+      <category>AI &amp; Keamanan</category>
+      <description>Ringkasan keputusan arsitektur saat membangun sistem manajemen tugas kolaboratif untuk PUSTEKINFO Setjen DPR RI dengan autentikasi OTP, pemisahan peran, dan fitur suara berbasis Whisper AI.</description>
+    </item>
+    <item>
+      <title>Arsitektur Multi-Peran untuk Manajemen Sentra Kuliner di SEBAKUL</title>
+      <link>https://sultanmsyffa.my.id/tulisan/sebakul-operasional-sentra-kuliner</link>
+      <guid isPermaLink="true">https://sultanmsyffa.my.id/tulisan/sebakul-operasional-sentra-kuliner</guid>
+      <category>Dashboard &amp; Data</category>
+      <description>Pemisahan hak akses dan struktur antarmuka berbasis Next.js 15 dan TypeScript untuk pengelola kawasan, penyewa warung, dan administrator platform pada SEBAKUL.</description>
+    </item>
+    <item>
+      <title>Alur Analisis Tautan, File APK, dan Dokumen pada Platform PhishDeep</title>
+      <link>https://sultanmsyffa.my.id/tulisan/phishdeep-deteksi-phishing-malware</link>
+      <guid isPermaLink="true">https://sultanmsyffa.my.id/tulisan/phishdeep-deteksi-phishing-malware</guid>
+      <category>AI &amp; Keamanan</category>
+      <description>Menghubungkan antarmuka TypeScript dengan layanan Python dan model Deep Learning untuk mendeteksi indikasi phishing serta malware lengkap dengan laporan forensik visual.</description>
+    </item>
+    <item>
+      <title>Menyusun Kurasi Visual &amp; Alur Konsultasi Klien pada Griyacipta Interior</title>
+      <link>https://sultanmsyffa.my.id/tulisan/griyacipta-kurasi-portofolio-interior</link>
+      <guid isPermaLink="true">https://sultanmsyffa.my.id/tulisan/griyacipta-kurasi-portofolio-interior</guid>
+      <category>Web &amp; Full-Stack</category>
+      <description>Pendekatan tata letak responsif berbasis Next.js dan Tailwind CSS untuk menampilkan layanan desain interior, custom furniture, tahapan kerja, dan jalur konsultasi klien.</description>
+    </item>
+    <item>
+      <title>Menggabungkan OCR Google ML Kit dan Gemini AI untuk Split Bill di Flutter</title>
+      <link>https://sultanmsyffa.my.id/tulisan/splitz-mlkit-gemini</link>
+      <guid isPermaLink="true">https://sultanmsyffa.my.id/tulisan/splitz-mlkit-gemini</guid>
+      <category>Mobile &amp; Android</category>
+      <description>Alur pemrosesan struk belanja di aplikasi Splitz: membaca teks langsung di perangkat memakai Google ML Kit, lalu menyusunnya menjadi item tagihan terstruktur dengan Gemini AI.</description>
+    </item>
+    <item>
+      <title>Strategi Caching API, Fear &amp; Greed Index, dan VS Mode di Info Kripto</title>
+      <link>https://sultanmsyffa.my.id/tulisan/info-kripto-caching-vs-mode</link>
+      <guid isPermaLink="true">https://sultanmsyffa.my.id/tulisan/info-kripto-caching-vs-mode</guid>
+      <category>Dashboard &amp; Data</category>
+      <description>Membangun dashboard pemantauan pasar kripto berbasis Next.js dan TypeScript dengan perbandingan antar koin, kalkulator profit, serta caching untuk menjaga batas request API.</description>
+    </item>
+    <item>
+      <title>Visualisasi Pipeline Text Mining dan Evaluasi Model KNN di SentiKNN</title>
+      <link>https://sultanmsyffa.my.id/tulisan/sentiknn-analisis-sentimen-x</link>
+      <guid isPermaLink="true">https://sultanmsyffa.my.id/tulisan/sentiknn-analisis-sentimen-x</guid>
+      <category>Dashboard &amp; Data</category>
+      <description>Menyajikan hasil analisis sentimen masyarakat pada platform X dengan algoritma K-Nearest Neighbor (KNN) dalam bentuk ringkasan pipeline, evaluasi model, dan word cloud.</description>
+    </item>
+    <item>
+      <title>Integrasi Supabase dan OCR Tesseract.js pada Katalog Lungs Games</title>
+      <link>https://sultanmsyffa.my.id/tulisan/lungs-games-supabase-tesseract</link>
+      <guid isPermaLink="true">https://sultanmsyffa.my.id/tulisan/lungs-games-supabase-tesseract</guid>
+      <category>Web &amp; Full-Stack</category>
+      <description>Membangun platform katalog akun game berbasis Next.js dengan penyimpanan cloud Supabase serta pembacaan teks otomatis dari gambar menggunakan Tesseract.js.</description>
+    </item>
+    <item>
+      <title>Membangun Mood Tracker PWA Mobile-First dengan Validasi Zod di PinoCare</title>
+      <link>https://sultanmsyffa.my.id/tulisan/pinocare-pwa-zod-supabase</link>
+      <guid isPermaLink="true">https://sultanmsyffa.my.id/tulisan/pinocare-pwa-zod-supabase</guid>
+      <category>Web &amp; Full-Stack</category>
+      <description>Perancangan Progressive Web App untuk jurnal harian dan mood tracker memakai Next.js, TypeScript, skema validasi Zod, serta sinkronisasi cloud Supabase.</description>
+    </item>
+    <item>
+      <title>Menggabungkan Laravel, Python ML, Multi-API Cuaca, dan Docker di Rempoa Weather Insight</title>
+      <link>https://sultanmsyffa.my.id/tulisan/rempoa-weather-laravel-python-docker</link>
+      <guid isPermaLink="true">https://sultanmsyffa.my.id/tulisan/rempoa-weather-laravel-python-docker</guid>
+      <category>Dashboard &amp; Data</category>
+      <description>Menyatukan sumber data Open-Meteo, OpenWeather, dan OpenAQ bersama layanan prediksi Machine Learning Python dalam dashboard Laravel yang dibungkus Docker.</description>
+    </item>
+    <item>
+      <title>Merancang Asisten Virtual Layanan Wisma DPR RI dengan Express.js dan Gemini AI</title>
+      <link>https://sultanmsyffa.my.id/tulisan/chatbot-wisma-dpr-express-gemini</link>
+      <guid isPermaLink="true">https://sultanmsyffa.my.id/tulisan/chatbot-wisma-dpr-express-gemini</guid>
+      <category>AI &amp; Keamanan</category>
+      <description>Membangun backend percakapan berbasis Express.js dan Node.js yang menghubungkan pertanyaan pengunjung dengan Google Gemini AI untuk informasi layanan Wisma DPR RI.</description>
+    </item>
+    <item>
+      <title>Sistem Inventaris, Autentikasi NextAuth, dan Ekspor PDF/Excel di StockFlow</title>
+      <link>https://sultanmsyffa.my.id/tulisan/stockflow-inventaris-nextauth-mongodb</link>
+      <guid isPermaLink="true">https://sultanmsyffa.my.id/tulisan/stockflow-inventaris-nextauth-mongodb</guid>
+      <category>Dashboard &amp; Data</category>
+      <description>Pengelolaan stok masuk/keluar, manajemen pengguna dengan NextAuth, penyimpanan MongoDB, serta pembuatan laporan PDF dan Excel pada StockFlow.</description>
+    </item>
+    <item>
+      <title>Integrasi API Resmi BMKG untuk Pemantauan Iklim Berbasis Python</title>
+      <link>https://sultanmsyffa.my.id/tulisan/prakiraan-cuaca-bmkg-python</link>
+      <guid isPermaLink="true">https://sultanmsyffa.my.id/tulisan/prakiraan-cuaca-bmkg-python</guid>
+      <category>Web &amp; Full-Stack</category>
+      <description>Mengambil, mem-parsing, dan menyajikan data prakiraan cuaca resmi BMKG dalam aplikasi pemantau berbasis Python.</description>
+    </item>
+    <item>
+      <title>Alur Katalog Menu, Keranjang, dan Transaksi Online pada Kantin Kita</title>
+      <link>https://sultanmsyffa.my.id/tulisan/kantin-kita-pemesanan-laravel</link>
+      <guid isPermaLink="true">https://sultanmsyffa.my.id/tulisan/kantin-kita-pemesanan-laravel</guid>
+      <category>Web &amp; Full-Stack</category>
+      <description>Penerapan pola MVC Laravel, Blade templating, dan basis data MySQL untuk aplikasi pemesanan makanan online yang terstruktur.</description>
+    </item>
+    <item>
+      <title>Pengelolaan Grup, Pengundian, dan Transparansi Iuran di Arisan Kami</title>
+      <link>https://sultanmsyffa.my.id/tulisan/arisan-kami-manajemen-grup-laravel</link>
+      <guid isPermaLink="true">https://sultanmsyffa.my.id/tulisan/arisan-kami-manajemen-grup-laravel</guid>
+      <category>Web &amp; Full-Stack</category>
+      <description>Digitalisasi pencatatan anggota grup arisan, status pembayaran iuran, dan mekanisme pengundian pemenang berbasis Laravel dan MySQL.</description>
+    </item>
+    <item>
+      <title>Pencatatan Transaksi &amp; Stok Harian Warung Kopi di WarkopNote Android</title>
+      <link>https://sultanmsyffa.my.id/tulisan/warkopnote-android-java</link>
+      <guid isPermaLink="true">https://sultanmsyffa.my.id/tulisan/warkopnote-android-java</guid>
+      <category>Mobile &amp; Android</category>
+      <description>Pengembangan aplikasi Android native berbasis Java di Android Studio untuk membantu operasional harian warung kopi secara praktis.</description>
+    </item>
+    <item>
+      <title>Alur Pemesanan Multi-Tenant Foodcourt dan Material Design di MakanYuk</title>
+      <link>https://sultanmsyffa.my.id/tulisan/makanyuk-foodcourt-android</link>
+      <guid isPermaLink="true">https://sultanmsyffa.my.id/tulisan/makanyuk-foodcourt-android</guid>
+      <category>Mobile &amp; Android</category>
+      <description>Perancangan aplikasi Android native Java dengan koneksi basis data MySQL dan komponen Material Design untuk pemesanan makanan multi-tenant foodcourt.</description>
+    </item>
+    <item>
+      <title>Memindahkan Gelombang 3D Three.js dari CPU ke GLSL Vertex Shader</title>
+      <link>https://sultanmsyffa.my.id/tulisan/optimasi-3d-webgl-gpu</link>
+      <guid isPermaLink="true">https://sultanmsyffa.my.id/tulisan/optimasi-3d-webgl-gpu</guid>
+      <category>Web &amp; Full-Stack</category>
+      <description>Bagaimana latar wireframe 3D di portofolio ini dioptimalkan agar tetap ringan saat digulir dengan memindahkan kalkulasi vertex ke GPU, idle mount, dan dukungan reduced motion.</description>
+    </item>
+  </channel>
+</rss>

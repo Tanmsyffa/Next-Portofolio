@@ -282,6 +282,18 @@ export default function Projects() {
                   }`}
                 >
                   <div className="relative z-10">
+                    {project.screenshots && project.screenshots.length > 0 && (
+                      <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden border border-foreground/[0.08] bg-secondary mb-4">
+                        <Image
+                          src={project.screenshots[0]}
+                          alt={`Tangkapan layar ${project.title}`}
+                          fill
+                          className="object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
+                          sizes="(max-width: 768px) 100vw, 480px"
+                        />
+                      </div>
+                    )}
+
                     <div className="flex items-center justify-between gap-2 mb-3.5 text-xs text-muted-foreground">
                       <div className="flex items-center gap-2 min-w-0">
                         <span className="tabular-nums font-medium text-muted-foreground">

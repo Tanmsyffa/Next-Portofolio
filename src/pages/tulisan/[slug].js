@@ -41,6 +41,32 @@ export default function TechnicalNotePage({ note, relatedProject, prevNote, next
 
   const pageUrl = `${personalInfo.siteUrl}/tulisan/${note.slug}`;
   const pageTitle = `${note.title} - ${personalInfo.name}`;
+  const ogImageUrl = `${personalInfo.siteUrl}/images/og/tulisan-${note.slug}.jpg`;
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Beranda", item: personalInfo.siteUrl },
+      { "@type": "ListItem", position: 2, name: "Catatan Teknis", item: `${personalInfo.siteUrl}/tulisan` },
+      { "@type": "ListItem", position: 3, name: note.title, item: pageUrl },
+    ],
+  };
+
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    headline: note.title,
+    description: note.summary,
+    url: pageUrl,
+    image: ogImageUrl,
+    inLanguage: "id-ID",
+    author: {
+      "@type": "Person",
+      name: personalInfo.name,
+      url: personalInfo.siteUrl,
+    },
+  };
 
   const handleCopyLink = async () => {
     const shareUrl = typeof window !== "undefined" ? window.location.href : pageUrl;
@@ -70,7 +96,21 @@ export default function TechnicalNotePage({ note, relatedProject, prevNote, next
         <meta property="og:description" content={note.summary} />
         <meta property="og:type" content="article" />
         <meta property="og:url" content={pageUrl} />
-        <meta property="og:image" content={personalInfo.ogImage} />
+        <meta property="og:image" content={ogImageUrl} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={pageTitle} />
+        <meta name="twitter:description" content={note.summary} />
+        <meta name="twitter:image" content={ogImageUrl} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+        />
       </Head>
 
       <div className="min-h-screen flex flex-col text-foreground">

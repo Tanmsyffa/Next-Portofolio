@@ -141,7 +141,7 @@ export const projects = [
     link: "https://www.sebakul.my.id",
     allowEmbed: false,
     github: "https://github.com/Tanmsyffa/SebakulWEB",
-    screenshots: [],
+    screenshots: ["/images/projects/sebakul.jpg"],
   },
   {
     id: "phishdeep",
@@ -203,7 +203,7 @@ export const projects = [
     link: "https://griyacipta-kreasi-perdana.vercel.app",
     allowEmbed: false,
     github: "https://github.com/Tanmsyffa/Web-Interior",
-    screenshots: [],
+    screenshots: ["/images/projects/web-interior.jpg"],
   },
   {
     id: "splitz",
@@ -278,7 +278,7 @@ export const projects = [
     tags: ["Next.js", "KNN", "Text Mining", "Data Viz"],
     link: "https://senti-knn.vercel.app",
     github: null,
-    screenshots: [],
+    screenshots: ["/images/projects/senti-knn.jpg"],
   },
   {
     id: "lungs-games",
@@ -370,7 +370,8 @@ export const projects = [
     description:
       "Sistem manajemen stok & inventaris web dengan autentikasi NextAuth, manajemen user, pencatatan barang masuk/keluar, serta ekspor laporan PDF dan Excel.",
     tags: ["Next.js", "MongoDB", "NextAuth", "PDF/Excel"],
-    link: "https://stock-flow-five.vercel.app",
+    // Previous stock-flow-five.vercel.app URL points to an unrelated third-party site.
+    link: null,
     github: "https://github.com/Tanmsyffa/StockFlow",
     screenshots: [],
   },
@@ -462,7 +463,7 @@ export const projects = [
     tags: ["Next.js", "React", "Three.js", "Tailwind CSS"],
     link: "https://sultanmsyffa.my.id",
     github: "https://github.com/Tanmsyffa/Next-Portofolio",
-    screenshots: [],
+    screenshots: ["/images/projects/personal-portfolio.jpg"],
   },
 ];
 
