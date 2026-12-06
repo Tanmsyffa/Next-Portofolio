@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { useTheme } from "next-themes";
-import { Moon, Sun, Menu, X, Search } from "lucide-react";
+import { Moon, Sun, Menu, X, Search, Palette } from "lucide-react";
 import { personalInfo } from "@/data/portfolioData";
 import { trapFocusKeyDown } from "@/lib/focusTrap";
 
@@ -111,6 +111,11 @@ export default function Header() {
     window.dispatchEvent(new CustomEvent("portfolio:open-command-palette"));
   };
 
+  const openStyleStudio = () => {
+    setIsMenuOpen(false);
+    window.dispatchEvent(new CustomEvent("portfolio:open-shader-studio"));
+  };
+
   const isNavItemActive = (item) => {
     if (item.routePrefix && router.pathname.startsWith(item.routePrefix)) {
       return true;
@@ -182,6 +187,15 @@ export default function Header() {
               <kbd className="hidden lg:inline-flex items-center px-1.5 py-0.5 text-[10px] rounded-md bg-foreground/[0.06] text-muted-foreground">
                 Ctrl K
               </kbd>
+            </button>
+
+            <button
+              type="button"
+              onClick={openStyleStudio}
+              className="min-w-[44px] min-h-[44px] sm:min-w-[38px] sm:min-h-[38px] rounded-xl flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-foreground/[0.06] active:scale-[0.97] border border-foreground/[0.08] transition-all"
+              aria-label="Pilih gaya tema & studio 3D"
+            >
+              <Palette className="w-4 h-4" aria-hidden="true" />
             </button>
 
             <button

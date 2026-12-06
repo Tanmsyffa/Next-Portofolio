@@ -21,10 +21,12 @@ import {
   Sliders,
   Terminal,
   Network,
+  Palette,
 } from "lucide-react";
 import { personalInfo, projects } from "@/data/portfolioData";
 import { technicalNotes } from "@/data/notesData";
 import { trapFocusKeyDown } from "@/lib/focusTrap";
+import { PORTFOLIO_STYLES, applyPortfolioStyle } from "@/lib/stylesConfig";
 
 export default function CommandPalette() {
   const [isOpen, setIsOpen] = useState(false);
@@ -243,6 +245,17 @@ export default function CommandPalette() {
           setIsOpen(false);
         },
       },
+      ...PORTFOLIO_STYLES.map((style) => ({
+        id: `act-style-${style.id}`,
+        group: "Aksi Cepat",
+        label: `Gaya Tampilan: ${style.label} (${style.subtitle})`,
+        keywords: `style tema ganti ${style.id} ${style.label} ${style.subtitle} pet naga lucu`,
+        icon: Palette,
+        action: () => {
+          applyPortfolioStyle(style.id);
+          setIsOpen(false);
+        },
+      })),
       {
         id: "act-shader-studio",
         group: "Aksi Cepat",

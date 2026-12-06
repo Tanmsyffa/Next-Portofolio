@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import { useTheme } from "next-themes";
 import * as THREE from "three";
+import { getCurrentStyle, getStyleMeta } from "@/lib/stylesConfig";
 
 const TERRAIN_VERTEX_SHADER = `
   uniform float uTime;
@@ -43,9 +44,11 @@ export default function ThreeBackground() {
   const containerRef = useRef(null);
   const terrainMaterialRef = useRef(null);
   const lineMaterialRef = useRef(null);
+  const nailongOrbsRef = useRef(null);
   const renderOnceRef = useRef(null);
   const userPausedRef = useRef(false);
   const modeRef = useRef("terrain");
+  const styleRef = useRef("obsidian");
   const customOpacityRef = useRef(null);
   const { resolvedTheme } = useTheme();
 
@@ -62,6 +65,8 @@ export default function ThreeBackground() {
       const isMobile = window.innerWidth < 768;
       const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const initialDark = document.documentElement.classList.contains("dark");
+      styleRef.current = getCurrentStyle();
+      const initialStyleMeta = getStyleMeta(styleRef.current);
       userPausedRef.current = Boolean(window.__bgPaused);
       modeRef.current = VALID_MODES.has(window.__bgMode) ? window.__bgMode : "terrain";
 
@@ -98,13 +103,15 @@ export default function ThreeBackground() {
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.5 : 2));
       container.appendChild(renderer.domElement);
 
-      const initialColor = new THREE.Color(initialDark ? 0xffffff : 0x09090b);
+      const initialColor = new THREE.Color(
+        initialDark ? initialStyleMeta.wireDark : initialStyleMeta.wireLight
+      );
       const initialOpacity =
         customOpacityRef.current !== null
           ? customOpacityRef.current
           : initialDark
-          ? 0.08
-          : 0.06;
+          ? initialStyleMeta.wireOpacityDark
+          : initialStyleMeta.wireOpacityLight;
 
       // Geometry 1: GPU-driven wireframe terrain
       const segments = isMobile ? 20 : 44;
@@ -158,6 +165,36 @@ export default function ThreeBackground() {
       const torusMesh = new THREE.LineSegments(torusWireGeometry, sharedLineMaterial);
       torusMesh.position.set(0, 1.5, -4);
       scene.add(torusMesh);
+
+      // Soft floating 3D clay spheres shown exclusively in Nailong 3D style
+      const nailongGroup = new THREE.Group();
+      const orbHemi = new THREE.HemisphereLight(0xfffef5, 0xffcc66, 1.15);
+      const orbDir = new THREE.DirectionalLight(0xffffff, 0.9);
+      orbDir.position.set(10, 20, 15);
+      nailongGroup.add(orbHemi, orbDir);
+
+      const orbGeo = new THREE.SphereGeometry(1, 20, 16);
+      const orbMaterials = [
+        new THREE.MeshStandardMaterial({ color: 0xffe066, roughness: 0.45, transparent: true, opacity: 0.45 }),
+        new THREE.MeshStandardMaterial({ color: 0xfff1c1, roughness: 0.5, transparent: true, opacity: 0.42 }),
+        new THREE.MeshStandardMaterial({ color: 0xffb38a, roughness: 0.5, transparent: true, opacity: 0.36 }),
+      ];
+      const orbCount = isMobile ? 7 : 12;
+      const orbSeeds = [];
+      for (let i = 0; i < orbCount; i++) {
+        const mesh = new THREE.Mesh(orbGeo, orbMaterials[i % orbMaterials.length]);
+        const radius = 1.1 + (i % 3) * 0.65;
+        const baseX = ((i * 19) % 44) - 22;
+        const baseY = 3 + ((i * 7) % 14);
+        const baseZ = -6 - ((i * 11) % 24);
+        mesh.scale.setScalar(radius);
+        mesh.position.set(baseX, baseY, baseZ);
+        nailongGroup.add(mesh);
+        orbSeeds.push({ mesh, baseY, phase: i * 0.9, speed: 0.5 + (i % 4) * 0.18 });
+      }
+      nailongGroup.visible = styleRef.current === "nailong";
+      scene.add(nailongGroup);
+      nailongOrbsRef.current = nailongGroup;
 
       const syncVisibility = () => {
         terrainMesh.visible = modeRef.current === "terrain";
@@ -276,6 +313,13 @@ export default function ThreeBackground() {
           }
         }
 
+        if (nailongGroup.visible) {
+          for (const item of orbSeeds) {
+            item.mesh.position.y =
+              item.baseY + Math.sin(time * item.speed + item.phase) * 1.15;
+          }
+        }
+
         renderOnce();
       };
 
@@ -339,7 +383,8 @@ export default function ThreeBackground() {
         if (cfg.opacity === null) {
           customOpacityRef.current = null;
           const dark = document.documentElement.classList.contains("dark");
-          const baseOp = dark ? 0.08 : 0.06;
+          const meta = getStyleMeta(styleRef.current);
+          const baseOp = dark ? meta.wireOpacityDark : meta.wireOpacityLight;
           terrainMaterial.uniforms.uOpacity.value = baseOp;
           sharedLineMaterial.opacity = baseOp;
         } else if (typeof cfg.opacity === "number") {
@@ -350,6 +395,27 @@ export default function ThreeBackground() {
         renderOnce();
       };
       window.addEventListener("portfolio:shader-config", onShaderConfig);
+
+      const onStyleChange = (event) => {
+        const nextStyle = event.detail?.style || getCurrentStyle();
+        styleRef.current = nextStyle;
+        const meta = getStyleMeta(nextStyle);
+        const dark = document.documentElement.classList.contains("dark");
+        const hex = dark ? meta.wireDark : meta.wireLight;
+        const op =
+          customOpacityRef.current !== null
+            ? customOpacityRef.current
+            : dark
+            ? meta.wireOpacityDark
+            : meta.wireOpacityLight;
+        terrainMaterial.uniforms.uColor.value.setHex(hex);
+        terrainMaterial.uniforms.uOpacity.value = op;
+        sharedLineMaterial.color.setHex(hex);
+        sharedLineMaterial.opacity = op;
+        nailongGroup.visible = nextStyle === "nailong";
+        renderOnce();
+      };
+      window.addEventListener("portfolio:style-change", onStyleChange);
 
       const onVisibilityChange = () => {
         if (document.hidden) {
@@ -375,6 +441,7 @@ export default function ThreeBackground() {
         window.removeEventListener("portfolio:bg-motion", onMotionToggle);
         window.removeEventListener("portfolio:bg-mode", onModeToggle);
         window.removeEventListener("portfolio:shader-config", onShaderConfig);
+        window.removeEventListener("portfolio:style-change", onStyleChange);
         document.removeEventListener("visibilitychange", onVisibilityChange);
         stopLoop();
 
@@ -384,10 +451,13 @@ export default function ThreeBackground() {
         sphereWireGeometry.dispose();
         torusBaseGeometry.dispose();
         torusWireGeometry.dispose();
+        orbGeo.dispose();
+        orbMaterials.forEach((m) => m.dispose());
         terrainMaterial.dispose();
         sharedLineMaterial.dispose();
         terrainMaterialRef.current = null;
         lineMaterialRef.current = null;
+        nailongOrbsRef.current = null;
         renderOnceRef.current = null;
         if (container.contains(renderer.domElement)) {
           container.removeChild(renderer.domElement);
@@ -418,13 +488,14 @@ export default function ThreeBackground() {
 
   useEffect(() => {
     const isDark = resolvedTheme === "dark";
-    const hex = isDark ? 0xffffff : 0x09090b;
+    const meta = getStyleMeta(styleRef.current || getCurrentStyle());
+    const hex = isDark ? meta.wireDark : meta.wireLight;
     const opacity =
       customOpacityRef.current !== null
         ? customOpacityRef.current
         : isDark
-        ? 0.08
-        : 0.06;
+        ? meta.wireOpacityDark
+        : meta.wireOpacityLight;
 
     if (terrainMaterialRef.current) {
       terrainMaterialRef.current.uniforms.uColor.value.setHex(hex);

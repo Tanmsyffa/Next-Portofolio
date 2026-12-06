@@ -18,6 +18,12 @@ export default function Document() {
         />
       </Head>
       <body className="antialiased">
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{var s=localStorage.getItem('portfolio-style');if(s==='obsidian'||s==='nailong'||s==='editorial'||s==='blueprint'){document.documentElement.setAttribute('data-style',s);}else{document.documentElement.setAttribute('data-style','obsidian');}}catch(e){}})();",
+          }}
+        />
         <Main />
         <NextScript />
       </body>

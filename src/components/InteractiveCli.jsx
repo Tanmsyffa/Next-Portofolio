@@ -11,6 +11,7 @@ import {
 } from "@/data/portfolioData";
 import { technicalNotes } from "@/data/notesData";
 import { trapFocusKeyDown } from "@/lib/focusTrap";
+import { VALID_STYLE_IDS, applyPortfolioStyle } from "@/lib/stylesConfig";
 
 const HELP_LINES = [
   "Perintah tersedia:",
@@ -22,9 +23,10 @@ const HELP_LINES = [
   "  read <slug>          Buka catatan teknis berdasarkan slug",
   "  skills               Daftar keahlian teknis",
   "  github               Ambil statistik repositori langsung dari GitHub API",
-  "  theme <dark|light>   Ganti tema tampilan",
-  "  3d <terrain|sphere|torus|pause|play>  Atur latar WebGL 3D",
-  "  shader               Buka panel 3D GLSL Shader Studio",
+  "  theme <dark|light>   Ganti tema gelap/terang",
+  "  style <obsidian|nailong|editorial|blueprint>  Ganti gaya visual & pet 3D",
+  "  3d <terrain|sphere|torus|pause|play>          Atur latar WebGL 3D",
+  "  shader               Buka Studio Tema & 3D",
   "  explore              Buka halaman Lab Eksplorasi (/eksplorasi)",
   "  cv                   Buka halaman CV siap cetak PDF (/cv)",
   "  contact              Menuju form kontak",
@@ -271,6 +273,16 @@ export default function InteractiveCli() {
       return;
     }
 
+    if (cmd === "style") {
+      if (VALID_STYLE_IDS.has(arg)) {
+        applyPortfolioStyle(arg);
+        appendEntry(trimmed, [`Gaya tampilan diubah ke "${arg}".`]);
+      } else {
+        appendEntry(trimmed, ['Gunakan: "style obsidian", "style nailong", "style editorial", atau "style blueprint".']);
+      }
+      return;
+    }
+
     if (cmd === "3d") {
       if (arg === "terrain" || arg === "sphere" || arg === "torus") {
         window.dispatchEvent(new CustomEvent("portfolio:bg-mode", { detail: { mode: arg } }));
@@ -393,7 +405,7 @@ export default function InteractiveCli() {
         </div>
 
         <div className="px-4 py-2 border-t border-foreground/[0.07] flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-          {["help", "whoami", "projects", "github", "3d torus", "explore"].map((quick) => (
+          {["help", "whoami", "style nailong", "projects", "github", "explore"].map((quick) => (
             <button
               key={quick}
               type="button"

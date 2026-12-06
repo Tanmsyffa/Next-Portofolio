@@ -137,7 +137,7 @@ export default function Footer() {
               className="min-h-[44px] sm:min-h-[38px] px-3 inline-flex items-center gap-1.5 rounded-xl border border-foreground/[0.08] text-xs font-medium text-muted-foreground hover:bg-foreground/[0.06] hover:text-foreground transition-colors"
             >
               <Sliders className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Shader 3D</span>
+              <span>Tema &amp; 3D</span>
             </button>
 
             <button

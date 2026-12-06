@@ -1,5 +1,11 @@
 import React, { useState, useEffect, useRef } from "react";
-import { X, RotateCcw, Pause, Play, Sliders } from "lucide-react";
+import { X, RotateCcw, Pause, Play, Palette } from "lucide-react";
+import {
+  PORTFOLIO_STYLES,
+  getCurrentStyle,
+  applyPortfolioStyle,
+} from "@/lib/stylesConfig";
+import { trapFocusKeyDown } from "@/lib/focusTrap";
 
 const MODES = [
   { id: "terrain", label: "Terrain" },
@@ -9,6 +15,7 @@ const MODES = [
 
 export default function ShaderStudio() {
   const [isOpen, setIsOpen] = useState(false);
+  const [activeStyle, setActiveStyle] = useState("obsidian");
   const [mode, setMode] = useState("terrain");
   const [speed, setSpeed] = useState(0.45);
   const [amplitude, setAmplitude] = useState(2.0);
@@ -19,6 +26,7 @@ export default function ShaderStudio() {
 
   useEffect(() => {
     const syncState = () => {
+      setActiveStyle(getCurrentStyle());
       setMode(
         window.__bgMode === "sphere" || window.__bgMode === "torus"
           ? window.__bgMode
@@ -46,13 +54,19 @@ export default function ShaderStudio() {
       setPaused(Boolean(e.detail?.paused));
     };
 
+    const onStyleSync = (e) => {
+      if (e.detail?.style) setActiveStyle(e.detail.style);
+    };
+
     window.addEventListener("portfolio:open-shader-studio", onOpen);
     window.addEventListener("portfolio:bg-mode", onModeSync);
     window.addEventListener("portfolio:bg-motion", onMotionSync);
+    window.addEventListener("portfolio:style-change", onStyleSync);
     return () => {
       window.removeEventListener("portfolio:open-shader-studio", onOpen);
       window.removeEventListener("portfolio:bg-mode", onModeSync);
       window.removeEventListener("portfolio:bg-motion", onMotionSync);
+      window.removeEventListener("portfolio:style-change", onStyleSync);
     };
   }, []);
 
@@ -87,9 +101,15 @@ export default function ShaderStudio() {
     window.dispatchEvent(new CustomEvent("portfolio:bg-motion", { detail: { paused: next } }));
   };
 
+  const handleStyleChange = (styleId) => {
+    const applied = applyPortfolioStyle(styleId);
+    setActiveStyle(applied);
+  };
+
   const handleReset = () => {
     const isDark = document.documentElement.classList.contains("dark");
     const defaultOpacity = isDark ? 0.08 : 0.06;
+    setActiveStyle(applyPortfolioStyle("obsidian"));
     setMode("terrain");
     setSpeed(0.45);
     setAmplitude(2.0);
@@ -105,18 +125,19 @@ export default function ShaderStudio() {
   return (
     <div
       role="dialog"
-      aria-label="Live 3D Shader Studio"
-      className="fixed inset-x-4 sm:inset-x-auto sm:right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-[75] max-w-sm sm:w-80 mx-auto sm:mx-0 max-h-[82dvh] overflow-y-auto overscroll-contain rounded-2xl border border-foreground/[0.12] bg-card/95 shadow-2xl p-4 sm:p-5"
+      aria-label="Studio Tema dan 3D Shader"
+      onKeyDown={(e) => trapFocusKeyDown(e, e.currentTarget)}
+      className="fixed inset-x-4 sm:inset-x-auto sm:right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-[75] max-w-sm sm:w-[340px] mx-auto sm:mx-0 max-h-[84dvh] overflow-y-auto overscroll-contain rounded-2xl border border-foreground/[0.12] bg-card/95 shadow-2xl p-4 sm:p-5"
     >
       <div className="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-foreground/[0.08]">
         <div className="flex items-center gap-2 min-w-0">
-          <Sliders className="w-4 h-4 text-foreground shrink-0" aria-hidden="true" />
+          <Palette className="w-4 h-4 text-foreground shrink-0" aria-hidden="true" />
           <div>
             <h2 className="text-xs font-semibold text-foreground tracking-tight">
-              3D GLSL Shader Studio
+              Studio Tema &amp; 3D
             </h2>
             <p className="text-[11px] text-muted-foreground">
-              Kontrol uniform GPU secara real-time
+              Gaya visual, font, pet 3D, dan shader GPU
             </p>
           </div>
         </div>
@@ -124,7 +145,7 @@ export default function ShaderStudio() {
           ref={closeBtnRef}
           type="button"
           onClick={() => setIsOpen(false)}
-          aria-label="Tutup 3D Shader Studio"
+          aria-label="Tutup Studio Tema dan 3D"
           className="min-w-[44px] min-h-[44px] sm:min-w-[34px] sm:min-h-[34px] rounded-xl inline-flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-foreground/[0.06] shrink-0"
         >
           <X className="w-4 h-4" aria-hidden="true" />
@@ -132,6 +153,45 @@ export default function ShaderStudio() {
       </div>
 
       <div className="space-y-4">
+        <div>
+          <span className="block text-[11px] font-medium text-muted-foreground mb-2">
+            Gaya Tampilan &amp; Tipografi
+          </span>
+          <div className="grid grid-cols-2 gap-1.5">
+            {PORTFOLIO_STYLES.map((style) => {
+              const selected = activeStyle === style.id;
+              return (
+                <button
+                  key={style.id}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => handleStyleChange(style.id)}
+                  className={`min-h-[48px] px-2.5 py-2 rounded-xl text-left border transition-colors ${
+                    selected
+                      ? "bg-foreground text-background border-foreground"
+                      : "border-foreground/[0.1] text-foreground hover:border-foreground/30 hover:bg-foreground/[0.04]"
+                  }`}
+                >
+                  <span className="flex items-center gap-1.5 text-xs font-semibold leading-tight">
+                    <span
+                      aria-hidden="true"
+                      className="w-2.5 h-2.5 rounded-full border border-current/30 shrink-0"
+                      style={{ backgroundColor: style.swatchLight }}
+                    />
+                    <span className="truncate">{style.label}</span>
+                  </span>
+                  <span
+                    className={`block text-[10px] mt-0.5 truncate ${
+                      selected ? "text-background/80" : "text-muted-foreground"
+                    }`}
+                  >
+                    {style.subtitle}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
         <div>
           <span className="block text-[11px] font-medium text-muted-foreground mb-2">
             Geometri Wireframe
