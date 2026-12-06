@@ -87,7 +87,7 @@ function MyApp({ Component, pageProps }) {
         <LazyMotion features={domAnimation} strict>
           <SmoothScroll>
             <div
-              className={`${FONT_VARS} font-sans min-h-screen bg-background text-foreground selection:bg-foreground/15 selection:text-foreground relative`}
+              className={`${FONT_VARS} style-root font-sans min-h-screen bg-background text-foreground selection:bg-foreground/15 selection:text-foreground relative`}
             >
               <ThreeBackground />
               <CommandPalette />

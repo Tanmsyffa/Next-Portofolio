@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import { useTheme } from "next-themes";
 import * as THREE from "three";
-import { getCurrentStyle, getStyleMeta } from "@/lib/stylesConfig";
+import { DEFAULT_STYLE_ID, getCurrentStyle, getStyleMeta } from "@/lib/stylesConfig";
 
 const TERRAIN_VERTEX_SHADER = `
   uniform float uTime;
@@ -44,11 +44,12 @@ export default function ThreeBackground() {
   const containerRef = useRef(null);
   const terrainMaterialRef = useRef(null);
   const lineMaterialRef = useRef(null);
-  const nailongOrbsRef = useRef(null);
+  const neumorphMatRef = useRef(null);
   const renderOnceRef = useRef(null);
   const userPausedRef = useRef(false);
   const modeRef = useRef("terrain");
-  const styleRef = useRef("obsidian");
+  const styleRef = useRef(DEFAULT_STYLE_ID);
+  const customModeOverrideRef = useRef(false);
   const customOpacityRef = useRef(null);
   const { resolvedTheme } = useTheme();
 
@@ -113,7 +114,7 @@ export default function ThreeBackground() {
           ? initialStyleMeta.wireOpacityDark
           : initialStyleMeta.wireOpacityLight;
 
-      // Geometry 1: GPU-driven wireframe terrain
+      // 1. Minimalism & Shader Studio base wireframe geometries
       const segments = isMobile ? 20 : 44;
       const planeGeometry = new THREE.PlaneGeometry(150, 150, segments, segments);
       planeGeometry.rotateX(-Math.PI / 2);
@@ -147,14 +148,12 @@ export default function ThreeBackground() {
       });
       lineMaterialRef.current = sharedLineMaterial;
 
-      // Geometry 2: Wireframe icosahedron sphere
       const sphereBaseGeometry = new THREE.IcosahedronGeometry(16, isMobile ? 2 : 3);
       const sphereWireGeometry = new THREE.WireframeGeometry(sphereBaseGeometry);
       const sphereMesh = new THREE.LineSegments(sphereWireGeometry, sharedLineMaterial);
       sphereMesh.position.set(0, 2, -4);
       scene.add(sphereMesh);
 
-      // Geometry 3: Sculptural wireframe torus knot
       const torusBaseGeometry = new THREE.TorusKnotGeometry(
         10,
         3,
@@ -166,45 +165,229 @@ export default function ThreeBackground() {
       torusMesh.position.set(0, 1.5, -4);
       scene.add(torusMesh);
 
-      // Soft floating 3D clay spheres shown exclusively in Nailong 3D style
-      const nailongGroup = new THREE.Group();
-      const orbHemi = new THREE.HemisphereLight(0xfffef5, 0xffcc66, 1.15);
-      const orbDir = new THREE.DirectionalLight(0xffffff, 0.9);
-      orbDir.position.set(10, 20, 15);
-      nailongGroup.add(orbHemi, orbDir);
+      // 2. Neobrutalism: bold tumbling low-poly wireframe cubes & octahedrons
+      const brutalistGroup = new THREE.Group();
+      const brutalCubeGeo = new THREE.BoxGeometry(1, 1, 1);
+      const brutalCubeEdges = new THREE.EdgesGeometry(brutalCubeGeo);
+      const brutalOctGeo = new THREE.OctahedronGeometry(1, 0);
+      const brutalOctEdges = new THREE.EdgesGeometry(brutalOctGeo);
 
-      const orbGeo = new THREE.SphereGeometry(1, 20, 16);
-      const orbMaterials = [
-        new THREE.MeshStandardMaterial({ color: 0xffe066, roughness: 0.45, transparent: true, opacity: 0.45 }),
-        new THREE.MeshStandardMaterial({ color: 0xfff1c1, roughness: 0.5, transparent: true, opacity: 0.42 }),
-        new THREE.MeshStandardMaterial({ color: 0xffb38a, roughness: 0.5, transparent: true, opacity: 0.36 }),
-      ];
-      const orbCount = isMobile ? 7 : 12;
+      const brutalSpecs = isMobile
+        ? [
+            { edges: brutalCubeEdges, pos: [-9, 7, -8], sc: 4.5, rx: 0.28, ry: 0.35 },
+            { edges: brutalOctEdges, pos: [10, 4, -10], sc: 3.8, rx: -0.24, ry: 0.3 },
+            { edges: brutalCubeEdges, pos: [7, -4, -7], sc: 3.2, rx: 0.2, ry: -0.28 },
+          ]
+        : [
+            { edges: brutalCubeEdges, pos: [-18, 9, -10], sc: 5.5, rx: 0.25, ry: 0.32 },
+            { edges: brutalOctEdges, pos: [19, 8, -11], sc: 4.8, rx: -0.22, ry: 0.3 },
+            { edges: brutalCubeEdges, pos: [14, -3, -8], sc: 4.2, rx: 0.18, ry: -0.26 },
+            { edges: brutalOctEdges, pos: [-15, -3, -12], sc: 4.4, rx: -0.2, ry: -0.24 },
+            { edges: brutalCubeEdges, pos: [0, 13, -16], sc: 5.2, rx: 0.15, ry: 0.22 },
+          ];
+      const brutalItems = brutalSpecs.map((spec, idx) => {
+        const mesh = new THREE.LineSegments(spec.edges, sharedLineMaterial);
+        mesh.position.set(spec.pos[0], spec.pos[1], spec.pos[2]);
+        mesh.scale.setScalar(spec.sc);
+        mesh.rotation.set(idx * 0.7, idx * 0.5, 0.2);
+        brutalistGroup.add(mesh);
+        return { mesh, baseY: spec.pos[1], phase: idx * 1.1, rx: spec.rx, ry: spec.ry };
+      });
+      scene.add(brutalistGroup);
+
+      // 3. Neumorphism: matte monochromatic extruded 3D floating spheres
+      const neumorphGroup = new THREE.Group();
+      const neuKeyLight = new THREE.DirectionalLight(0xffffff, 1.35);
+      neuKeyLight.position.set(-16, 20, 18);
+      const neuFillLight = new THREE.HemisphereLight(0xf8fafc, 0x94a3b8, 0.85);
+      neumorphGroup.add(neuKeyLight, neuFillLight);
+
+      const neuSphereGeo = new THREE.SphereGeometry(1, 32, 24);
+      const neuMat = new THREE.MeshStandardMaterial({
+        color: initialDark ? 0x262c36 : 0xe3e9f1,
+        roughness: 0.58,
+        metalness: 0.04,
+        transparent: true,
+        opacity: 0.9,
+      });
+      neumorphMatRef.current = neuMat;
+
+      const neuSpecs = isMobile
+        ? [
+            { pos: [-10, 8, -10], sc: 3.4 },
+            { pos: [11, 4, -12], sc: 4.0 },
+            { pos: [-7, -2, -9], sc: 2.6 },
+          ]
+        : [
+            { pos: [-19, 9, -12], sc: 4.4 },
+            { pos: [20, 7, -14], sc: 5.0 },
+            { pos: [-15, -2, -10], sc: 3.4 },
+            { pos: [16, -3, -11], sc: 3.8 },
+            { pos: [2, 13, -18], sc: 4.6 },
+          ];
+      const neuItems = neuSpecs.map((spec, idx) => {
+        const mesh = new THREE.Mesh(neuSphereGeo, neuMat);
+        mesh.position.set(spec.pos[0], spec.pos[1], spec.pos[2]);
+        mesh.scale.setScalar(spec.sc);
+        neumorphGroup.add(mesh);
+        return { mesh, baseY: spec.pos[1], phase: idx * 1.25 };
+      });
+      scene.add(neumorphGroup);
+
+      // 4. Bento Grid: modular architectural isometric wireframe tiles
+      const bentoGroup = new THREE.Group();
+      const bentoWideGeo = new THREE.BoxGeometry(9, 4.5, 1.4);
+      const bentoSquareGeo = new THREE.BoxGeometry(4.5, 4.5, 1.4);
+      const bentoTallGeo = new THREE.BoxGeometry(4.5, 8.5, 1.4);
+      const bentoWideEdges = new THREE.EdgesGeometry(bentoWideGeo);
+      const bentoSquareEdges = new THREE.EdgesGeometry(bentoSquareGeo);
+      const bentoTallEdges = new THREE.EdgesGeometry(bentoTallGeo);
+
+      const bentoSpecs = isMobile
+        ? [
+            { edges: bentoWideEdges, pos: [-4, 6, -6] },
+            { edges: bentoSquareEdges, pos: [6, 6, -6] },
+            { edges: bentoSquareEdges, pos: [-6, -1, -6] },
+            { edges: bentoWideEdges, pos: [4, -1, -6] },
+          ]
+        : [
+            { edges: bentoWideEdges, pos: [-7, 6.5, -6] },
+            { edges: bentoSquareEdges, pos: [1.5, 6.5, -6] },
+            { edges: bentoTallEdges, pos: [7.5, 4.5, -6] },
+            { edges: bentoSquareEdges, pos: [-9.25, 0.5, -6] },
+            { edges: bentoWideEdges, pos: [-0.75, 0.5, -6] },
+            { edges: bentoWideEdges, pos: [5.25, -4, -6] },
+          ];
+      const bentoItems = bentoSpecs.map((spec, idx) => {
+        const mesh = new THREE.LineSegments(spec.edges, sharedLineMaterial);
+        mesh.position.set(spec.pos[0], spec.pos[1], spec.pos[2]);
+        bentoGroup.add(mesh);
+        return { mesh, baseZ: spec.pos[2], phase: idx * 0.85 };
+      });
+      bentoGroup.rotation.set(0.32, -0.35, 0.08);
+      bentoGroup.position.set(0, 2.5, -4);
+      scene.add(bentoGroup);
+
+      // 5. Editorial: calm rotating sculptural architectural rings
+      const editorialGroup = new THREE.Group();
+      const ringGeo1 = new THREE.TorusGeometry(13, 0.08, 8, 96);
+      const ringGeo2 = new THREE.TorusGeometry(17.5, 0.06, 8, 96);
+      const ringGeo3 = new THREE.TorusGeometry(9, 0.07, 8, 80);
+      const ringWire1 = new THREE.WireframeGeometry(ringGeo1);
+      const ringWire2 = new THREE.WireframeGeometry(ringGeo2);
+      const ringWire3 = new THREE.WireframeGeometry(ringGeo3);
+      const ringMesh1 = new THREE.LineSegments(ringWire1, sharedLineMaterial);
+      const ringMesh2 = new THREE.LineSegments(ringWire2, sharedLineMaterial);
+      const ringMesh3 = new THREE.LineSegments(ringWire3, sharedLineMaterial);
+      ringMesh1.rotation.set(0.55, 0.25, 0.1);
+      ringMesh2.rotation.set(-0.45, 0.65, 0.35);
+      ringMesh3.rotation.set(1.1, -0.3, 0.2);
+      editorialGroup.position.set(0, 3, -6);
+      editorialGroup.add(ringMesh1, ringMesh2, ringMesh3);
+      scene.add(editorialGroup);
+
+      // 6. Nailong 3D: playful 3D clay-toy sky world (clouds + clay donuts/capsules/spheres)
+      const nailongGroup = new THREE.Group();
+      const orbHemi = new THREE.HemisphereLight(0xffffff, 0xffd27a, 1.35);
+      const orbDir = new THREE.DirectionalLight(0xffffff, 1.15);
+      orbDir.position.set(14, 22, 18);
+      const orbRim = new THREE.DirectionalLight(0xffdf80, 0.65);
+      orbRim.position.set(-16, 8, -12);
+      nailongGroup.add(orbHemi, orbDir, orbRim);
+
+      const orbGeo = new THREE.SphereGeometry(1, 24, 18);
+      const donutGeo = new THREE.TorusGeometry(1.35, 0.46, 18, 36);
+      const capsuleGeo = new THREE.CapsuleGeometry(0.55, 1.1, 12, 18);
+
+      const clayYellow = new THREE.MeshStandardMaterial({ color: 0xffe047, roughness: 0.36, metalness: 0.02, transparent: true, opacity: 0.82 });
+      const clayCream = new THREE.MeshStandardMaterial({ color: 0xfff6d6, roughness: 0.42, metalness: 0.0, transparent: true, opacity: 0.85 });
+      const clayPeach = new THREE.MeshStandardMaterial({ color: 0xffa987, roughness: 0.4, metalness: 0.02, transparent: true, opacity: 0.78 });
+      const cloudMat = new THREE.MeshStandardMaterial({ color: 0xfffdf5, roughness: 0.65, metalness: 0.0, transparent: true, opacity: 0.72 });
+      const orbMaterials = [clayYellow, clayCream, clayPeach, cloudMat];
+
       const orbSeeds = [];
-      for (let i = 0; i < orbCount; i++) {
-        const mesh = new THREE.Mesh(orbGeo, orbMaterials[i % orbMaterials.length]);
-        const radius = 1.1 + (i % 3) * 0.65;
-        const baseX = ((i * 19) % 44) - 22;
-        const baseY = 3 + ((i * 7) % 14);
-        const baseZ = -6 - ((i * 11) % 24);
-        mesh.scale.setScalar(radius);
-        mesh.position.set(baseX, baseY, baseZ);
+      const cloudPositions = isMobile
+        ? [[-14, 15, -16], [14, 13, -18]]
+        : [[-24, 15, -18], [22, 14, -20], [-8, 18, -26], [12, 6, -24]];
+      cloudPositions.forEach(([cx, cy, cz], idx) => {
+        const cloud = new THREE.Group();
+        const puffs = [
+          [0, 0, 0, 2.2],
+          [-2.0, -0.35, 0.2, 1.55],
+          [2.1, -0.3, 0.1, 1.65],
+          [0.7, 0.8, -0.2, 1.45],
+        ];
+        puffs.forEach(([px, py, pz, sc]) => {
+          const m = new THREE.Mesh(orbGeo, cloudMat);
+          m.position.set(px, py, pz);
+          m.scale.setScalar(sc);
+          cloud.add(m);
+        });
+        cloud.position.set(cx, cy, cz);
+        nailongGroup.add(cloud);
+        orbSeeds.push({ mesh: cloud, baseY: cy, phase: idx * 1.4, speed: 0.42, spin: 0 });
+      });
+
+      const toySpecs = isMobile
+        ? [
+            { geo: donutGeo, mat: clayYellow, pos: [-10, 4, -8], sc: 1.05, spin: 0.45 },
+            { geo: donutGeo, mat: clayPeach, pos: [11, 8, -11], sc: 0.95, spin: -0.4 },
+            { geo: orbGeo, mat: clayYellow, pos: [9, -2, -6], sc: 1.4, spin: 0.2 },
+            { geo: capsuleGeo, mat: clayCream, pos: [-9, 10, -12], sc: 1.1, spin: 0.35 },
+          ]
+        : [
+            { geo: donutGeo, mat: clayYellow, pos: [-19, 8, -10], sc: 1.35, spin: 0.42 },
+            { geo: donutGeo, mat: clayPeach, pos: [20, 10, -12], sc: 1.25, spin: -0.38 },
+            { geo: donutGeo, mat: clayCream, pos: [16, -2, -8], sc: 1.0, spin: 0.5 },
+            { geo: capsuleGeo, mat: clayYellow, pos: [-16, -1, -9], sc: 1.25, spin: 0.36 },
+            { geo: capsuleGeo, mat: clayPeach, pos: [-5, 13, -16], sc: 1.15, spin: -0.32 },
+            { geo: orbGeo, mat: clayYellow, pos: [10, 12, -14], sc: 1.65, spin: 0.15 },
+            { geo: orbGeo, mat: clayCream, pos: [-22, 1, -15], sc: 1.85, spin: 0.12 },
+            { geo: orbGeo, mat: clayPeach, pos: [23, 3, -15], sc: 1.5, spin: -0.18 },
+          ];
+      toySpecs.forEach((spec, idx) => {
+        const mesh = new THREE.Mesh(spec.geo, spec.mat);
+        mesh.position.set(spec.pos[0], spec.pos[1], spec.pos[2]);
+        mesh.scale.setScalar(spec.sc);
+        mesh.rotation.set(idx * 0.6, idx * 0.8, idx * 0.4);
         nailongGroup.add(mesh);
-        orbSeeds.push({ mesh, baseY, phase: i * 0.9, speed: 0.5 + (i % 4) * 0.18 });
-      }
-      nailongGroup.visible = styleRef.current === "nailong";
+        orbSeeds.push({ mesh, baseY: spec.pos[1], phase: idx * 0.95, speed: 0.65 + (idx % 3) * 0.18, spin: spec.spin });
+      });
       scene.add(nailongGroup);
-      nailongOrbsRef.current = nailongGroup;
 
       const syncVisibility = () => {
-        terrainMesh.visible = modeRef.current === "terrain";
-        sphereMesh.visible = modeRef.current === "sphere";
-        torusMesh.visible = modeRef.current === "torus";
+        const st = styleRef.current;
+        const override = customModeOverrideRef.current;
+
+        const useBrutalist = !override && st === "neobrutalism";
+        const useNeumorph = !override && st === "neumorphism";
+        const useBento = !override && st === "bento";
+        const useEditorial = !override && st === "editorial";
+        const useNailong = !override && st === "nailong";
+        const useCustomWorld = useBrutalist || useNeumorph || useBento || useEditorial || useNailong;
+
+        brutalistGroup.visible = useBrutalist;
+        neumorphGroup.visible = useNeumorph;
+        bentoGroup.visible = useBento;
+        editorialGroup.visible = useEditorial;
+        nailongGroup.visible = st === "nailong";
+
+        terrainMesh.visible = !useCustomWorld && modeRef.current === "terrain";
+        sphereMesh.visible = !useCustomWorld && modeRef.current === "sphere";
+        torusMesh.visible = !useCustomWorld && modeRef.current === "torus";
       };
       syncVisibility();
 
       const renderOnce = () => {
-        camera.lookAt(scene.position);
+        if (nailongGroup.visible && !terrainMesh.visible && !sphereMesh.visible && !torusMesh.visible) {
+          camera.lookAt(0, 6, -12);
+        } else if (editorialGroup.visible || bentoGroup.visible) {
+          camera.lookAt(0, 2.5, -5);
+        } else if (brutalistGroup.visible || neumorphGroup.visible) {
+          camera.lookAt(0, 4, -10);
+        } else {
+          camera.lookAt(scene.position);
+        }
         renderer.render(scene, camera);
       };
       renderOnceRef.current = renderOnce;
@@ -279,7 +462,47 @@ export default function ThreeBackground() {
           camera.position.x += (targetX - camera.position.x) * 0.05;
         }
 
-        if (modeRef.current === "sphere" || modeRef.current === "torus") {
+        if (brutalistGroup.visible) {
+          const targetY = 5 - scrollProgress * 4 + (isMobile ? 0 : -mouseY * 0.5);
+          const targetZ = 29 - scrollProgress * 4;
+          camera.position.y += (targetY - camera.position.y) * 0.06;
+          camera.position.z += (targetZ - camera.position.z) * 0.06;
+          for (const item of brutalItems) {
+            item.mesh.rotation.x += 0.005 * item.rx * speedFactor;
+            item.mesh.rotation.y += 0.006 * item.ry * speedFactor;
+            item.mesh.position.y = item.baseY + Math.sin(time * 0.6 + item.phase) * 0.9;
+          }
+        } else if (neumorphGroup.visible) {
+          const targetY = 5 - scrollProgress * 3 + (isMobile ? 0 : -mouseY * 0.4);
+          const targetZ = 30 - scrollProgress * 3;
+          camera.position.y += (targetY - camera.position.y) * 0.05;
+          camera.position.z += (targetZ - camera.position.z) * 0.05;
+          for (const item of neuItems) {
+            item.mesh.position.y = item.baseY + Math.sin(time * 0.45 * speedFactor + item.phase) * 1.1;
+          }
+        } else if (bentoGroup.visible) {
+          const targetY = 4 - scrollProgress * 3 + (isMobile ? 0 : -mouseY * 0.45);
+          const targetZ = 31 - scrollProgress * 4;
+          camera.position.y += (targetY - camera.position.y) * 0.06;
+          camera.position.z += (targetZ - camera.position.z) * 0.06;
+          bentoGroup.rotation.y = -0.35 + Math.sin(time * 0.25 * speedFactor) * 0.14 + scrollProgress * 0.35;
+          for (const item of bentoItems) {
+            item.mesh.position.z = item.baseZ + Math.sin(time * 0.7 * speedFactor + item.phase) * 0.75;
+          }
+        } else if (editorialGroup.visible) {
+          const targetY = 4 - scrollProgress * 3 + (isMobile ? 0 : -mouseY * 0.4);
+          const targetZ = 32 - scrollProgress * 4;
+          camera.position.y += (targetY - camera.position.y) * 0.06;
+          camera.position.z += (targetZ - camera.position.z) * 0.06;
+          ringMesh1.rotation.z = time * 0.05 * speedFactor + scrollProgress * 0.6;
+          ringMesh2.rotation.y = time * 0.04 * speedFactor - scrollProgress * 0.5;
+          ringMesh3.rotation.x = 1.1 + time * 0.06 * speedFactor;
+        } else if (nailongGroup.visible && !terrainMesh.visible && !sphereMesh.visible && !torusMesh.visible) {
+          const targetY = 7 - scrollProgress * 4 + (isMobile ? 0 : -mouseY * 0.6);
+          const targetZ = 28 - scrollProgress * 4;
+          camera.position.y += (targetY - camera.position.y) * 0.06;
+          camera.position.z += (targetZ - camera.position.z) * 0.06;
+        } else if (modeRef.current === "sphere" || modeRef.current === "torus") {
           const activeMesh = modeRef.current === "sphere" ? sphereMesh : torusMesh;
           const targetY = 3 - scrollProgress * 4 + (isMobile ? 0 : -mouseY * 0.6);
           const targetZ = 34 - scrollProgress * 6;
@@ -314,9 +537,16 @@ export default function ThreeBackground() {
         }
 
         if (nailongGroup.visible) {
+          const bounceBoost = ripple.active
+            ? Math.max(0, 1 - (time - ripple.startTime) / 1.2) * 1.4
+            : 0;
           for (const item of orbSeeds) {
             item.mesh.position.y =
-              item.baseY + Math.sin(time * item.speed + item.phase) * 1.15;
+              item.baseY + Math.sin(time * item.speed + item.phase) * 1.25 + bounceBoost;
+            if (item.spin) {
+              item.mesh.rotation.x += 0.004 * item.spin * speedFactor;
+              item.mesh.rotation.y += 0.006 * item.spin * speedFactor;
+            }
           }
         }
 
@@ -360,6 +590,7 @@ export default function ThreeBackground() {
         const requested = event.detail?.mode;
         const nextMode = VALID_MODES.has(requested) ? requested : "terrain";
         modeRef.current = nextMode;
+        customModeOverrideRef.current = true;
         window.__bgMode = nextMode;
         syncVisibility();
         if (nextMode === "terrain") {
@@ -399,6 +630,7 @@ export default function ThreeBackground() {
       const onStyleChange = (event) => {
         const nextStyle = event.detail?.style || getCurrentStyle();
         styleRef.current = nextStyle;
+        customModeOverrideRef.current = false;
         const meta = getStyleMeta(nextStyle);
         const dark = document.documentElement.classList.contains("dark");
         const hex = dark ? meta.wireDark : meta.wireLight;
@@ -412,7 +644,12 @@ export default function ThreeBackground() {
         terrainMaterial.uniforms.uOpacity.value = op;
         sharedLineMaterial.color.setHex(hex);
         sharedLineMaterial.opacity = op;
-        nailongGroup.visible = nextStyle === "nailong";
+        syncVisibility();
+        if (nextStyle === "minimalism") {
+          camera.position.set(0, modeRef.current === "terrain" ? 15 : 3, 30);
+        } else {
+          camera.position.set(0, 5, 30);
+        }
         renderOnce();
       };
       window.addEventListener("portfolio:style-change", onStyleChange);
@@ -451,13 +688,33 @@ export default function ThreeBackground() {
         sphereWireGeometry.dispose();
         torusBaseGeometry.dispose();
         torusWireGeometry.dispose();
+        brutalCubeGeo.dispose();
+        brutalCubeEdges.dispose();
+        brutalOctGeo.dispose();
+        brutalOctEdges.dispose();
+        neuSphereGeo.dispose();
+        neuMat.dispose();
+        bentoWideGeo.dispose();
+        bentoSquareGeo.dispose();
+        bentoTallGeo.dispose();
+        bentoWideEdges.dispose();
+        bentoSquareEdges.dispose();
+        bentoTallEdges.dispose();
+        ringGeo1.dispose();
+        ringGeo2.dispose();
+        ringGeo3.dispose();
+        ringWire1.dispose();
+        ringWire2.dispose();
+        ringWire3.dispose();
         orbGeo.dispose();
+        donutGeo.dispose();
+        capsuleGeo.dispose();
         orbMaterials.forEach((m) => m.dispose());
         terrainMaterial.dispose();
         sharedLineMaterial.dispose();
         terrainMaterialRef.current = null;
         lineMaterialRef.current = null;
-        nailongOrbsRef.current = null;
+        neumorphMatRef.current = null;
         renderOnceRef.current = null;
         if (container.contains(renderer.domElement)) {
           container.removeChild(renderer.domElement);
@@ -504,6 +761,9 @@ export default function ThreeBackground() {
     if (lineMaterialRef.current) {
       lineMaterialRef.current.color.setHex(hex);
       lineMaterialRef.current.opacity = opacity;
+    }
+    if (neumorphMatRef.current) {
+      neumorphMatRef.current.color.setHex(isDark ? 0x262c36 : 0xe3e9f1);
     }
     renderOnceRef.current?.();
   }, [resolvedTheme]);

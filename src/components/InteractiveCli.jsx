@@ -24,7 +24,7 @@ const HELP_LINES = [
   "  skills               Daftar keahlian teknis",
   "  github               Ambil statistik repositori langsung dari GitHub API",
   "  theme <dark|light>   Ganti tema gelap/terang",
-  "  style <obsidian|nailong|editorial|blueprint>  Ganti gaya visual & pet 3D",
+  "  style <minimalism|neobrutalism|neumorphism|bento|editorial|nailong>  Ganti gaya UI & 3D",
   "  3d <terrain|sphere|torus|pause|play>          Atur latar WebGL 3D",
   "  shader               Buka Studio Tema & 3D",
   "  explore              Buka halaman Lab Eksplorasi (/eksplorasi)",
@@ -278,7 +278,9 @@ export default function InteractiveCli() {
         applyPortfolioStyle(arg);
         appendEntry(trimmed, [`Gaya tampilan diubah ke "${arg}".`]);
       } else {
-        appendEntry(trimmed, ['Gunakan: "style obsidian", "style nailong", "style editorial", atau "style blueprint".']);
+        appendEntry(trimmed, [
+          'Gunakan: "style minimalism", "style neobrutalism", "style neumorphism", "style bento", "style editorial", atau "style nailong".',
+        ]);
       }
       return;
     }
@@ -405,7 +407,7 @@ export default function InteractiveCli() {
         </div>
 
         <div className="px-4 py-2 border-t border-foreground/[0.07] flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-          {["help", "whoami", "style nailong", "projects", "github", "explore"].map((quick) => (
+          {["help", "whoami", "style neobrutalism", "style nailong", "projects", "github"].map((quick) => (
             <button
               key={quick}
               type="button"

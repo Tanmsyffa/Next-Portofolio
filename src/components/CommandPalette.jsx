@@ -249,7 +249,7 @@ export default function CommandPalette() {
         id: `act-style-${style.id}`,
         group: "Aksi Cepat",
         label: `Gaya Tampilan: ${style.label} (${style.subtitle})`,
-        keywords: `style tema ganti ${style.id} ${style.label} ${style.subtitle} pet naga lucu`,
+        keywords: `style tema ganti ${style.id} ${style.label} ${style.subtitle} ${style.keywords || ""}`,
         icon: Palette,
         action: () => {
           applyPortfolioStyle(style.id);

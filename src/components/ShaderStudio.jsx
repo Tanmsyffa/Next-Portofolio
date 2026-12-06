@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { X, RotateCcw, Pause, Play, Palette } from "lucide-react";
 import {
+  DEFAULT_STYLE_ID,
   PORTFOLIO_STYLES,
   getCurrentStyle,
   applyPortfolioStyle,
@@ -15,7 +16,7 @@ const MODES = [
 
 export default function ShaderStudio() {
   const [isOpen, setIsOpen] = useState(false);
-  const [activeStyle, setActiveStyle] = useState("obsidian");
+  const [activeStyle, setActiveStyle] = useState(DEFAULT_STYLE_ID);
   const [mode, setMode] = useState("terrain");
   const [speed, setSpeed] = useState(0.45);
   const [amplitude, setAmplitude] = useState(2.0);
@@ -109,7 +110,7 @@ export default function ShaderStudio() {
   const handleReset = () => {
     const isDark = document.documentElement.classList.contains("dark");
     const defaultOpacity = isDark ? 0.08 : 0.06;
-    setActiveStyle(applyPortfolioStyle("obsidian"));
+    setActiveStyle(applyPortfolioStyle(DEFAULT_STYLE_ID));
     setMode("terrain");
     setSpeed(0.45);
     setAmplitude(2.0);
@@ -182,7 +183,7 @@ export default function ShaderStudio() {
                   </span>
                   <span
                     className={`block text-[10px] mt-0.5 truncate ${
-                      selected ? "text-background/80" : "text-muted-foreground"
+                      selected ? "opacity-80" : "text-muted-foreground"
                     }`}
                   >
                     {style.subtitle}

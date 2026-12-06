@@ -272,7 +272,7 @@ export default function Projects() {
         ) : (
           <div
             key={`${activeCategory}-${normalizedQuery}-${currentPage}`}
-            className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"
+            className="projects-grid grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"
           >
             {paginatedProjects.map((project, idx) => {
               const globalIndex = String(startIndex + idx + 1).padStart(2, "0");

@@ -40,7 +40,7 @@ export default function ProjectArchitecture({ nodes }) {
               >
                 <span
                   className={`block text-[11px] font-medium tabular-nums mb-0.5 ${
-                    isActive ? "text-background/70" : "text-muted-foreground"
+                    isActive ? "opacity-75" : "text-muted-foreground"
                   }`}
                 >
                   {String(idx + 1).padStart(2, "0")} · {node.layer}
