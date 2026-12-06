@@ -50,11 +50,15 @@ export default function StackMatcher() {
 
   const handleDiscussSelected = () => {
     const list = selectedNames.join(", ");
+    const message = `Halo Sultan, kami sedang mencari developer dengan keahlian ${list} dan ingin berdiskusi lebih lanjut.`;
+    try {
+      sessionStorage.setItem("portfolio:prefill-contact", message);
+    } catch {
+      // Ignore storage failures in private browsing modes.
+    }
     window.dispatchEvent(
       new CustomEvent("portfolio:prefill-contact", {
-        detail: {
-          message: `Halo Sultan, kami sedang mencari developer dengan keahlian ${list} dan ingin berdiskusi lebih lanjut.`,
-        },
+        detail: { message },
       })
     );
     router.push("/#kontak");

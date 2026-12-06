@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { personalInfo, projects } from "@/data/portfolioData";
 import { technicalNotes } from "@/data/notesData";
+import { trapFocusKeyDown } from "@/lib/focusTrap";
 
 export default function CommandPalette() {
   const [isOpen, setIsOpen] = useState(false);
@@ -419,7 +420,10 @@ export default function CommandPalette() {
         aria-modal="true"
         aria-label="Command Palette"
         onClick={(e) => e.stopPropagation()}
-        onKeyDown={handleKeyDown}
+        onKeyDown={(e) => {
+          trapFocusKeyDown(e, e.currentTarget);
+          handleKeyDown(e);
+        }}
         className="w-full max-w-lg rounded-2xl border border-foreground/[0.12] bg-card shadow-2xl overflow-hidden flex flex-col max-h-[80dvh] sm:max-h-[75dvh]"
       >
         <div className="flex items-center gap-3 px-4 py-1 border-b border-foreground/[0.08] bg-foreground/[0.02] focus-within:border-foreground/30 focus-within:bg-foreground/[0.04] transition-colors">

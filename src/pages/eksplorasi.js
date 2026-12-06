@@ -70,7 +70,8 @@ export default function EksplorasiPage() {
 
         <main
           id="konten-utama"
-          className="flex-1 max-w-5xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-24 pb-16 sm:pt-28 sm:pb-24"
+          tabIndex={-1}
+          className="flex-1 max-w-5xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-24 pb-16 sm:pt-28 sm:pb-24 focus:outline-none"
         >
           <div className="mb-8">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-6">

@@ -50,12 +50,25 @@ export default function Contact() {
       setJakartaTime(formatJakartaTime());
     }, 60000);
 
-    const onPrefill = (e) => {
-      const msg = e.detail?.message;
+    const applyPrefill = (msg) => {
       if (typeof msg === "string" && msg.trim()) {
         setFormData((prev) => ({ ...prev, message: msg }));
         setErrors((prev) => ({ ...prev, message: undefined }));
       }
+    };
+
+    try {
+      const pending = sessionStorage.getItem("portfolio:prefill-contact");
+      if (pending) {
+        applyPrefill(pending);
+        sessionStorage.removeItem("portfolio:prefill-contact");
+      }
+    } catch {
+      // Ignore storage failures in private browsing modes.
+    }
+
+    const onPrefill = (e) => {
+      applyPrefill(e.detail?.message);
     };
     window.addEventListener("portfolio:prefill-contact", onPrefill);
 

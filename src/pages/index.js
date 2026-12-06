@@ -59,7 +59,8 @@ export default function Home() {
         <Header />
         <main
           id="konten-utama"
-          className="flex-1 max-w-5xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-14 sm:pt-16"
+          tabIndex={-1}
+          className="flex-1 max-w-5xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-14 sm:pt-16 focus:outline-none"
         >
           <Hero />
           <About />

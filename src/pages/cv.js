@@ -59,7 +59,8 @@ export default function CvPage() {
 
         <main
           id="konten-utama"
-          className="flex-1 max-w-4xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-24 pb-16 sm:pt-28 sm:pb-24 print:p-0 print:max-w-none"
+          tabIndex={-1}
+          className="flex-1 max-w-4xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-24 pb-16 sm:pt-28 sm:pb-24 print:p-0 print:max-w-none focus:outline-none"
         >
           <div className="no-print flex flex-wrap items-center justify-between gap-3 mb-6">
             <Link

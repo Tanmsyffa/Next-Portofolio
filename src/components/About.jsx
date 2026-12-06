@@ -14,6 +14,7 @@ import {
 import { m } from "framer-motion";
 import { personalInfo, education, experiences, certifications } from "@/data/portfolioData";
 import { fadeUpVariant, staggerContainer, handleSpatialPointerMove } from "@/lib/animations";
+import { trapFocusKeyDown } from "@/lib/focusTrap";
 
 const corePrinciples = [
   "Clean Architecture",
@@ -303,6 +304,7 @@ export default function About() {
             aria-modal="true"
             aria-labelledby="cert-modal-title"
             onClick={(e) => e.stopPropagation()}
+            onKeyDown={(e) => trapFocusKeyDown(e, e.currentTarget)}
             className="w-full max-w-3xl max-h-[90dvh] overflow-y-auto overscroll-contain rounded-2xl border border-foreground/[0.12] bg-card p-4 sm:p-7 shadow-2xl my-auto"
           >
             <div className="flex items-start justify-between gap-3 pb-4 mb-4 border-b border-foreground/[0.08]">

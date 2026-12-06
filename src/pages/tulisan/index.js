@@ -96,8 +96,9 @@ export default function NotesIndexPage() {
 
         <main
           id="konten-utama"
+          tabIndex={-1}
           ref={topRef}
-          className="flex-1 max-w-4xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-24 pb-16 sm:pt-28 sm:pb-24"
+          className="flex-1 max-w-4xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-24 pb-16 sm:pt-28 sm:pb-24 focus:outline-none"
         >
           <div className="mb-8">
             <Link

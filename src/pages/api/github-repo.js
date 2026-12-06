@@ -31,7 +31,10 @@ export default async function handler(req, res) {
   }
 
   try {
-    const response = await fetch(`https://api.github.com/repos/${repo}`, { headers });
+    const response = await fetch(`https://api.github.com/repos/${repo}`, {
+      headers,
+      signal: AbortSignal.timeout(6000),
+    });
     if (!response.ok) {
       return res.status(502).json({ error: "GitHub API unavailable" });
     }

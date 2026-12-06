@@ -16,10 +16,13 @@ export default async function handler(req, res) {
 
   try {
     const [userRes, reposRes] = await Promise.all([
-      fetch(`https://api.github.com/users/${GITHUB_USERNAME}`, { headers }),
+      fetch(`https://api.github.com/users/${GITHUB_USERNAME}`, {
+        headers,
+        signal: AbortSignal.timeout(6000),
+      }),
       fetch(
         `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=pushed&per_page=100&type=owner`,
-        { headers }
+        { headers, signal: AbortSignal.timeout(6000) }
       ),
     ]);
 

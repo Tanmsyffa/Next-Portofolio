@@ -15,6 +15,7 @@ import {
 import { m } from "framer-motion";
 import { projects, projectCategories } from "@/data/portfolioData";
 import { fadeUpVariant, staggerContainer, handleSpatialPointerMove } from "@/lib/animations";
+import { trapFocusKeyDown } from "@/lib/focusTrap";
 
 const ITEMS_PER_PAGE = 6;
 
@@ -446,6 +447,7 @@ export default function Projects() {
             aria-modal="true"
             aria-labelledby="project-modal-title"
             onClick={(e) => e.stopPropagation()}
+            onKeyDown={(e) => trapFocusKeyDown(e, e.currentTarget)}
             className="w-full sm:max-w-xl max-h-[88dvh] overflow-y-auto overscroll-contain rounded-t-2xl sm:rounded-2xl border border-foreground/[0.12] bg-card p-5 sm:p-7 shadow-xl"
           >
             <div className="flex items-start justify-between gap-4 pb-4 mb-5 border-b border-foreground/[0.08]">

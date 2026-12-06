@@ -4,6 +4,7 @@ import { useRouter } from "next/router";
 import { useTheme } from "next-themes";
 import { Moon, Sun, Menu, X, Search } from "lucide-react";
 import { personalInfo } from "@/data/portfolioData";
+import { trapFocusKeyDown } from "@/lib/focusTrap";
 
 const navItems = [
   { label: "Tentang", href: "/#tentang", section: "tentang" },
@@ -61,32 +62,37 @@ export default function Header() {
       if (window.innerWidth >= 768) setIsMenuOpen(false);
     };
 
-    const handleKeyDown = (e) => {
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleResize);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleResize);
+    };
+  }, [router.pathname]);
+
+  useEffect(() => {
+    if (!isMenuOpen) return;
+
+    document.documentElement.style.overflow = "hidden";
+    window.__lenis?.stop();
+
+    const frame = requestAnimationFrame(() => {
+      const firstLink = document.querySelector("#mobile-nav-drawer a[href]");
+      firstLink?.focus?.();
+    });
+
+    const handleDrawerKeyDown = (e) => {
       if (e.key === "Escape") {
         setIsMenuOpen(false);
         menuButtonRef.current?.focus();
       }
     };
 
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("resize", handleResize);
-    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("keydown", handleDrawerKeyDown);
     return () => {
-      window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("resize", handleResize);
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [router.pathname]);
-
-  useEffect(() => {
-    document.documentElement.style.overflow = isMenuOpen ? "hidden" : "";
-    if (isMenuOpen) {
-      window.__lenis?.stop();
-    } else {
-      window.__lenis?.start();
-    }
-    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("keydown", handleDrawerKeyDown);
       document.documentElement.style.overflow = "";
       window.__lenis?.start();
     };
@@ -246,6 +252,7 @@ export default function Header() {
           role="dialog"
           aria-modal="true"
           aria-label="Menu navigasi seluler"
+          onKeyDown={(e) => trapFocusKeyDown(e, e.currentTarget)}
           className="fixed inset-0 z-40 h-[100dvh] md:hidden bg-background/95 backdrop-blur-md flex flex-col justify-between pt-20 pb-[max(2rem,env(safe-area-inset-bottom))] px-5 overflow-y-auto overscroll-contain"
         >
           <nav

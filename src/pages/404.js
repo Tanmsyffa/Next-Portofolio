@@ -17,7 +17,8 @@ export default function Custom404() {
         <Header />
         <main
           id="konten-utama"
-          className="flex-1 max-w-5xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-24 pb-16 flex items-center justify-center"
+          tabIndex={-1}
+          className="flex-1 max-w-5xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-24 pb-16 flex items-center justify-center focus:outline-none"
         >
           <div className="spatial-panel rounded-2xl p-7 sm:p-10 max-w-lg w-full text-center">
             <div className="relative z-10">

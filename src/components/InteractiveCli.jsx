@@ -10,6 +10,7 @@ import {
   skillCategories,
 } from "@/data/portfolioData";
 import { technicalNotes } from "@/data/notesData";
+import { trapFocusKeyDown } from "@/lib/focusTrap";
 
 const HELP_LINES = [
   "Perintah tersedia:",
@@ -351,6 +352,7 @@ export default function InteractiveCli() {
         aria-modal="true"
         aria-label="Portofolio Interactive CLI"
         onClick={(e) => e.stopPropagation()}
+        onKeyDown={(e) => trapFocusKeyDown(e, e.currentTarget)}
         className="w-full sm:max-w-2xl h-[82dvh] sm:h-[520px] max-h-[calc(100dvh-2rem)] rounded-t-2xl sm:rounded-2xl border border-foreground/[0.12] bg-card shadow-2xl overflow-hidden flex flex-col"
       >
         <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-foreground/[0.08] bg-foreground/[0.02]">

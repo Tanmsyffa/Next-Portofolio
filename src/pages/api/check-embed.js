@@ -41,6 +41,7 @@ export default async function handler(req, res) {
       method: "HEAD",
       redirect: "follow",
       headers: { "User-Agent": "sultanmsyffa-portfolio-embed-check" },
+      signal: AbortSignal.timeout(6000),
     });
 
     if (response.status === 405 || response.status === 501) {
@@ -48,6 +49,7 @@ export default async function handler(req, res) {
         method: "GET",
         redirect: "follow",
         headers: { "User-Agent": "sultanmsyffa-portfolio-embed-check" },
+        signal: AbortSignal.timeout(6000),
       });
     }
 

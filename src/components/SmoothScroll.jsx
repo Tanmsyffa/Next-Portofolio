@@ -39,6 +39,9 @@ export default function SmoothScroll({ children }) {
             force: true,
             easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
           });
+          if (hash === "#konten-utama" && typeof targetElement.focus === "function") {
+            targetElement.focus({ preventScroll: true });
+          }
         }
       }
     };
