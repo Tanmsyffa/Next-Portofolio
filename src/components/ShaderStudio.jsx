@@ -132,7 +132,6 @@ export default function ShaderStudio() {
       </div>
 
       <div className="space-y-4">
-        {/* Geometry Mode */}
         <div>
           <span className="block text-[11px] font-medium text-muted-foreground mb-2">
             Geometri Wireframe
@@ -159,7 +158,6 @@ export default function ShaderStudio() {
           </div>
         </div>
 
-        {/* Speed */}
         <div>
           <div className="flex items-center justify-between text-xs mb-1.5">
             <label htmlFor="shader-speed" className="font-medium text-foreground">
@@ -183,7 +181,6 @@ export default function ShaderStudio() {
           />
         </div>
 
-        {/* Amplitude (Terrain only) */}
         <div className={mode !== "terrain" ? "opacity-45" : ""}>
           <div className="flex items-center justify-between text-xs mb-1.5">
             <label htmlFor="shader-amp" className="font-medium text-foreground">
@@ -208,7 +205,6 @@ export default function ShaderStudio() {
           />
         </div>
 
-        {/* Opacity */}
         <div>
           <div className="flex items-center justify-between text-xs mb-1.5">
             <label htmlFor="shader-opacity" className="font-medium text-foreground">
@@ -234,7 +230,6 @@ export default function ShaderStudio() {
           />
         </div>
 
-        {/* Actions */}
         <div className="flex items-center gap-2 pt-2 border-t border-foreground/[0.08]">
           <button
             type="button"

@@ -150,7 +150,6 @@ export default function GitHubActivity() {
 
         {status === "ready" && data && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
-            {/* Summary & Language Distribution */}
             <div
               onMouseMove={handleSpatialPointerMove}
               className="spatial-panel lg:col-span-4 rounded-2xl p-5 sm:p-6"
@@ -216,7 +215,6 @@ export default function GitHubActivity() {
               </div>
             </div>
 
-            {/* 4 Most Recently Pushed Public Repos */}
             <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
               {data.recentRepos.map((repo) => (
                 <a

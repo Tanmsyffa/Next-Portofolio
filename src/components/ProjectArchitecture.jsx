@@ -19,7 +19,6 @@ export default function ProjectArchitecture({ nodes }) {
         </span>
       </div>
 
-      {/* Connected Node Flow */}
       <div
         role="group"
         aria-label="Tahapan arsitektur sistem"
@@ -65,7 +64,6 @@ export default function ProjectArchitecture({ nodes }) {
         })}
       </div>
 
-      {/* Selected Layer Technical Detail */}
       <div
         aria-live="polite"
         className="rounded-xl border border-foreground/[0.08] bg-foreground/[0.03] p-4"

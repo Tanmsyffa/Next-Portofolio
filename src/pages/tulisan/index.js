@@ -138,7 +138,7 @@ export default function NotesIndexPage() {
                     setCurrentPage(1);
                   }}
                   placeholder="Cari catatan atau topik..."
-                  className="w-full min-h-[44px] sm:min-h-[38px] pl-10 pr-9 rounded-xl border border-foreground/[0.08] bg-card/60 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground hover:border-foreground/[0.16] transition-colors"
+                  className="w-full min-h-[44px] sm:min-h-[38px] pl-10 pr-12 sm:pr-10 rounded-xl border border-foreground/45 dark:border-foreground/40 bg-card/60 text-base sm:text-sm text-foreground placeholder:text-muted-foreground hover:border-foreground/65 transition-colors"
                 />
                 {searchQuery && (
                   <button
@@ -148,7 +148,7 @@ export default function NotesIndexPage() {
                       setCurrentPage(1);
                     }}
                     aria-label="Hapus pencarian catatan"
-                    className="w-8 h-8 rounded-lg flex items-center justify-center text-muted-foreground hover:text-foreground absolute right-1.5 top-1/2 -translate-y-1/2"
+                    className="min-w-[44px] min-h-[44px] sm:min-w-[34px] sm:min-h-[34px] rounded-lg flex items-center justify-center text-muted-foreground hover:text-foreground absolute right-0 sm:right-1 top-1/2 -translate-y-1/2"
                   >
                     <X className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>

@@ -1,5 +1,4 @@
 import React from "react";
-import { ArrowUpRight } from "lucide-react";
 import { m } from "framer-motion";
 import { fadeUpVariant, staggerContainer } from "@/lib/animations";
 
@@ -89,7 +88,6 @@ export default function Services() {
           </p>
         </m.div>
 
-        {/* Service Scopes */}
         <div className="divide-y divide-foreground/[0.07] border-t border-b border-foreground/[0.07] mb-10 sm:mb-14">
           {serviceScopes.map((service) => (
             <m.div
@@ -121,17 +119,15 @@ export default function Services() {
                 <button
                   type="button"
                   onClick={() => handleSelectService(service.prompt)}
-                  className="min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-1.5 px-3.5 rounded-xl border border-foreground/[0.1] bg-card/60 text-xs font-medium text-foreground hover:bg-foreground hover:text-background active:scale-[0.98] transition-all"
+                  className="min-h-[44px] sm:min-h-[38px] inline-flex items-center justify-center px-4 rounded-xl border border-foreground/[0.1] bg-card/60 text-xs font-medium text-foreground hover:bg-foreground hover:text-background active:scale-[0.98] transition-all"
                 >
                   <span>Diskusikan</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
               </div>
             </m.div>
           ))}
         </div>
 
-        {/* 4-Step Workflow */}
         <m.div variants={fadeUpVariant}>
           <div className="flex items-baseline justify-between gap-2 mb-6">
             <h3 className="text-base sm:text-lg font-semibold tracking-tight text-foreground">

@@ -154,7 +154,7 @@ export const technicalNotes = [
         heading: "Menjaga Responsivitas Saat Mengonsumsi API Publik",
         paragraphs: [
           "API pasar kripto publik umumnya memiliki batas permintaan (rate limit) ketat. Jika setiap kunjungan langsung memanggil API eksternal tanpa lapisan cache, dashboard mudah gagal memuat data saat trafik meningkat.",
-          "Info Kripto menerapkan lapisan caching cerdas agar data harga pasar dan Indeks Fear & Greed tetap segar namun tidak memicu panggilan berulang yang tidak perlu.",
+          "Info Kripto menerapkan lapisan caching respons API agar data harga pasar dan Indeks Fear & Greed tetap segar namun tidak memicu panggilan berulang yang tidak perlu.",
         ],
       },
       {

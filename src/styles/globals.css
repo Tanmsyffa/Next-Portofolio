@@ -51,6 +51,7 @@
   button:not(:disabled),
   summary,
   select:not(:disabled),
+  label[for],
   [role="button"]:not([aria-disabled="true"]),
   [role="tab"]:not([aria-disabled="true"]) {
     cursor: pointer;
@@ -130,6 +131,16 @@ html.lenis body {
 
     .spatial-panel:hover::before {
       opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spatial-panel,
+    .spatial-panel::before {
+      transition: none !important;
+    }
+    .spatial-panel::before {
+      display: none;
     }
   }
 }

@@ -86,11 +86,10 @@ export default function About() {
           </h2>
         </m.div>
 
-        {/* Row 1: Editorial Bio + Education Spatial Card */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start mb-10 sm:mb-14">
           <m.div variants={fadeUpVariant} className="lg:col-span-7 flex flex-col justify-between">
             <h3 className="text-lg sm:text-xl font-semibold tracking-tight text-foreground mb-3 leading-snug">
-              Fokus pada kode yang bersih, terukur, dan siap dipakai di produksi.
+              Menulis kode yang terstruktur rapi dan siap dijalankan di lingkungan produksi.
             </h3>
             <p className="text-sm text-muted-foreground leading-relaxed mb-3">
               {personalInfo.bio}
@@ -142,7 +141,6 @@ export default function About() {
           </m.div>
         </div>
 
-        {/* Row 2: Experience Spatial Cards */}
         <div>
           <div className="flex items-baseline justify-between mb-4">
             <h3 className="text-sm sm:text-base font-semibold tracking-tight text-foreground">
@@ -204,7 +202,6 @@ export default function About() {
           </div>
         </div>
 
-        {/* Verified Certifications with Preview */}
         {certifications.length > 0 && (
           <div className="mt-10 sm:mt-12">
             <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
@@ -296,7 +293,6 @@ export default function About() {
         )}
       </m.div>
 
-      {/* Accessible Certificate Preview Modal */}
       {selectedCert && (
         <div
           className="fixed inset-0 z-[75] bg-background/85 flex items-center justify-center p-3 sm:p-6 overflow-y-auto"

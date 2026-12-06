@@ -117,6 +117,12 @@ export default function Header() {
 
   return (
     <>
+      <a
+        href="#konten-utama"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2.5 focus:rounded-xl focus:bg-foreground focus:text-background focus:text-sm focus:font-medium"
+      >
+        Lewati ke konten utama
+      </a>
       <header className="fixed top-0 inset-x-0 z-50 bg-background/85 backdrop-blur-md border-b border-foreground/[0.07] transition-colors">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-3">
           <Link
@@ -226,7 +232,6 @@ export default function Header() {
           </div>
         </div>
 
-        {/* 1px Scroll Progress Hairline */}
         <div
           ref={progressRef}
           aria-hidden="true"

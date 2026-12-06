@@ -116,7 +116,6 @@ export default function EksplorasiPage() {
               Seluruh alat eksplorasi di halaman ini terhubung langsung ke data asli 18 proyek, keahlian, dan catatan teknis tanpa data fiktif.
             </p>
 
-            {/* Tab Switcher */}
             <div
               role="tablist"
               aria-label="Pilih mode eksplorasi portofolio"

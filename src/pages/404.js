@@ -15,7 +15,10 @@ export default function Custom404() {
 
       <div className="min-h-screen flex flex-col text-foreground">
         <Header />
-        <main className="flex-1 max-w-5xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-24 pb-16 flex items-center justify-center">
+        <main
+          id="konten-utama"
+          className="flex-1 max-w-5xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-24 pb-16 flex items-center justify-center"
+        >
           <div className="spatial-panel rounded-2xl p-7 sm:p-10 max-w-lg w-full text-center">
             <div className="relative z-10">
               <p className="text-xs font-medium tabular-nums text-muted-foreground mb-2">

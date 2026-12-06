@@ -84,7 +84,6 @@ export default function StackMatcher() {
         )}
       </div>
 
-      {/* Multi-Select Skill Picker */}
       <div className="spatial-panel rounded-2xl p-5 sm:p-6">
         <div className="relative z-10 space-y-5">
           {skillCategories.map((cat) => (
@@ -99,8 +98,7 @@ export default function StackMatcher() {
                     <button
                       key={skill.name}
                       type="button"
-                      role="checkbox"
-                      aria-checked={isChecked}
+                      aria-pressed={isChecked}
                       onClick={() => toggleSkill(skill.name)}
                       className={`min-h-[44px] sm:min-h-[36px] px-3 rounded-xl text-xs font-medium inline-flex items-center gap-1.5 border transition-all ${
                         isChecked
@@ -119,7 +117,6 @@ export default function StackMatcher() {
         </div>
       </div>
 
-      {/* Real Evidence Output */}
       {selectedSkills.length === 0 ? (
         <div className="spatial-panel rounded-2xl p-8 text-center">
           <p className="text-sm font-medium text-foreground mb-1">
@@ -156,7 +153,6 @@ export default function StackMatcher() {
                   className="min-h-[44px] sm:min-h-[38px] flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 rounded-xl bg-foreground text-background text-xs font-medium hover:opacity-90 transition-opacity"
                 >
                   <span>Diskusikan Kebutuhan Ini</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
               </div>
             </div>

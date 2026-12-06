@@ -73,7 +73,6 @@ export default function Skills() {
         whileInView="visible"
         viewport={{ once: true, margin: "-60px" }}
       >
-        {/* Header & Domain Switcher */}
         <m.div
           variants={fadeUpVariant}
           className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8 sm:mb-12"
@@ -138,7 +137,6 @@ export default function Skills() {
           </div>
         </m.div>
 
-        {/* Open Horizontal Domain Bands with Interactive Spatial Tiles */}
         <div className="divide-y divide-foreground/[0.07] border-t border-foreground/[0.07]">
           {visibleCategories.map((category) => (
             <div
@@ -237,7 +235,6 @@ export default function Skills() {
           ))}
         </div>
 
-        {/* Open Airy Hairline Grid for Engineering Standards */}
         <m.div
           variants={fadeUpVariant}
           className="mt-8 sm:mt-12 pt-8 sm:pt-10 border-t border-foreground/[0.07]"

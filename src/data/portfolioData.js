@@ -6,7 +6,7 @@ export const personalInfo = {
   siteUrl: "https://sultanmsyffa.my.id",
   // Set to "/cv-sultan-tammam.pdf" after placing your CV PDF inside public/.
   resumeUrl: null,
-  bio: "Mahasiswa Teknik Informatika yang berfokus pada pengembangan aplikasi web dan mobile yang responsif, terstruktur rapi, dan nyaman digunakan.",
+  bio: "Mahasiswa Teknik Informatika yang berfokus pada pengembangan aplikasi web dan mobile yang responsif serta nyaman digunakan.",
   subBio: "Mengutamakan arsitektur kode yang bersih, performa stabil, serta antarmuka interaktif yang presisi di layar desktop maupun seluler.",
   location: "Jakarta, Indonesia",
   profileImage: "/images/profile.jpg",
@@ -335,7 +335,7 @@ export const projects = [
     year: "2026",
     role: "Full-Stack Web Developer",
     description:
-      "Dashboard monitoring pasar kripto real-time berbasis Next.js dengan Indeks Fear & Greed, perbandingan koin (VS Mode), kalkulator profit, dan caching cerdas.",
+      "Dashboard monitoring pasar kripto real-time berbasis Next.js dengan Indeks Fear & Greed, perbandingan koin (VS Mode), kalkulator profit, dan caching respons API.",
     highlights: [
       "Pemantauan harga pasar kripto dan Indeks Fear & Greed secara langsung",
       "Fitur perbandingan antar koin (VS Mode) dan kalkulator estimasi profit",
@@ -521,7 +521,7 @@ export const projects = [
     isPrivate: true,
     role: "Android Developer (Java)",
     description:
-      "Aplikasi mobile Android untuk pemesanan makanan cepat saji dengan alur multi-tenant foodcourt modern dan antarmuka Material Design.",
+      "Aplikasi mobile Android untuk pemesanan makanan cepat saji dengan alur multi-tenant foodcourt dan antarmuka Material Design.",
     highlights: [
       "Alur pemesanan multi-tenant untuk lingkungan foodcourt",
       "Integrasi basis data MySQL dengan antarmuka Material Design",

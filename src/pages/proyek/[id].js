@@ -320,7 +320,6 @@ export default function ProjectDetailPage({
             </div>
           </article>
 
-          {/* Previous / Next Project Navigation */}
           <nav
             aria-label="Navigasi antar proyek"
             className="grid grid-cols-1 sm:grid-cols-2 gap-3.5"

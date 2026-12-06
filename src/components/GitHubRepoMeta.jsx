@@ -56,7 +56,27 @@ export default function GitHubRepoMeta({ githubUrl }) {
     };
   }, [slug]);
 
-  if (!slug || status === "error") return null;
+  if (!slug) return null;
+
+  if (status === "error") {
+    return (
+      <div
+        role="status"
+        className="mb-6 rounded-xl border border-foreground/[0.08] bg-foreground/[0.02] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground"
+      >
+        <span>Info langsung GitHub API sedang tidak dapat dimuat.</span>
+        <a
+          href={githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 font-medium text-foreground hover:opacity-75 transition-opacity"
+        >
+          <Github className="w-3.5 h-3.5" aria-hidden="true" />
+          <span>Buka {slug}</span>
+        </a>
+      </div>
+    );
+  }
 
   if (status === "loading") {
     return (

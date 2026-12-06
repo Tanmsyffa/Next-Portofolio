@@ -45,7 +45,6 @@ export default function Hero() {
   return (
     <section id="beranda" className="pt-5 pb-12 sm:pt-12 sm:pb-20 lg:pt-16 lg:pb-24">
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
-        {/* Left Column: Core Narrative & Actions */}
         <m.div
           className="md:col-span-7 flex flex-col items-start order-2 md:order-1"
           variants={staggerContainer(0.07, 0.04)}
@@ -73,7 +72,7 @@ export default function Hero() {
             variants={fadeUpVariant}
             className="text-[clamp(1.75rem,4.5vw,3rem)] font-semibold tracking-[-0.025em] text-foreground leading-[1.12] mb-4 sm:mb-5"
           >
-            Membangun aplikasi web dan mobile yang fungsional, terstruktur, dan andal.
+            Membangun aplikasi web full-stack dan Android yang rapi untuk penggunaan nyata.
           </m.h1>
 
           <m.p
@@ -149,7 +148,6 @@ export default function Hero() {
           </m.div>
         </m.div>
 
-        {/* Right Column: Spatial Portrait Card (compact horizontal on mobile, 3D tilt on desktop) */}
         <m.div
           className="md:col-span-5 flex justify-start md:justify-end order-1 md:order-2 w-full"
           initial={{ opacity: 0, scale: 0.97 }}

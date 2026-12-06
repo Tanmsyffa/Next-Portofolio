@@ -166,7 +166,6 @@ export default function ProjectConstellation() {
         </button>
       </div>
 
-      {/* Quick Accessible Tech Filter Strip */}
       <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1">
         {techList.map((tech) => {
           const isSelected = selectedId === tech.id;
@@ -188,7 +187,6 @@ export default function ProjectConstellation() {
         })}
       </div>
 
-      {/* Mobile & Tablet Quick Project Selector */}
       <div className="lg:hidden">
         <p className="text-[11px] font-medium text-muted-foreground mb-1.5">
           Pilih proyek secara cepat ({projectList.length})
@@ -215,7 +213,6 @@ export default function ProjectConstellation() {
         </div>
       </div>
 
-      {/* Main Graph + Inspector Split */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
         <div className="lg:col-span-8 spatial-panel rounded-2xl p-2 sm:p-4 overflow-hidden">
           <div className="relative z-10 overflow-x-auto no-scrollbar -mx-1 px-1">
@@ -229,7 +226,6 @@ export default function ProjectConstellation() {
               onPointerLeave={handlePointerUp}
               className="min-w-[680px] sm:min-w-0 w-full h-auto touch-pan-x touch-pan-y lg:touch-none select-none block"
             >
-            {/* Reference Rings */}
             <ellipse
               cx={CX}
               cy={CY}
@@ -250,7 +246,6 @@ export default function ProjectConstellation() {
               strokeOpacity="0.05"
             />
 
-            {/* Edges */}
             {initial.edges.map((edge) => {
               const a = nodeMap[edge.from];
               const b = nodeMap[edge.to];
@@ -271,7 +266,6 @@ export default function ProjectConstellation() {
               );
             })}
 
-            {/* Nodes */}
             {nodes.map((node) => {
               const isSelected = node.id === selectedId;
               const isConnected = connectedSet.has(node.id);
@@ -281,6 +275,10 @@ export default function ProjectConstellation() {
               return (
                 <g
                   key={node.id}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`${isTech ? "Teknologi" : "Proyek"}: ${isTech ? node.label : node.fullTitle}`}
+                  aria-pressed={isSelected}
                   transform={`translate(${node.x}, ${node.y})`}
                   onPointerDown={(e) => {
                     e.stopPropagation();
@@ -289,6 +287,14 @@ export default function ProjectConstellation() {
                       setDraggingId(node.id);
                     }
                   }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setSelectedId(node.id);
+                    }
+                  }}
+                  onFocus={() => setHoveredId(node.id)}
+                  onBlur={() => setHoveredId(null)}
                   onMouseEnter={() => setHoveredId(node.id)}
                   onMouseLeave={() => setHoveredId(null)}
                   style={{ cursor: draggingId === node.id ? "grabbing" : "pointer" }}
@@ -322,7 +328,6 @@ export default function ProjectConstellation() {
           </p>
         </div>
 
-        {/* Node Inspector Panel */}
         <div className="lg:col-span-4 spatial-panel rounded-2xl p-5 sm:p-6">
           {selectedNode && selectedNode.type === "project" ? (
             <div className="relative z-10">

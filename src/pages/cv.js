@@ -61,7 +61,6 @@ export default function CvPage() {
           id="konten-utama"
           className="flex-1 max-w-4xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-24 pb-16 sm:pt-28 sm:pb-24 print:p-0 print:max-w-none"
         >
-          {/* Screen-only Action Bar */}
           <div className="no-print flex flex-wrap items-center justify-between gap-3 mb-6">
             <Link
               href="/"
@@ -93,10 +92,8 @@ export default function CvPage() {
             </div>
           </div>
 
-          {/* ATS-Friendly A4 Resume Sheet */}
           <article className="cv-sheet spatial-panel rounded-2xl p-6 sm:p-10 print:p-0 print:border-0 print:rounded-none print:shadow-none">
             <div className="relative z-10 space-y-7 print:space-y-5">
-              {/* Header */}
               <header className="pb-5 border-b border-foreground/[0.1] print:border-black/20">
                 <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground print:text-black">
                   {personalInfo.name}
@@ -137,7 +134,6 @@ export default function CvPage() {
                 </div>
               </header>
 
-              {/* Ringkasan */}
               <section>
                 <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2 print:text-neutral-600">
                   Ringkasan
@@ -147,7 +143,6 @@ export default function CvPage() {
                 </p>
               </section>
 
-              {/* Pengalaman */}
               <section>
                 <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3 print:text-neutral-600">
                   Pengalaman
@@ -181,7 +176,6 @@ export default function CvPage() {
                 </div>
               </section>
 
-              {/* Proyek Pilihan */}
               <section>
                 <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3 print:text-neutral-600">
                   Proyek Pilihan
@@ -209,7 +203,6 @@ export default function CvPage() {
                 </div>
               </section>
 
-              {/* Pendidikan */}
               <section>
                 <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2 print:text-neutral-600">
                   Pendidikan
@@ -230,7 +223,6 @@ export default function CvPage() {
                 </p>
               </section>
 
-              {/* Kemampuan Teknis */}
               <section>
                 <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2.5 print:text-neutral-600">
                   Kemampuan Teknis
@@ -247,7 +239,6 @@ export default function CvPage() {
                 </div>
               </section>
 
-              {/* Sertifikasi */}
               {certifications.length > 0 && (
                 <section>
                   <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2 print:text-neutral-600">

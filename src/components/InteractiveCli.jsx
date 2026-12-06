@@ -353,7 +353,6 @@ export default function InteractiveCli() {
         onClick={(e) => e.stopPropagation()}
         className="w-full sm:max-w-2xl h-[82dvh] sm:h-[520px] max-h-[calc(100dvh-2rem)] rounded-t-2xl sm:rounded-2xl border border-foreground/[0.12] bg-card shadow-2xl overflow-hidden flex flex-col"
       >
-        {/* Top Bar */}
         <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-foreground/[0.08] bg-foreground/[0.02]">
           <div className="flex items-center gap-2 text-xs font-medium text-foreground">
             <Terminal className="w-4 h-4" aria-hidden="true" />
@@ -369,7 +368,6 @@ export default function InteractiveCli() {
           </button>
         </div>
 
-        {/* Output Log */}
         <div
           ref={outputRef}
           className="flex-1 overflow-y-auto overscroll-contain p-4 space-y-3 text-xs sm:text-[13px] leading-relaxed"
@@ -392,7 +390,6 @@ export default function InteractiveCli() {
           ))}
         </div>
 
-        {/* Quick Starter Chips */}
         <div className="px-4 py-2 border-t border-foreground/[0.07] flex items-center gap-1.5 overflow-x-auto no-scrollbar">
           {["help", "whoami", "projects", "github", "3d torus", "explore"].map((quick) => (
             <button
@@ -406,7 +403,6 @@ export default function InteractiveCli() {
           ))}
         </div>
 
-        {/* Command Input */}
         <form
           onSubmit={handleSubmit}
           className="flex items-center gap-2 px-4 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] border-t border-foreground/[0.08] bg-foreground/[0.02] focus-within:bg-foreground/[0.04] transition-colors"

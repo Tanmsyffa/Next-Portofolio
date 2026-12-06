@@ -24,7 +24,6 @@ function answerFromPortfolioData(rawQuestion) {
   const q = rawQuestion.trim().toLowerCase();
   if (!q) return null;
 
-  // 1. Direct match to a specific project title or ID
   const directProject = projects.find(
     (p) =>
       q.includes(p.id.toLowerCase()) ||
@@ -42,7 +41,6 @@ function answerFromPortfolioData(rawQuestion) {
     };
   }
 
-  // 2. Internship / Experience
   if (/(magang|intern|pengalaman|kerja|dpr|pustekinfo|experience)/.test(q)) {
     const intern = experiences[0];
     return {
@@ -54,7 +52,6 @@ function answerFromPortfolioData(rawQuestion) {
     };
   }
 
-  // 2b. Certifications
   if (/(sertifikat|sertifikasi|certificate|kredensial|kompetensi|hacktiv8|webinar)/.test(q)) {
     return {
       text: `Terdapat ${certifications.length} sertifikat resmi yang dilampirkan di portofolio, antara lain: ${certifications
@@ -67,7 +64,6 @@ function answerFromPortfolioData(rawQuestion) {
     };
   }
 
-  // 3. Education
   if (/(kuliah|kampus|pendidikan|universitas|jurusan|budi luhur|education)/.test(q)) {
     return {
       text: `Sultan menempuh pendidikan ${education.degree} di ${education.institution} (${education.period}). ${education.description}`,
@@ -75,7 +71,6 @@ function answerFromPortfolioData(rawQuestion) {
     };
   }
 
-  // 4. AI / ML projects
   if (/\b(ai|ml|whisper|gemini|machine learning|deep learning|ocr|knn)\b/.test(q)) {
     const aiProjects = projects.filter((p) =>
       p.tags.some((t) =>
@@ -93,7 +88,6 @@ function answerFromPortfolioData(rawQuestion) {
     };
   }
 
-  // 5. Android / Mobile
   if (/(android|mobile|flutter|java|hp|aplikasi mobile)/.test(q)) {
     const mobileProjects = projects.filter((p) => p.category === "Android");
     return {
@@ -107,7 +101,6 @@ function answerFromPortfolioData(rawQuestion) {
     };
   }
 
-  // 6. Contact / CV / Availability / Location
   if (/(kontak|hubungi|email|cv|resume|lokasi|jakarta|open to work|freelance|hire)/.test(q)) {
     return {
       text: `Status saat ini: ${personalInfo.status} (berlokasi di ${personalInfo.location}). Kamu bisa menghubungi langsung lewat email ${personalInfo.contact.email} atau mengisi form di bagian Kontak. CV ATS siap cetak PDF tersedia di /cv.`,
@@ -118,7 +111,6 @@ function answerFromPortfolioData(rawQuestion) {
     };
   }
 
-  // 7. Skills / Stack / Laravel / Next / Python / etc.
   if (/(skill|keahlian|stack|bahasa|teknologi|next|react|laravel|python|supabase|mysql|mongodb|docker)/.test(q)) {
     const matchedProjects = projects.filter((p) =>
       p.tags.some((t) => q.includes(t.toLowerCase().split(" ")[0]))
@@ -143,7 +135,6 @@ function answerFromPortfolioData(rawQuestion) {
     };
   }
 
-  // 8. Featured / Best projects
   if (/(proyek|project|terbaik|pilihan|portofolio|karya)/.test(q)) {
     const featured = projects.filter((p) => p.featured);
     return {
@@ -207,7 +198,6 @@ export default function PortfolioAssistant() {
         </p>
       </div>
 
-      {/* Starter Prompt Chips */}
       <div className="flex flex-wrap gap-2">
         {STARTER_QUESTIONS.map((starter) => (
           <button
@@ -221,7 +211,6 @@ export default function PortfolioAssistant() {
         ))}
       </div>
 
-      {/* Q&A Transcript Panel */}
       <div className="spatial-panel rounded-2xl overflow-hidden flex flex-col">
         <div className="relative z-10 p-4 sm:p-6 space-y-4 max-h-[420px] overflow-y-auto overscroll-contain">
           {messages.map((msg) => (
@@ -278,7 +267,7 @@ export default function PortfolioAssistant() {
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
             placeholder="Tanyakan pengalaman, proyek AI, Android, atau kontak..."
-            className="flex-1 min-h-[44px] px-3.5 rounded-xl border border-foreground/[0.1] bg-background/70 text-base sm:text-sm text-foreground placeholder:text-muted-foreground"
+            className="flex-1 min-h-[44px] px-3.5 rounded-xl border border-foreground/45 dark:border-foreground/40 bg-background/70 text-base sm:text-sm text-foreground placeholder:text-muted-foreground hover:border-foreground/65 transition-colors"
           />
           <button
             type="submit"

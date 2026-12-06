@@ -153,7 +153,6 @@ export default function Projects() {
         whileInView="visible"
         viewport={{ once: true, margin: "-60px" }}
       >
-        {/* Header & Controls */}
         <m.div
           variants={fadeUpVariant}
           className="flex flex-col gap-5 mb-6 sm:mb-8"
@@ -168,7 +167,6 @@ export default function Projects() {
               </h2>
             </div>
 
-            {/* Search Input */}
             <div className="relative w-full lg:w-72">
               <label htmlFor="project-search" className="sr-only">
                 Cari proyek berdasarkan judul atau teknologi
@@ -183,7 +181,7 @@ export default function Projects() {
                 value={searchQuery}
                 onChange={handleSearchChange}
                 placeholder="Cari proyek atau teknologi..."
-                className="w-full min-h-[44px] sm:min-h-[38px] pl-10 pr-9 rounded-xl border border-foreground/[0.08] bg-card/60 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground hover:border-foreground/[0.16] transition-colors"
+                className="w-full min-h-[44px] sm:min-h-[38px] pl-10 pr-12 sm:pr-10 rounded-xl border border-foreground/45 dark:border-foreground/40 bg-card/60 text-base sm:text-sm text-foreground placeholder:text-muted-foreground hover:border-foreground/65 transition-colors"
               />
               {searchQuery && (
                 <button
@@ -193,7 +191,7 @@ export default function Projects() {
                     setCurrentPage(1);
                   }}
                   aria-label="Hapus kata pencarian"
-                  className="w-8 h-8 rounded-lg flex items-center justify-center text-muted-foreground hover:text-foreground absolute right-1.5 top-1/2 -translate-y-1/2"
+                  className="min-w-[44px] min-h-[44px] sm:min-w-[34px] sm:min-h-[34px] rounded-lg flex items-center justify-center text-muted-foreground hover:text-foreground absolute right-0 sm:right-1 top-1/2 -translate-y-1/2"
                 >
                   <X className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
@@ -250,7 +248,6 @@ export default function Projects() {
           </div>
         </m.div>
 
-        {/* Projects Spatial Grid */}
         {paginatedProjects.length === 0 ? (
           <div className="spatial-panel rounded-2xl p-8 text-center">
             <p className="text-sm font-medium text-foreground mb-1">
@@ -390,7 +387,6 @@ export default function Projects() {
           </div>
         )}
 
-        {/* Pagination Controls */}
         {totalPages > 1 && (
           <nav
             aria-label="Navigasi halaman proyek"
@@ -440,7 +436,6 @@ export default function Projects() {
         )}
       </m.div>
 
-      {/* Accessible Project Detail Modal */}
       {selectedProject && (
         <div
           className="fixed inset-0 z-[70] bg-background/85 flex items-end sm:items-center justify-center p-0 sm:p-6"

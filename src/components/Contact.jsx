@@ -190,7 +190,6 @@ export default function Contact() {
         </m.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
-          {/* Direct Message Form */}
           <m.div
             variants={fadeUpVariant}
             onMouseMove={handleSpatialPointerMove}
@@ -223,7 +222,7 @@ export default function Contact() {
                     placeholder="Nama lengkap"
                     aria-invalid={Boolean(errors.name)}
                     aria-describedby={errors.name ? "contact-name-error" : undefined}
-                    className="w-full min-h-[44px] px-3.5 rounded-xl border border-foreground/[0.1] bg-background/60 text-sm text-foreground placeholder:text-muted-foreground hover:border-foreground/20 transition-colors"
+                    className="w-full min-h-[44px] px-3.5 rounded-xl border border-foreground/45 dark:border-foreground/40 bg-background/60 text-base sm:text-sm text-foreground placeholder:text-muted-foreground hover:border-foreground/65 transition-colors"
                   />
                   {errors.name && (
                     <p
@@ -252,7 +251,7 @@ export default function Contact() {
                     placeholder="email@domain.com"
                     aria-invalid={Boolean(errors.email)}
                     aria-describedby={errors.email ? "contact-email-error" : undefined}
-                    className="w-full min-h-[44px] px-3.5 rounded-xl border border-foreground/[0.1] bg-background/60 text-sm text-foreground placeholder:text-muted-foreground hover:border-foreground/20 transition-colors"
+                    className="w-full min-h-[44px] px-3.5 rounded-xl border border-foreground/45 dark:border-foreground/40 bg-background/60 text-base sm:text-sm text-foreground placeholder:text-muted-foreground hover:border-foreground/65 transition-colors"
                   />
                   {errors.email && (
                     <p
@@ -281,7 +280,7 @@ export default function Contact() {
                   placeholder="Ceritakan singkat kebutuhan proyek, peran, atau jadwal diskusi..."
                   aria-invalid={Boolean(errors.message)}
                   aria-describedby={errors.message ? "contact-message-error" : undefined}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-foreground/[0.1] bg-background/60 text-sm text-foreground placeholder:text-muted-foreground hover:border-foreground/20 transition-colors resize-y min-h-[112px]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-foreground/45 dark:border-foreground/40 bg-background/60 text-base sm:text-sm text-foreground placeholder:text-muted-foreground hover:border-foreground/65 transition-colors resize-y min-h-[112px]"
                 />
                 {errors.message && (
                   <p
@@ -321,7 +320,6 @@ export default function Contact() {
             </form>
           </m.div>
 
-          {/* Right Column: Direct Email + Local Time + Social Profiles */}
           <div className="lg:col-span-5 flex flex-col gap-4 sm:gap-5">
             <m.div
               variants={fadeUpVariant}
