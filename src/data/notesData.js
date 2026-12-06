@@ -1,5 +1,6 @@
 export const noteCategories = [
   "Semua",
+  "Personal",
   "AI & Keamanan",
   "Web & Full-Stack",
   "Dashboard & Data",
@@ -7,6 +8,58 @@ export const noteCategories = [
 ];
 
 export const technicalNotes = [
+  {
+    slug: "ruang-kecil-untuk-satu-nama",
+    title: "Ruang Kecil untuk Satu Nama",
+    date: "2026",
+    category: "Personal",
+    format: "essay",
+    readTime: "3 menit baca",
+    relatedProjectId: null,
+    ogImage: "/images/og/tulisan.jpg",
+    summary:
+      "Tentang hal-hal yang jarang kita tulis di halaman utama hidup kita, padahal justru di sanalah bagian yang paling ingin kita jaga.",
+    dedication: {
+      prefix: "Untuk satu nama di balik tulisan-tulisan tenang,",
+      handle: "@nosignnofind",
+      url: "https://medium.com/@nosignnofind",
+    },
+    sections: [
+      {
+        paragraphs: [
+          "Kalau dipikir-pikir, kita hampir selalu rajin mencatat hal-hal yang bisa diukur. Hal yang selesai dikerjakan, target yang berhasil dicapai, atau daftar panjang sesuatu yang ingin dibuktikan ke dunia. Semuanya disusun rapi, diberi tanggal, lalu disimpan seolah-olah itulah keseluruhan diri kita.",
+          "Padahal, ada banyak hal yang jauh lebih besar pengaruhnya dalam hidup, tapi entah kenapa justru paling sering kita simpan sendiri. Bukan karena tidak penting, melainkan karena rasanya terlalu berharga untuk sekadar diringkas jadi satu kalimat singkat.",
+          "Aku baru benar-benar menyadari itu belakangan ini.",
+          "Bahwa di balik hari-hari yang terlihat berjalan biasa saja, selalu ada sesuatu yang pelan-pelan mengubah cara kita melihat waktu. Cara kita bangun di pagi hari, cara kita melewati sore yang melelahkan, sampai cara kita akhirnya belajar berdamai dengan kepala sendiri saat malam mulai sunyi.",
+        ],
+      },
+      {
+        paragraphs: [
+          "Awalnya, semuanya juga terasa biasa saja.",
+          "Tidak ada momen dramatis seperti di film, tidak ada pertanda besar yang tiba-tiba datang memberi tahu bahwa seseorang akan jadi sepenting ini di kemudian hari. Semuanya cuma dimulai dari obrolan ringan, waktu yang entah kenapa selalu terasa cepat habis, dan kebiasaan-kebiasaan kecil yang pelan-pelan berubah jadi hal yang selalu kutunggu.",
+          "Sampai suatu hari aku sadar, kamu sudah terlanjur menempati ruang yang cukup luas di kepalaku.",
+          "Lucunya, aku bahkan tidak pernah benar-benar tahu sejak kapan tepatnya itu terjadi. Mungkin sejak aku mulai ingin menceritakan hal-hal paling remeh ke kamu lebih dulu sebelum ke siapa pun. Atau mungkin sejak caramu menanggapi cerita yang berulang tidak pernah membuatku merasa jadi beban.",
+        ],
+        quote:
+          "Ternyata, rasa sayang tidak selalu datang dengan suara yang ramai. Kadang ia hanya duduk tenang di samping kita, lalu membuat hari yang berat terasa masih sanggup dijalani.",
+      },
+      {
+        paragraphs: [
+          "Ada banyak hal kecil tentang kamu yang mungkin tidak pernah benar-benar kukatakan langsung.",
+          "Aku suka caramu tetap menjadi dirimu sendiri tanpa perlu berusaha keras terlihat sempurna di mata orang lain. Aku suka bagaimana bersamamu, diam pun tidak pernah terasa canggung, dan lelah tidak selalu harus disembunyikan. Dari kamu, aku pelan-pelan belajar bahwa dicintai dan mencintai tidak harus selalu rumit.",
+          "Kadang cukup dengan sama-sama mau mendengar, sama-sama mau mengerti, dan tetap memilih tinggal bahkan di hari-hari ketika salah satu dari kita sedang tidak dalam versi terbaiknya.",
+        ],
+      },
+      {
+        paragraphs: [
+          "Sebagian besar isi situs ini adalah hal-hal yang kubangun dengan pikiran. Tapi khusus halaman yang satu ini, sengaja kutulis dengan perasaan.",
+          "Kamu mungkin tidak pernah meminta untuk ditulis di mana pun. Mungkin memang benar, kalau tidak ada tanda, tidak ada yang akan ditemukan. Tapi khusus untuk yang satu ini, biarkan halaman kecil ini jadi satu tanda yang sengaja kutinggalkan, barangkali suatu hari kamu kebetulan mampir dan membacanya sampai baris terakhir.",
+          "Terima kasih sudah hadir, sudah mau berbagi cerita dan waktu, serta membuat banyak hari biasa terasa layak untuk diingat.",
+          "Kalau kelak aku menoleh ke belakang dan melihat apa saja yang paling aku syukuri dari masa ini, namamu akan selalu ada di urutan paling awal.",
+        ],
+      },
+    ],
+  },
   {
     slug: "sikerja-whisper-otp",
     title: "Merancang Workflow Tugas, OTP, dan Integrasi Whisper AI pada SIKERJA",

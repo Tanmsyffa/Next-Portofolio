@@ -7,6 +7,13 @@
     <language>id-ID</language>
     <atom:link href="https://sultanmsyffa.my.id/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Ruang Kecil untuk Satu Nama</title>
+      <link>https://sultanmsyffa.my.id/tulisan/ruang-kecil-untuk-satu-nama</link>
+      <guid isPermaLink="true">https://sultanmsyffa.my.id/tulisan/ruang-kecil-untuk-satu-nama</guid>
+      <category>Personal</category>
+      <description>Tentang hal-hal yang jarang kita tulis di halaman utama hidup kita, padahal justru di sanalah bagian yang paling ingin kita jaga.</description>
+    </item>
+    <item>
       <title>Merancang Workflow Tugas, OTP, dan Integrasi Whisper AI pada SIKERJA</title>
       <link>https://sultanmsyffa.my.id/tulisan/sikerja-whisper-otp</link>
       <guid isPermaLink="true">https://sultanmsyffa.my.id/tulisan/sikerja-whisper-otp</guid>

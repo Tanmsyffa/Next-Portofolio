@@ -39,23 +39,26 @@ export async function getStaticProps({ params }) {
 export default function TechnicalNotePage({ note, relatedProject, prevNote, nextNote }) {
   const [copiedLink, setCopiedLink] = useState(false);
 
+  const isEssay = note.format === "essay";
   const pageUrl = `${personalInfo.siteUrl}/tulisan/${note.slug}`;
   const pageTitle = `${note.title} - ${personalInfo.name}`;
-  const ogImageUrl = `${personalInfo.siteUrl}/images/og/tulisan-${note.slug}.jpg`;
+  const ogImageUrl = note.ogImage
+    ? `${personalInfo.siteUrl}${note.ogImage}`
+    : `${personalInfo.siteUrl}/images/og/tulisan-${note.slug}.jpg`;
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Beranda", item: personalInfo.siteUrl },
-      { "@type": "ListItem", position: 2, name: "Catatan Teknis", item: `${personalInfo.siteUrl}/tulisan` },
+      { "@type": "ListItem", position: 2, name: "Catatan & Tulisan", item: `${personalInfo.siteUrl}/tulisan` },
       { "@type": "ListItem", position: 3, name: note.title, item: pageUrl },
     ],
   };
 
   const articleSchema = {
     "@context": "https://schema.org",
-    "@type": "TechArticle",
+    "@type": isEssay ? "BlogPosting" : "TechArticle",
     headline: note.title,
     description: note.summary,
     url: pageUrl,
@@ -152,8 +155,12 @@ export default function TechnicalNotePage({ note, relatedProject, prevNote, next
             </span>
           </div>
 
-          <article className="spatial-panel rounded-2xl p-6 sm:p-9 mb-8">
-            <div className="relative z-10">
+          <article
+            className={`spatial-panel rounded-2xl mb-8 ${
+              isEssay ? "px-6 py-8 sm:px-12 sm:py-14" : "p-6 sm:p-9"
+            }`}
+          >
+            <div className={`relative z-10 ${isEssay ? "max-w-[640px] mx-auto" : ""}`}>
               <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground mb-4">
                 <span className="px-2.5 py-0.5 rounded-lg bg-foreground/[0.06] text-foreground font-medium">
                   {note.category}
@@ -163,28 +170,112 @@ export default function TechnicalNotePage({ note, relatedProject, prevNote, next
                 <span>{note.readTime}</span>
               </div>
 
-              <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground leading-snug mb-4">
+              <h1
+                className={
+                  isEssay
+                    ? "text-3xl sm:text-[2.5rem] font-medium tracking-tight text-foreground leading-[1.18] mb-4"
+                    : "text-2xl sm:text-3xl font-semibold tracking-tight text-foreground leading-snug mb-4"
+                }
+                style={
+                  isEssay
+                    ? { fontFamily: "var(--font-newsreader), Georgia, serif" }
+                    : undefined
+                }
+              >
                 {note.title}
               </h1>
 
-              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed pb-6 mb-7 border-b border-foreground/[0.07]">
+              <p
+                className={
+                  isEssay
+                    ? "text-base sm:text-lg italic text-muted-foreground leading-relaxed pb-7 mb-8 border-b border-foreground/[0.08]"
+                    : "text-sm sm:text-base text-muted-foreground leading-relaxed pb-6 mb-7 border-b border-foreground/[0.07]"
+                }
+                style={
+                  isEssay
+                    ? { fontFamily: "var(--font-newsreader), Georgia, serif" }
+                    : undefined
+                }
+              >
                 {note.summary}
               </p>
 
-              <div className="space-y-7">
-                {note.sections.map((section) => (
-                  <section key={section.heading}>
-                    <h2 className="text-base sm:text-lg font-semibold tracking-tight text-foreground mb-2.5">
-                      {section.heading}
-                    </h2>
-                    <div className="space-y-3 text-sm sm:text-[15px] text-muted-foreground leading-relaxed">
+              <div className={isEssay ? "space-y-2" : "space-y-7"}>
+                {note.sections.map((section, sectionIdx) => (
+                  <section key={section.heading || `section-${sectionIdx}`}>
+                    {isEssay && sectionIdx > 0 && (
+                      <div
+                        aria-hidden="true"
+                        className="py-6 text-center tracking-[0.55em] text-muted-foreground/60 text-sm select-none"
+                      >
+                        ···
+                      </div>
+                    )}
+
+                    {section.heading && (
+                      <h2 className="text-base sm:text-lg font-semibold tracking-tight text-foreground mb-2.5">
+                        {section.heading}
+                      </h2>
+                    )}
+
+                    <div
+                      className={
+                        isEssay
+                          ? "space-y-5 text-[17px] sm:text-[19px] text-foreground/90 leading-[1.85]"
+                          : "space-y-3 text-sm sm:text-[15px] text-muted-foreground leading-relaxed"
+                      }
+                      style={
+                        isEssay
+                          ? { fontFamily: "var(--font-newsreader), Georgia, serif" }
+                          : undefined
+                      }
+                    >
                       {section.paragraphs.map((paragraph) => (
                         <p key={paragraph}>{paragraph}</p>
                       ))}
                     </div>
+
+                    {section.quote && (
+                      <blockquote
+                        className="my-7 pl-5 border-l-2 border-foreground/30 italic text-lg sm:text-xl text-foreground/85 leading-relaxed"
+                        style={
+                          isEssay
+                            ? { fontFamily: "var(--font-newsreader), Georgia, serif" }
+                            : undefined
+                        }
+                      >
+                        {section.quote}
+                      </blockquote>
+                    )}
                   </section>
                 ))}
               </div>
+
+              {note.dedication && (
+                <footer
+                  className="mt-10 pt-6 border-t border-foreground/[0.08] text-sm sm:text-[15px] italic text-muted-foreground"
+                  style={
+                    isEssay
+                      ? { fontFamily: "var(--font-newsreader), Georgia, serif" }
+                      : undefined
+                  }
+                >
+                  <span>{note.dedication.prefix} </span>
+                  {note.dedication.url ? (
+                    <a
+                      href={note.dedication.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground transition-colors"
+                    >
+                      {note.dedication.handle}
+                    </a>
+                  ) : (
+                    <span className="text-foreground">{note.dedication.handle}</span>
+                  )}
+                  <span>.</span>
+                </footer>
+              )}
 
               {relatedProject && (
                 <div className="mt-8 pt-6 border-t border-foreground/[0.07] flex flex-col sm:flex-row sm:items-center justify-between gap-3">

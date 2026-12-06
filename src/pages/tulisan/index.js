@@ -68,9 +68,9 @@ export default function NotesIndexPage() {
     setCurrentPage(1);
   };
 
-  const pageTitle = `Catatan Teknis - ${personalInfo.name}`;
+  const pageTitle = `Catatan & Tulisan - ${personalInfo.name}`;
   const pageDescription =
-    "Catatan arsitektur dan keputusan teknis dari seluruh proyek web, dashboard, mobile Android, dan integrasi AI yang pernah saya bangun.";
+    "Catatan arsitektur, keputusan teknis dari proyek web dan Android, serta beberapa tulisan personal.";
 
   return (
     <>
@@ -112,13 +112,13 @@ export default function NotesIndexPage() {
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-5">
               <div>
                 <p className="text-xs font-medium tracking-wide text-muted-foreground mb-2">
-                  Catatan Teknis
+                  Catatan &amp; Tulisan
                 </p>
                 <h1 className="text-2xl sm:text-4xl font-semibold tracking-tight text-foreground mb-2">
-                  Arsitektur &amp; studi kasus singkat
+                  Arsitektur, studi kasus &amp; catatan
                 </h1>
                 <p className="text-sm text-muted-foreground max-w-xl leading-relaxed">
-                  Dokumentasi ringkas mengenai keputusan teknis, alur sistem, dan implementasi dari ke-18 proyek di portofolio ini.
+                  Dokumentasi ringkas mengenai keputusan teknis dan alur sistem dari ke-18 proyek, ditambah beberapa catatan personal.
                 </p>
               </div>
 
