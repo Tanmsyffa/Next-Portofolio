@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/router";
 import { Send, ArrowUpRight, MessageSquare } from "lucide-react";
+import { navigateToSection } from "@/lib/sectionNav";
 import {
   personalInfo,
   education,
@@ -58,7 +60,7 @@ function answerFromPortfolioData(rawQuestion) {
         .map((c) => `${c.title} (${c.issuer}, ${c.year})`)
         .join("; ")}.`,
       links: [
-        { label: "Lihat Daftar Sertifikat", href: "/#tentang" },
+        { label: "Lihat Daftar Sertifikat", href: "/", section: "tentang" },
         { label: "Lihat CV", href: "/cv" },
       ],
     };
@@ -67,7 +69,7 @@ function answerFromPortfolioData(rawQuestion) {
   if (/(kuliah|kampus|pendidikan|universitas|jurusan|budi luhur|education)/.test(q)) {
     return {
       text: `Sultan menempuh pendidikan ${education.degree} di ${education.institution} (${education.period}). ${education.description}`,
-      links: [{ label: "Bagian Tentang Saya", href: "/#tentang" }],
+      links: [{ label: "Bagian Tentang Saya", href: "/", section: "tentang" }],
     };
   }
 
@@ -106,7 +108,7 @@ function answerFromPortfolioData(rawQuestion) {
       text: `Status saat ini: ${personalInfo.status} (berlokasi di ${personalInfo.location}). Kamu bisa menghubungi langsung lewat email ${personalInfo.contact.email} atau mengisi form di bagian Kontak. CV ATS siap cetak PDF tersedia di /cv.`,
       links: [
         { label: "Buka Halaman CV", href: "/cv" },
-        { label: "Menuju Form Kontak", href: "/#kontak" },
+        { label: "Menuju Form Kontak", href: "/", section: "kontak" },
       ],
     };
   }
@@ -131,7 +133,7 @@ function answerFromPortfolioData(rawQuestion) {
               label: p.title,
               href: `/proyek/${p.id}`,
             }))
-          : [{ label: "Lihat Kemampuan Teknis", href: "/#kemampuan" }],
+          : [{ label: "Lihat Kemampuan Teknis", href: "/", section: "kemampuan" }],
     };
   }
 
@@ -152,13 +154,14 @@ function answerFromPortfolioData(rawQuestion) {
   return {
     text: `Informasi spesifik untuk pertanyaan "${rawQuestion.trim()}" belum tercatat di data portofolio ini. Silakan tanyakan langsung lewat form Kontak atau email ${personalInfo.contact.email}.`,
     links: [
-      { label: "Kirim Pertanyaan via Kontak", href: "/#kontak" },
-      { label: "Lihat Semua Proyek", href: "/#proyek" },
+      { label: "Kirim Pertanyaan via Kontak", href: "/", section: "kontak" },
+      { label: "Lihat Semua Proyek", href: "/", section: "proyek" },
     ],
   };
 }
 
 export default function PortfolioAssistant() {
+  const router = useRouter();
   const [question, setQuestion] = useState("");
   const [messages, setMessages] = useState([
     {
@@ -239,8 +242,16 @@ export default function PortfolioAssistant() {
                   <div className="flex flex-wrap gap-1.5 mt-3 pt-2.5 border-t border-foreground/[0.07]">
                     {msg.links.map((item) => (
                       <Link
-                        key={`${msg.id}-${item.href}`}
+                        key={`${msg.id}-${item.label}-${item.href}`}
                         href={item.href}
+                        onClick={
+                          item.section
+                            ? (e) => {
+                                e.preventDefault();
+                                navigateToSection(router, item.section);
+                              }
+                            : undefined
+                        }
                         className="min-h-[44px] sm:min-h-[34px] inline-flex items-center gap-1 px-3 sm:px-2.5 rounded-lg border border-foreground/[0.1] bg-card/70 text-xs sm:text-[11px] font-medium text-foreground hover:bg-foreground hover:text-background transition-colors"
                       >
                         <span>{item.label}</span>

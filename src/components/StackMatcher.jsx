@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
+import { navigateToSection } from "@/lib/sectionNav";
 import { Check, ArrowUpRight, FileText, RotateCcw } from "lucide-react";
 import { skillCategories, projects } from "@/data/portfolioData";
 import { handleSpatialPointerMove } from "@/lib/animations";
@@ -61,7 +62,7 @@ export default function StackMatcher() {
         detail: { message },
       })
     );
-    router.push("/#kontak");
+    navigateToSection(router, "kontak");
   };
 
   return (

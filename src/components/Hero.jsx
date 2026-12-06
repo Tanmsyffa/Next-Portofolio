@@ -5,6 +5,7 @@ import { m, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { ArrowRight, Mail, Github, Linkedin, MapPin, FileText } from "lucide-react";
 import { personalInfo, education } from "@/data/portfolioData";
 import { fadeUpVariant, staggerContainer } from "@/lib/animations";
+import { scrollToSection } from "@/lib/sectionNav";
 
 export default function Hero() {
   const [enableTilt, setEnableTilt] = useState(false);
@@ -89,7 +90,11 @@ export default function Hero() {
             className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 mb-6 sm:mb-8 w-full sm:w-auto"
           >
             <Link
-              href="#proyek"
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection("proyek");
+              }}
               className="min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 rounded-xl bg-foreground text-background text-sm font-medium hover:opacity-90 active:scale-[0.98] transition-all"
             >
               <span>Lihat Proyek</span>
@@ -97,7 +102,11 @@ export default function Hero() {
             </Link>
 
             <Link
-              href="#kontak"
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection("kontak");
+              }}
               className="min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center px-5 rounded-xl border border-foreground/[0.1] bg-card/60 text-foreground text-sm font-medium hover:bg-foreground/[0.06] hover:border-foreground/20 active:scale-[0.98] transition-all"
             >
               <span>Hubungi Saya</span>

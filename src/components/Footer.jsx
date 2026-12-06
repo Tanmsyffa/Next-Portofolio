@@ -1,10 +1,13 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { useRouter } from "next/router";
 import { ArrowUp, Mail, Github, Linkedin, Pause, Play, Sliders, Terminal, Compass } from "lucide-react";
 import { personalInfo } from "@/data/portfolioData";
+import { navigateToSection } from "@/lib/sectionNav";
 
 export default function Footer() {
   const [bgPaused, setBgPaused] = useState(false);
+  const router = useRouter();
 
   useEffect(() => {
     setBgPaused(Boolean(window.__bgPaused));
@@ -65,7 +68,11 @@ export default function Footer() {
             </p>
           </div>
           <Link
-            href="/#kontak"
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              navigateToSection(router, "kontak");
+            }}
             className="min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center px-5 rounded-xl bg-foreground text-background font-medium text-sm hover:opacity-90 active:scale-[0.98] transition-all shrink-0"
           >
             Mulai Percakapan

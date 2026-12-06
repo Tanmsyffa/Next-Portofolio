@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import { m, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { Pause, Play, X } from "lucide-react";
 import { getCurrentStyle } from "@/lib/stylesConfig";
@@ -50,16 +49,25 @@ export default function NailongPet3D() {
   const [pose, setPose] = useState("wave");
   const [message, setMessage] = useState("Halo! Aku Nailong, selamat datang di portofolio Sultan!");
   const [bubbleVisible, setBubbleVisible] = useState(true);
-  const [bounceTick, setBounceTick] = useState(0);
+  const [bouncing, setBouncing] = useState(false);
   const cycleIndexRef = useRef(0);
   const idleTimerRef = useRef(null);
+  const bounceTimerRef = useRef(null);
 
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
   const smoothX = useSpring(mouseX, { stiffness: 140, damping: 18 });
   const smoothY = useSpring(mouseY, { stiffness: 140, damping: 18 });
-  const rotateY = useTransform(smoothX, [-1, 1], [-14, 14]);
-  const rotateX = useTransform(smoothY, [-1, 1], [10, -10]);
+  const rotateY = useTransform(smoothX, [-1, 1], [-12, 12]);
+  const rotateX = useTransform(smoothY, [-1, 1], [8, -8]);
+
+  const triggerBounce = () => {
+    clearTimeout(bounceTimerRef.current);
+    setBouncing(true);
+    bounceTimerRef.current = setTimeout(() => {
+      setBouncing(false);
+    }, 260);
+  };
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -79,14 +87,17 @@ export default function NailongPet3D() {
         setBubbleVisible(true);
         setPose("wave");
         setMessage("Halo! Aku Nailong, selamat datang di portofolio Sultan!");
-        setBounceTick((n) => n + 1);
+        triggerBounce();
       }
     };
 
     syncStyle();
     const onStyleChange = (e) => syncStyle(e.detail?.style);
     window.addEventListener("portfolio:style-change", onStyleChange);
-    return () => window.removeEventListener("portfolio:style-change", onStyleChange);
+    return () => {
+      window.removeEventListener("portfolio:style-change", onStyleChange);
+      clearTimeout(bounceTimerRef.current);
+    };
   }, []);
 
   useEffect(() => {
@@ -115,7 +126,7 @@ export default function NailongPet3D() {
       setPose("idle");
     }, 3400);
     return () => clearTimeout(idleTimerRef.current);
-  }, [active, minimized, pose, bounceTick]);
+  }, [active, minimized, pose, message]);
 
   // Gentle occasional lively pose while idle
   useEffect(() => {
@@ -139,7 +150,7 @@ export default function NailongPet3D() {
     setPose(next.pose);
     setMessage(next.message);
     setBubbleVisible(true);
-    setBounceTick((n) => n + 1);
+    triggerBounce();
   };
 
   if (minimized) {
@@ -151,18 +162,21 @@ export default function NailongPet3D() {
             setMinimized(false);
             setBubbleVisible(true);
             setPose("wave");
-            setBounceTick((n) => n + 1);
+            triggerBounce();
           }}
-          className="min-h-[44px] pl-1.5 pr-3.5 py-1 rounded-full bg-card text-foreground border border-foreground/20 shadow-lg inline-flex items-center gap-2 text-xs font-semibold hover:bg-secondary active:scale-[0.97] transition-all"
+          className="min-h-[44px] pl-1.5 pr-3.5 py-1 rounded-full bg-card text-foreground border-2 border-amber-400/60 dark:border-amber-400/35 shadow-lg inline-flex items-center gap-2 text-xs font-semibold hover:bg-secondary active:scale-[0.97] transition-all"
           aria-label="Tampilkan kembali pet 3D Nailong"
         >
-          <span className="relative w-8 h-8 rounded-full overflow-hidden bg-secondary shrink-0">
-            <Image
+          <span className="relative block w-8 h-8 rounded-full overflow-hidden bg-secondary shrink-0">
+            <img
               src={POSES.wave.src}
               alt=""
-              fill
-              className="object-contain"
-              sizes="32px"
+              width={32}
+              height={32}
+              loading="eager"
+              decoding="async"
+              draggable={false}
+              className="w-full h-full object-contain"
             />
           </span>
           <span>Nailong 3D</span>
@@ -180,7 +194,7 @@ export default function NailongPet3D() {
         <div
           role="status"
           aria-live="polite"
-          className="pointer-events-auto mb-1 max-w-[232px] sm:max-w-[264px] rounded-2xl border border-foreground/15 bg-card text-foreground shadow-lg px-3.5 py-2.5 text-xs leading-relaxed"
+          className="pointer-events-auto mb-1.5 max-w-[236px] sm:max-w-[268px] rounded-2xl border-2 border-amber-400/60 dark:border-amber-400/35 bg-card text-foreground shadow-lg px-3.5 py-2.5 text-xs leading-relaxed"
         >
           <div className="flex items-start justify-between gap-1.5">
             <p className="font-medium">{message}</p>
@@ -188,7 +202,7 @@ export default function NailongPet3D() {
               type="button"
               onClick={() => setBubbleVisible(false)}
               aria-label="Tutup balon sapaan Nailong"
-              className="min-w-[44px] min-h-[44px] sm:min-w-[28px] sm:min-h-[28px] -mr-2 -my-1.5 sm:-mr-1 sm:-my-0.5 rounded-lg inline-flex items-center justify-center text-muted-foreground hover:text-foreground shrink-0"
+              className="min-w-[44px] min-h-[44px] sm:min-w-[26px] sm:min-h-[26px] -mr-2 -my-1.5 sm:-mr-1 sm:-my-0.5 rounded-full inline-flex items-center justify-center text-muted-foreground hover:text-foreground shrink-0"
             >
               <X className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
@@ -204,27 +218,21 @@ export default function NailongPet3D() {
             if (pose === "idle") setPose("wave");
           }}
           aria-label="Ketuk Nailong 3D untuk menyapa"
-          className="rounded-3xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-foreground cursor-pointer bg-transparent p-0"
+          className="block rounded-3xl border-0 shadow-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-foreground cursor-pointer bg-transparent p-0"
           style={{ perspective: 720 }}
         >
           <m.div
-            key={bounceTick}
-            initial={motionEnabled ? { scale: 0.92, y: 8 } : false}
             animate={
               motionEnabled
                 ? {
-                    scale: [0.94, 1.07, 0.97, 1],
-                    y: [6, -10, 0],
+                    scale: bouncing ? 1.09 : 1,
+                    y: bouncing ? -10 : 0,
                   }
                 : { scale: 1, y: 0 }
             }
-            transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
-            style={
-              motionEnabled
-                ? { rotateX, rotateY, transformStyle: "preserve-3d" }
-                : undefined
-            }
-            className="relative w-[132px] h-[132px] sm:w-[164px] sm:h-[164px]"
+            transition={{ type: "spring", stiffness: 360, damping: 18 }}
+            style={motionEnabled ? { rotateX, rotateY } : undefined}
+            className="relative block w-[132px] h-[132px] sm:w-[164px] sm:h-[164px]"
           >
             <m.div
               animate={
@@ -244,18 +252,20 @@ export default function NailongPet3D() {
                     }
                   : { duration: 0 }
               }
-              className="relative w-full h-full drop-shadow-[0_12px_16px_rgba(43,29,18,0.22)]"
+              className="relative block w-full h-full"
             >
               {Object.entries(POSES).map(([key, item]) => (
-                <Image
+                <img
                   key={key}
                   src={item.src}
                   alt={pose === key ? item.alt : ""}
                   aria-hidden={pose !== key}
-                  fill
-                  priority={key === "wave"}
-                  sizes="(max-width: 640px) 132px, 164px"
-                  className={`object-contain transition-opacity duration-200 select-none ${
+                  width={164}
+                  height={164}
+                  loading="eager"
+                  decoding="async"
+                  draggable={false}
+                  className={`absolute inset-0 w-full h-full object-contain transition-opacity duration-200 select-none drop-shadow-[0_12px_14px_rgba(43,29,18,0.28)] ${
                     pose === key ? "opacity-100" : "opacity-0 pointer-events-none"
                   }`}
                 />

@@ -1,11 +1,14 @@
 import Head from "next/head";
 import Link from "next/link";
+import { useRouter } from "next/router";
 import { ArrowLeft } from "lucide-react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { personalInfo } from "../data/portfolioData";
+import { navigateToSection } from "../lib/sectionNav";
 
 export default function Custom404() {
+  const router = useRouter();
   return (
     <>
       <Head>
@@ -41,7 +44,11 @@ export default function Custom404() {
                   <span>Kembali ke Beranda</span>
                 </Link>
                 <Link
-                  href="/#proyek"
+                  href="/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateToSection(router, "proyek");
+                  }}
                   className="min-h-[44px] inline-flex items-center justify-center px-5 rounded-xl border border-foreground/[0.1] bg-card/60 text-foreground text-sm font-medium hover:bg-foreground/[0.06] active:scale-[0.98] transition-all"
                 >
                   <span>Lihat Proyek</span>

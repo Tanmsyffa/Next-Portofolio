@@ -1,7 +1,9 @@
 import React, { useState } from "react";
 import Head from "next/head";
 import Link from "next/link";
+import { useRouter } from "next/router";
 import Image from "next/image";
+import { navigateToSection, setPendingSectionScroll } from "../../lib/sectionNav";
 import {
   ArrowLeft,
   ArrowRight,
@@ -59,6 +61,7 @@ export default function ProjectDetailPage({
   nextProject,
 }) {
   const [copiedLink, setCopiedLink] = useState(false);
+  const router = useRouter();
 
   const pageUrl = `${personalInfo.siteUrl}/proyek/${project.id}`;
   const pageTitle = `${project.title} - ${personalInfo.name}`;
@@ -69,7 +72,7 @@ export default function ProjectDetailPage({
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Beranda", item: personalInfo.siteUrl },
-      { "@type": "ListItem", position: 2, name: "Proyek", item: `${personalInfo.siteUrl}/#proyek` },
+      { "@type": "ListItem", position: 2, name: "Proyek", item: `${personalInfo.siteUrl}/` },
       { "@type": "ListItem", position: 3, name: project.title, item: pageUrl },
     ],
   };
@@ -144,7 +147,11 @@ export default function ProjectDetailPage({
         >
           <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
             <Link
-              href="/#proyek"
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateToSection(router, "proyek");
+              }}
               className="min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-2 px-3.5 rounded-xl border border-foreground/[0.08] bg-card/60 text-xs font-medium text-muted-foreground hover:text-foreground hover:border-foreground/20 transition-all"
             >
               <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
@@ -263,7 +270,8 @@ export default function ProjectDetailPage({
                   {project.tags.map((tag) => (
                     <Link
                       key={tag}
-                      href={`/?tech=${encodeURIComponent(tag)}#proyek`}
+                      href={`/?tech=${encodeURIComponent(tag)}`}
+                      onClick={() => setPendingSectionScroll("proyek")}
                       className="min-h-[44px] sm:min-h-[36px] inline-flex items-center px-3 rounded-lg border border-foreground/[0.08] bg-foreground/[0.04] text-xs font-medium text-muted-foreground hover:text-foreground hover:border-foreground/20 transition-colors"
                     >
                       {tag}

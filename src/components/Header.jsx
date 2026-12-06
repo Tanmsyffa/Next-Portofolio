@@ -5,11 +5,12 @@ import { useTheme } from "next-themes";
 import { Moon, Sun, Menu, X, Search, Palette } from "lucide-react";
 import { personalInfo } from "@/data/portfolioData";
 import { trapFocusKeyDown } from "@/lib/focusTrap";
+import { navigateToSection } from "@/lib/sectionNav";
 
 const navItems = [
-  { label: "Tentang", href: "/#tentang", section: "tentang" },
-  { label: "Proyek", href: "/#proyek", section: "proyek", routePrefix: "/proyek" },
-  { label: "Kemampuan", href: "/#kemampuan", section: "kemampuan" },
+  { label: "Tentang", href: "/", section: "tentang" },
+  { label: "Proyek", href: "/", section: "proyek", routePrefix: "/proyek" },
+  { label: "Kemampuan", href: "/", section: "kemampuan" },
   { label: "Eksplorasi", href: "/eksplorasi", routePrefix: "/eksplorasi" },
   { label: "Catatan", href: "/tulisan", routePrefix: "/tulisan" },
   { label: "CV", href: "/cv", routePrefix: "/cv" },
@@ -126,6 +127,16 @@ export default function Header() {
     return false;
   };
 
+  const handleSectionLink = (e, sectionId) => {
+    if (!sectionId) {
+      closeMenu();
+      return;
+    }
+    e.preventDefault();
+    closeMenu();
+    navigateToSection(router, sectionId);
+  };
+
   return (
     <>
       <a
@@ -137,8 +148,8 @@ export default function Header() {
       <header className="fixed top-0 inset-x-0 z-50 bg-background/85 backdrop-blur-md border-b border-foreground/[0.07] transition-colors">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-3">
           <Link
-            href="/#beranda"
-            onClick={closeMenu}
+            href="/"
+            onClick={(e) => handleSectionLink(e, "beranda")}
             className="min-h-[44px] inline-flex items-center group min-w-0"
           >
             <span className="font-semibold text-sm sm:text-base text-foreground tracking-tight group-hover:opacity-75 transition-opacity truncate lg:hidden">
@@ -154,8 +165,9 @@ export default function Header() {
               const isActive = isNavItemActive(item);
               return (
                 <Link
-                  key={item.href}
+                  key={item.label}
                   href={item.href}
+                  onClick={item.section ? (e) => handleSectionLink(e, item.section) : undefined}
                   aria-current={isActive ? "page" : undefined}
                   className={`relative px-2 lg:px-2.5 py-2 text-[13px] lg:text-sm whitespace-nowrap rounded-xl transition-colors ${
                     isActive
@@ -222,7 +234,8 @@ export default function Header() {
             </button>
 
             <Link
-              href="/#kontak"
+              href="/"
+              onClick={(e) => handleSectionLink(e, "kontak")}
               className="hidden md:inline-flex items-center justify-center min-h-[38px] px-4 rounded-xl text-xs font-medium bg-foreground text-background hover:opacity-90 active:scale-[0.98] transition-all"
             >
               Kontak
@@ -277,9 +290,9 @@ export default function Header() {
               const isActive = isNavItemActive(item);
               return (
                 <Link
-                  key={item.href}
+                  key={item.label}
                   href={item.href}
-                  onClick={closeMenu}
+                  onClick={(e) => handleSectionLink(e, item.section)}
                   className={`min-h-[54px] flex items-center justify-between py-3 text-xl font-semibold tracking-tight transition-opacity ${
                     isActive
                       ? "text-foreground"
@@ -300,8 +313,8 @@ export default function Header() {
               {personalInfo.contact.email}
             </p>
             <Link
-              href="/#kontak"
-              onClick={closeMenu}
+              href="/"
+              onClick={(e) => handleSectionLink(e, "kontak")}
               className="min-h-[48px] inline-flex items-center justify-center rounded-xl bg-foreground text-background font-medium text-sm hover:opacity-90 active:scale-[0.98] transition-all"
             >
               Hubungi Sekarang

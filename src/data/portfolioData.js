@@ -114,7 +114,7 @@ export const certifications = [
     previewImages: [
       { src: "/images/certifications/pustekinfo-db-security.jpg", label: "Sertifikat" },
     ],
-    credentialUrl: "/sertif/Sertifikat%20Webinar%20Hackathon%20%234.pdf",
+    credentialUrl: "/sertif/Sertifikat-Webinar-Hackathon-4.pdf",
   },
   {
     title: "Teknik Injection Prevention & Database Hardening",

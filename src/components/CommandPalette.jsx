@@ -27,6 +27,7 @@ import { personalInfo, projects } from "@/data/portfolioData";
 import { technicalNotes } from "@/data/notesData";
 import { trapFocusKeyDown } from "@/lib/focusTrap";
 import { PORTFOLIO_STYLES, applyPortfolioStyle } from "@/lib/stylesConfig";
+import { navigateToSection as goToSection } from "@/lib/sectionNav";
 
 export default function CommandPalette() {
   const [isOpen, setIsOpen] = useState(false);
@@ -105,23 +106,11 @@ export default function CommandPalette() {
     };
   }, [isOpen]);
 
-  const navigateToSection = (hash) => {
+  const navigateToSection = (sectionId) => {
     setIsOpen(false);
-    if (router.pathname === "/") {
-      const target = document.querySelector(hash);
-      if (target) {
-        requestAnimationFrame(() => {
-          if (window.__lenis) {
-            window.__lenis.start();
-            window.__lenis.scrollTo(target, { offset: -72, duration: 1, force: true });
-          } else {
-            target.scrollIntoView({ behavior: "auto", block: "start" });
-          }
-        });
-      }
-    } else {
-      router.push(`/${hash}`);
-    }
+    requestAnimationFrame(() => {
+      goToSection(router, sectionId);
+    });
   };
 
   const copyEmail = async () => {
@@ -156,7 +145,7 @@ export default function CommandPalette() {
         label: "Beranda",
         keywords: "home hero awal",
         icon: Compass,
-        action: () => navigateToSection("#beranda"),
+        action: () => navigateToSection("beranda"),
       },
       {
         id: "nav-tentang",
@@ -164,7 +153,7 @@ export default function CommandPalette() {
         label: "Tentang Saya",
         keywords: "about pendidikan pengalaman bio",
         icon: Compass,
-        action: () => navigateToSection("#tentang"),
+        action: () => navigateToSection("tentang"),
       },
       {
         id: "nav-proyek",
@@ -172,7 +161,7 @@ export default function CommandPalette() {
         label: "Proyek Pilihan",
         keywords: "projects portfolio karya",
         icon: Compass,
-        action: () => navigateToSection("#proyek"),
+        action: () => navigateToSection("proyek"),
       },
       {
         id: "nav-kemampuan",
@@ -180,7 +169,7 @@ export default function CommandPalette() {
         label: "Kemampuan Teknis",
         keywords: "skills teknologi stack",
         icon: Compass,
-        action: () => navigateToSection("#kemampuan"),
+        action: () => navigateToSection("kemampuan"),
       },
       {
         id: "nav-layanan",
@@ -188,7 +177,7 @@ export default function CommandPalette() {
         label: "Layanan & Alur Kerja",
         keywords: "services freelance kolaborasi alur kerja",
         icon: Compass,
-        action: () => navigateToSection("#layanan"),
+        action: () => navigateToSection("layanan"),
       },
       {
         id: "nav-tulisan",
@@ -218,7 +207,7 @@ export default function CommandPalette() {
         label: "Kontak",
         keywords: "contact email pesan",
         icon: Compass,
-        action: () => navigateToSection("#kontak"),
+        action: () => navigateToSection("kontak"),
       },
     ];
 

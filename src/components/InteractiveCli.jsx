@@ -12,6 +12,7 @@ import {
 import { technicalNotes } from "@/data/notesData";
 import { trapFocusKeyDown } from "@/lib/focusTrap";
 import { VALID_STYLE_IDS, applyPortfolioStyle } from "@/lib/stylesConfig";
+import { navigateToSection } from "@/lib/sectionNav";
 
 const HELP_LINES = [
   "Perintah tersedia:",
@@ -319,7 +320,7 @@ export default function InteractiveCli() {
 
     if (cmd === "contact") {
       setIsOpen(false);
-      router.push("/#kontak");
+      navigateToSection(router, "kontak");
       return;
     }
 

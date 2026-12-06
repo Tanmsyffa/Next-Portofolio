@@ -1,22 +1,29 @@
 import React, { useEffect } from "react";
+import { useRouter } from "next/router";
 import Lenis from "lenis";
+import { consumePendingSectionScroll, scrollToSection } from "@/lib/sectionNav";
 
 export default function SmoothScroll({ children }) {
+  const router = useRouter();
+
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReducedMotion) return;
 
-    const lenis = new Lenis({
-      autoRaf: true,
-      duration: 1.1,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: "vertical",
-      gestureOrientation: "vertical",
-      smoothWheel: true,
-      wheelMultiplier: 0.9,
-      touchMultiplier: 1.35,
-      infinite: false,
-    });
+    let lenis = null;
+    if (!prefersReducedMotion) {
+      lenis = new Lenis({
+        autoRaf: true,
+        duration: 1.1,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        orientation: "vertical",
+        gestureOrientation: "vertical",
+        smoothWheel: true,
+        wheelMultiplier: 0.9,
+        touchMultiplier: 1.35,
+        infinite: false,
+      });
+      window.__lenis = lenis;
+    }
 
     const handleAnchorClick = (e) => {
       const target = e.target.closest('a[href^="#"], a[href^="/#"]');
@@ -28,33 +35,45 @@ export default function SmoothScroll({ children }) {
 
       const hash = href.startsWith("/#") ? href.slice(1) : href;
       if (hash.startsWith("#") && hash.length > 1) {
-        const targetElement = document.querySelector(hash);
-        if (targetElement) {
+        const sectionId = hash.slice(1);
+        if (document.getElementById(sectionId)) {
           e.preventDefault();
-          document.documentElement.style.overflow = "";
-          lenis.start();
-          lenis.scrollTo(targetElement, {
-            offset: -72,
-            duration: 1.1,
-            force: true,
-            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-          });
-          if (hash === "#konten-utama" && typeof targetElement.focus === "function") {
-            targetElement.focus({ preventScroll: true });
-          }
+          scrollToSection(sectionId);
         }
       }
     };
 
     document.addEventListener("click", handleAnchorClick, { capture: true });
-    window.__lenis = lenis;
 
     return () => {
       document.removeEventListener("click", handleAnchorClick, { capture: true });
-      lenis.destroy();
-      delete window.__lenis;
+      if (lenis) {
+        lenis.destroy();
+        delete window.__lenis;
+      }
     };
   }, []);
+
+  // Resolve cross-page section scrolls and clean any legacy hash URLs on /
+  useEffect(() => {
+    if (!router.isReady || router.pathname !== "/") return;
+
+    const pendingSection = consumePendingSectionScroll();
+    const rawHash =
+      typeof window !== "undefined" && window.location.hash.length > 1
+        ? window.location.hash.slice(1)
+        : null;
+    const hasTechFilter = typeof router.query.tech === "string" && router.query.tech.trim().length > 0;
+    const targetSection = pendingSection || rawHash || (hasTechFilter ? "proyek" : null);
+
+    if (!targetSection) return;
+
+    const timer = window.setTimeout(() => {
+      scrollToSection(targetSection);
+    }, 60);
+
+    return () => window.clearTimeout(timer);
+  }, [router.isReady, router.pathname, router.asPath, router.query.tech]);
 
   return <>{children}</>;
 }
