@@ -5,6 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import { m } from "framer-motion";
 import { skillCategories, additionalExpertise, projects } from "@/data/portfolioData";
 import { fadeUpVariant, staggerContainer, handleSpatialPointerMove } from "@/lib/animations";
+import { scrollToSection } from "@/lib/sectionNav";
 
 const countMatchingProjects = (query) => {
   if (!query) return 0;
@@ -54,14 +55,7 @@ export default function Skills() {
     window.dispatchEvent(
       new CustomEvent("portfolio:filter-project", { detail: { query } })
     );
-    const target = document.getElementById("proyek");
-    if (target) {
-      if (window.__lenis) {
-        window.__lenis.scrollTo(target, { offset: -72, duration: 0.9, force: true });
-      } else {
-        target.scrollIntoView({ behavior: "auto", block: "start" });
-      }
-    }
+    scrollToSection("proyek");
   };
 
   return (

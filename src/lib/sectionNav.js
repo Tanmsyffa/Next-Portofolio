@@ -65,14 +65,12 @@ export function consumePendingSectionScroll() {
   return null;
 }
 
-export function navigateToSection(router, sectionId, options = {}) {
-  const queryString = options.query ? `?${options.query}` : "";
-
-  if (router.pathname === "/" && !queryString) {
+export function navigateToSection(router, sectionId) {
+  if (router.pathname === "/") {
     scrollToSection(sectionId);
     return;
   }
 
   setPendingSectionScroll(sectionId);
-  router.push(`/${queryString}`);
+  router.push("/");
 }

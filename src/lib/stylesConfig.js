@@ -1,4 +1,4 @@
-export const STYLE_STORAGE_KEY = "portfolio-style";
+const STYLE_STORAGE_KEY = "portfolio-style";
 export const DEFAULT_STYLE_ID = "minimalism";
 
 export const PORTFOLIO_STYLES = [

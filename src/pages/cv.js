@@ -1,7 +1,7 @@
 import React from "react";
 import Head from "next/head";
 import Link from "next/link";
-import { ArrowLeft, Printer, Download } from "lucide-react";
+import { ArrowLeft, Printer } from "lucide-react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import {
@@ -72,16 +72,6 @@ export default function CvPage() {
             </Link>
 
             <div className="flex flex-wrap items-center gap-2">
-              {personalInfo.resumeUrl && (
-                <a
-                  href={personalInfo.resumeUrl}
-                  download
-                  className="min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-2 px-4 rounded-xl border border-foreground/[0.1] bg-card/60 text-xs font-medium text-foreground hover:bg-foreground/[0.06] transition-colors"
-                >
-                  <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Unduh PDF</span>
-                </a>
-              )}
               <button
                 type="button"
                 onClick={handlePrint}

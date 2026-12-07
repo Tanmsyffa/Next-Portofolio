@@ -3,6 +3,7 @@ import { m } from "framer-motion";
 import { Plus } from "lucide-react";
 import { fadeUpVariant, staggerContainer } from "@/lib/animations";
 import { getCurrentStyle } from "@/lib/stylesConfig";
+import { scrollToSection } from "@/lib/sectionNav";
 
 const serviceScopes = [
   {
@@ -71,14 +72,7 @@ export default function Services() {
     window.dispatchEvent(
       new CustomEvent("portfolio:prefill-contact", { detail: { message: prompt } })
     );
-    const target = document.getElementById("kontak");
-    if (target) {
-      if (window.__lenis) {
-        window.__lenis.scrollTo(target, { offset: -72, duration: 0.9, force: true });
-      } else {
-        target.scrollIntoView({ behavior: "auto", block: "start" });
-      }
-    }
+    scrollToSection("kontak");
   };
 
   return (

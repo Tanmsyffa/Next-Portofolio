@@ -4,8 +4,6 @@ export const personalInfo = {
   role: "Web & Android Developer",
   status: "Open to Work & Collaboration",
   siteUrl: "https://sultanmsyffa.my.id",
-  // Set to "/cv-sultan-tammam.pdf" after placing your CV PDF inside public/.
-  resumeUrl: null,
   bio: "Mahasiswa Teknik Informatika yang berfokus pada pengembangan aplikasi web dan mobile yang responsif serta nyaman digunakan.",
   subBio: "Mengutamakan arsitektur kode yang bersih, performa stabil, serta antarmuka interaktif yang presisi di layar desktop maupun seluler.",
   location: "Jakarta, Indonesia",

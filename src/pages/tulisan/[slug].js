@@ -7,6 +7,7 @@ import Footer from "../../components/Footer";
 import { personalInfo, projects } from "../../data/portfolioData";
 import { technicalNotes } from "../../data/notesData";
 import { handleSpatialPointerMove } from "../../lib/animations";
+import { copyToClipboard } from "../../lib/clipboard";
 
 export async function getStaticPaths() {
   return {
@@ -73,18 +74,7 @@ export default function TechnicalNotePage({ note, relatedProject, prevNote, next
 
   const handleCopyLink = async () => {
     const shareUrl = typeof window !== "undefined" ? window.location.href : pageUrl;
-    try {
-      await navigator.clipboard.writeText(shareUrl);
-    } catch {
-      const ta = document.createElement("textarea");
-      ta.value = shareUrl;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-    }
+    await copyToClipboard(shareUrl);
     setCopiedLink(true);
     setTimeout(() => setCopiedLink(false), 2000);
   };

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import Image from "next/image";
 import { navigateToSection, setPendingSectionScroll } from "../../lib/sectionNav";
+import { copyToClipboard } from "../../lib/clipboard";
 import {
   ArrowLeft,
   ArrowRight,
@@ -94,18 +95,7 @@ export default function ProjectDetailPage({
 
   const handleCopyLink = async () => {
     const shareUrl = typeof window !== "undefined" ? window.location.href : pageUrl;
-    try {
-      await navigator.clipboard.writeText(shareUrl);
-    } catch {
-      const ta = document.createElement("textarea");
-      ta.value = shareUrl;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-    }
+    await copyToClipboard(shareUrl);
     setCopiedLink(true);
     setTimeout(() => setCopiedLink(false), 2000);
   };

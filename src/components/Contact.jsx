@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { personalInfo } from "@/data/portfolioData";
 import { fadeUpVariant, staggerContainer, handleSpatialPointerMove } from "@/lib/animations";
+import { copyToClipboard } from "@/lib/clipboard";
 
 const socialIconMap = {
   github: Github,
@@ -78,23 +79,8 @@ export default function Contact() {
     };
   }, []);
 
-  const copyText = async (text) => {
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch {
-      const textarea = document.createElement("textarea");
-      textarea.value = text;
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand("copy");
-      document.body.removeChild(textarea);
-    }
-  };
-
   const handleCopyEmail = async (text) => {
-    await copyText(text);
+    await copyToClipboard(text);
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2000);
   };

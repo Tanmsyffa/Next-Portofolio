@@ -28,6 +28,7 @@ import { technicalNotes } from "@/data/notesData";
 import { trapFocusKeyDown } from "@/lib/focusTrap";
 import { PORTFOLIO_STYLES, applyPortfolioStyle } from "@/lib/stylesConfig";
 import { navigateToSection as goToSection } from "@/lib/sectionNav";
+import { copyToClipboard } from "@/lib/clipboard";
 
 export default function CommandPalette() {
   const [isOpen, setIsOpen] = useState(false);
@@ -114,19 +115,7 @@ export default function CommandPalette() {
   };
 
   const copyEmail = async () => {
-    const email = personalInfo.contact.email;
-    try {
-      await navigator.clipboard.writeText(email);
-    } catch {
-      const ta = document.createElement("textarea");
-      ta.value = email;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-    }
+    await copyToClipboard(personalInfo.contact.email);
     setCopiedEmail(true);
     setTimeout(() => {
       setCopiedEmail(false);
