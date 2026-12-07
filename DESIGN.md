@@ -4,7 +4,7 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
 
 ## Identity
 Personal developer portfolio for Sultan Tammam Musyaffa (Web & Android Developer).
-Six switchable UI design-movement styles (`Minimalism`, `Neobrutalism`, `Neumorphism`, `Bento Grid`, `Editorial`, and `Nailong 3D`) that transform layout geometry, card/button/input surface physics, borders, shadows, typography, background atmosphere, and the live Three.js 3D WebGL scene while maintaining WCAG AA contrast in both Light and Dark modes.
+Six switchable UI design-movement styles (`Minimalism`, `Neobrutalism`, `Cinematic 3D`, `Kinetic Studio`, `Editorial`, and `Nailong 3D`) that transform layout geometry, card/button/input surface physics, borders, shadows, typography, background atmosphere, interactive sections, and the live Three.js 3D WebGL scene while maintaining WCAG AA contrast in both Light and Dark modes.
 
 ## Curated UI Design Styles (`data-style`)
 1. **Minimalism (Default)**:
@@ -15,14 +15,14 @@ Six switchable UI design-movement styles (`Minimalism`, `Neobrutalism`, `Neumorp
    - Light `#FFFDF2` canvas / `#FFFFFF` surface / `#111111` ink / `#FFE600` primary CTA block
    - Dark `#141414` canvas / `#1F1F1F` surface / `#FAFAFA` ink / `#FFE600` primary CTA block (`#111111` ink)
    - Font: `IBM Plex Sans` bold, `2.5px` ink borders, `2px` sharp corners, zero-blur hard offset block shadows (`6px 6px 0 0`), halftone dot canvas, tumbling low-poly 3D wireframe cubes and octahedrons
-3. **Neumorphism**:
-   - Light `#E8EDF3` monochrome extruded canvas = card surface / `#1E293B` ink / `#475569` muted
-   - Dark `#1D2128` monochrome extruded canvas = card surface / `#F1F5F9` ink / `#AEB8C7` muted
-   - Font: `Plus Jakarta Sans`, `1.5rem` soft extruded pillow cards with dual opposing outer shadows, concave carved inset inputs, floating matte monochrome 3D spheres
-4. **Bento Grid**:
-   - Light `#F2F3F5` recessed canvas / `#FFFFFF` crisp solid tiles / `#111318` ink / `#4B5563` muted
-   - Dark `#0B0D10` recessed canvas / `#151921` crisp solid tiles / `#F8FAFC` ink / `#9CA8BA` muted
-   - Font: `Outfit`, `1.375rem` modular solid tiles + asymmetric 3-column Bento mosaic in `Projects.jsx` (1st and 4th project tiles span 2 columns on `lg+`), isometric 3D wireframe modular bento blocks
+3. **Cinematic 3D (Ori Koji inspired)**:
+   - Dark `#050506` pitch-black canvas / `#FFFFFF` primary ink / `#A1A1AA` muted / `#38C7F4` ice-cyan highlight
+   - Light `#F8FAFC` surgical canvas / `#09090B` primary ink / `#475569` muted / `#0369A1` deep cyan highlight
+   - Font: `Outfit`, sleek hairline panels with cyan hover edge, crisp pill CTAs, interactive `+` workflow accordion (`Services.jsx`), monumental 2-column cyan-hover footer (`Footer.jsx`), and scroll-driven 3D sculptural prism with glowing cyan LEDs (`ThreeBackground.jsx`)
+4. **Kinetic Studio (CalumCC inspired)**:
+   - Light `#F5EFE6` warm cream canvas / `#141414` ink / `#CC2417` vermilion red pill CTAs / contrasting `#161618` deep charcoal bands for Projects & Skills with `#FFFFFF` cards inside
+   - Dark `#141416` charcoal canvas / `#F5EFE6` cream ink / `#CC2417` vermilion pill CTAs / `#1E1E22` cards
+   - Font: `Plus Jakarta Sans`, oversized ALL-CAPS display headings, right-edge vertical vermilion scroll progress rail (`Header.jsx`), sticky stacking 2-column split project showcase cards on desktop `lg+` (smooth normal vertical flow on tablet/mobile), closing pill contact grid (`Footer.jsx`), and lightweight editorial wireframe motion planes (`ThreeBackground.jsx`)
 5. **Editorial**:
    - Light warm paper `#F7F3EC` / `#FFFDF9` / `#1C1917` ink / `#575049` muted
    - Dark espresso `#141210` / `#1C1917` / `#F5EFE6` ink / `#C8BCAE` muted

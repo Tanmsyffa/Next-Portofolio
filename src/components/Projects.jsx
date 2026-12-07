@@ -145,7 +145,7 @@ export default function Projects() {
     <section
       id="proyek"
       ref={sectionRef}
-      className="py-12 sm:py-20 lg:py-24 border-t border-foreground/[0.07]"
+      className="kinetic-dark-band py-12 sm:py-20 lg:py-24 border-t border-foreground/[0.07]"
     >
       <m.div
         className="max-w-5xl mx-auto"
@@ -286,9 +286,13 @@ export default function Projects() {
                       : ""
                   }`}
                 >
-                  <div className="relative z-10">
+                  <div
+                    className={`project-card-body relative z-10 ${
+                      project.screenshots && project.screenshots.length > 0 ? "has-media" : ""
+                    }`}
+                  >
                     {project.screenshots && project.screenshots.length > 0 && (
-                      <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden border border-foreground/[0.08] bg-secondary mb-4">
+                      <div className="project-card-media relative w-full aspect-[16/10] rounded-xl overflow-hidden border border-foreground/[0.08] bg-secondary mb-4">
                         <Image
                           src={project.screenshots[0]}
                           alt={`Tangkapan layar ${project.title}`}
@@ -299,29 +303,31 @@ export default function Projects() {
                       </div>
                     )}
 
-                    <div className="flex items-center justify-between gap-2 mb-3.5 text-xs text-muted-foreground">
-                      <div className="flex items-center gap-2 min-w-0">
-                        <span className="tabular-nums font-medium text-muted-foreground">
-                          {globalIndex}
-                        </span>
-                        <span className="text-[11px] px-2.5 py-0.5 rounded-lg bg-foreground/[0.06] text-foreground font-medium">
-                          {project.category}
-                        </span>
-                        {project.featured && (
-                          <span className="text-[11px] font-medium text-foreground/75">
-                            Pilihan
+                    <div className="project-card-copy">
+                      <div className="flex items-center justify-between gap-2 mb-3.5 text-xs text-muted-foreground">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span className="tabular-nums font-medium text-muted-foreground">
+                            {globalIndex}
                           </span>
-                        )}
+                          <span className="text-[11px] px-2.5 py-0.5 rounded-lg bg-foreground/[0.06] text-foreground font-medium">
+                            {project.category}
+                          </span>
+                          {project.featured && (
+                            <span className="text-[11px] font-medium text-foreground/75">
+                              Pilihan
+                            </span>
+                          )}
+                        </div>
+                        <span className="tabular-nums shrink-0">{project.year}</span>
                       </div>
-                      <span className="tabular-nums shrink-0">{project.year}</span>
-                    </div>
 
-                    <h3 className="text-base sm:text-lg font-semibold tracking-tight text-foreground mb-2 leading-snug">
-                      {project.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-5">
-                      {project.description}
-                    </p>
+                      <h3 className="text-base sm:text-lg font-semibold tracking-tight text-foreground mb-2 leading-snug">
+                        {project.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-5">
+                        {project.description}
+                      </p>
+                    </div>
                   </div>
 
                   <div className="relative z-10">

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import { useTheme } from "next-themes";
 import { X, RotateCcw, Pause, Play, Palette } from "lucide-react";
 import {
   DEFAULT_STYLE_ID,
@@ -24,6 +25,7 @@ export default function ShaderStudio() {
   const [paused, setPaused] = useState(false);
   const closeBtnRef = useRef(null);
   const lastFocusRef = useRef(null);
+  const { resolvedTheme } = useTheme();
 
   useEffect(() => {
     const syncState = () => {
@@ -165,6 +167,7 @@ export default function ShaderStudio() {
                 <button
                   key={style.id}
                   type="button"
+                  data-card-btn="true"
                   aria-pressed={selected}
                   onClick={() => handleStyleChange(style.id)}
                   className={`min-h-[48px] px-2.5 py-2 rounded-xl text-left border transition-colors ${
@@ -177,7 +180,10 @@ export default function ShaderStudio() {
                     <span
                       aria-hidden="true"
                       className="w-2.5 h-2.5 rounded-full border border-current/30 shrink-0"
-                      style={{ backgroundColor: style.swatchLight }}
+                      style={{
+                        backgroundColor:
+                          resolvedTheme === "dark" ? style.swatchDark : style.swatchLight,
+                      }}
                     />
                     <span className="truncate">{style.label}</span>
                   </span>

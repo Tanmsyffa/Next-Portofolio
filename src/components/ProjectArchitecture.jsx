@@ -30,6 +30,7 @@ export default function ProjectArchitecture({ nodes }) {
             <React.Fragment key={node.step}>
               <button
                 type="button"
+                data-card-btn="true"
                 aria-pressed={isActive}
                 onClick={() => setActiveIndex(idx)}
                 className={`flex-1 min-h-[56px] p-3.5 rounded-xl border text-left transition-all ${

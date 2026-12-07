@@ -65,7 +65,7 @@ export default function Skills() {
   };
 
   return (
-    <section id="kemampuan" className="py-12 sm:py-20 lg:py-24 border-t border-foreground/[0.07] relative">
+    <section id="kemampuan" className="kinetic-dark-band py-12 sm:py-20 lg:py-24 border-t border-foreground/[0.07] relative">
       <m.div
         className="max-w-5xl mx-auto"
         variants={staggerContainer(0.08, 0.04)}

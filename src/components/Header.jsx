@@ -22,6 +22,7 @@ export default function Header() {
   const [activeSection, setActiveSection] = useState("");
   const menuButtonRef = useRef(null);
   const progressRef = useRef(null);
+  const verticalProgressRef = useRef(null);
   const router = useRouter();
   const { resolvedTheme, setTheme } = useTheme();
 
@@ -29,13 +30,16 @@ export default function Header() {
     setMounted(true);
 
     const handleScroll = () => {
+      const maxScroll = Math.max(
+        1,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+      const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
       if (progressRef.current) {
-        const maxScroll = Math.max(
-          1,
-          document.documentElement.scrollHeight - window.innerHeight
-        );
-        const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
         progressRef.current.style.transform = `scaleX(${ratio})`;
+      }
+      if (verticalProgressRef.current) {
+        verticalProgressRef.current.style.transform = `scaleY(${ratio})`;
       }
 
       if (window.location.pathname !== "/" || window.scrollY < 120) {
@@ -268,10 +272,17 @@ export default function Header() {
         <div
           ref={progressRef}
           aria-hidden="true"
-          className="h-px w-full bg-foreground/45 origin-left will-change-transform"
+          className="header-scroll-bar h-px w-full bg-foreground/45 origin-left will-change-transform"
           style={{ transform: "scaleX(0)" }}
         />
       </header>
+
+      <div
+        ref={verticalProgressRef}
+        aria-hidden="true"
+        className="kinetic-vertical-rail hidden fixed top-0 right-0 bottom-0 w-1 bg-[#cc2417] origin-top z-[55] pointer-events-none will-change-transform"
+        style={{ transform: "scaleY(0)" }}
+      />
 
       {isMenuOpen && (
         <div

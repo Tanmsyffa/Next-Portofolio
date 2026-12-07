@@ -44,7 +44,8 @@ export default function ThreeBackground() {
   const containerRef = useRef(null);
   const terrainMaterialRef = useRef(null);
   const lineMaterialRef = useRef(null);
-  const neumorphMatRef = useRef(null);
+  const cinematicBodyMatRef = useRef(null);
+  const cinematicLedMatRef = useRef(null);
   const renderOnceRef = useRef(null);
   const userPausedRef = useRef(false);
   const modeRef = useRef("terrain");
@@ -195,78 +196,84 @@ export default function ThreeBackground() {
       });
       scene.add(brutalistGroup);
 
-      // 3. Neumorphism: matte monochromatic extruded 3D floating spheres
-      const neumorphGroup = new THREE.Group();
-      const neuKeyLight = new THREE.DirectionalLight(0xffffff, 1.35);
-      neuKeyLight.position.set(-16, 20, 18);
-      const neuFillLight = new THREE.HemisphereLight(0xf8fafc, 0x94a3b8, 0.85);
-      neumorphGroup.add(neuKeyLight, neuFillLight);
+      // 3. Cinematic 3D (Ori Koji inspired): scroll-driven sculptural hardware prism + glowing cyan LEDs
+      const cinematicGroup = new THREE.Group();
+      const cinKeyLight = new THREE.DirectionalLight(0xffffff, 1.5);
+      cinKeyLight.position.set(12, 18, 22);
+      const cinRimLight = new THREE.DirectionalLight(0x38c7f4, 1.35);
+      cinRimLight.position.set(-18, 6, -10);
+      const cinAmbient = new THREE.HemisphereLight(0xdbeafe, 0x09090b, 0.65);
+      cinematicGroup.add(cinKeyLight, cinRimLight, cinAmbient);
 
-      const neuSphereGeo = new THREE.SphereGeometry(1, 32, 24);
-      const neuMat = new THREE.MeshStandardMaterial({
-        color: initialDark ? 0x262c36 : 0xe3e9f1,
-        roughness: 0.58,
-        metalness: 0.04,
+      const cinRig = new THREE.Group();
+      const cinBodyGeo = new THREE.CapsuleGeometry(1.75, 11.5, isMobile ? 10 : 18, isMobile ? 18 : 32);
+      const cinBodyMat = new THREE.MeshStandardMaterial({
+        color: initialDark ? 0x161920 : 0xdde5ee,
+        roughness: 0.28,
+        metalness: 0.68,
         transparent: true,
-        opacity: 0.9,
+        opacity: 0.72,
       });
-      neumorphMatRef.current = neuMat;
+      cinematicBodyMatRef.current = cinBodyMat;
+      const cinBodyMesh = new THREE.Mesh(cinBodyGeo, cinBodyMat);
+      cinRig.add(cinBodyMesh);
 
-      const neuSpecs = isMobile
+      const cinLedGeo = new THREE.BoxGeometry(0.42, 0.72, 0.18);
+      const cinLedMat = new THREE.MeshStandardMaterial({
+        color: initialDark ? 0x38c7f4 : 0x0369a1,
+        emissive: new THREE.Color(initialDark ? 0x38c7f4 : 0x0369a1),
+        emissiveIntensity: initialDark ? 1.5 : 0.75,
+        roughness: 0.2,
+      });
+      cinematicLedMatRef.current = cinLedMat;
+      const ledOffsets = [-2.2, -0.75, 0.75, 2.2];
+      ledOffsets.forEach((ly) => {
+        const led = new THREE.Mesh(cinLedGeo, cinLedMat);
+        led.position.set(0, ly, 1.72);
+        cinRig.add(led);
+      });
+
+      const cinHaloGeo = new THREE.TorusGeometry(9.5, 0.04, 8, isMobile ? 56 : 96);
+      const cinHaloWire = new THREE.WireframeGeometry(cinHaloGeo);
+      const cinHaloMesh = new THREE.LineSegments(cinHaloWire, sharedLineMaterial);
+      cinHaloMesh.rotation.set(0.7, 0.35, 0.15);
+      cinRig.add(cinHaloMesh);
+
+      cinRig.scale.setScalar(isMobile ? 0.78 : 1.0);
+      cinRig.position.set(0, 3, -8);
+      cinematicGroup.add(cinRig);
+      scene.add(cinematicGroup);
+
+      // 4. Kinetic Studio (CalumCC inspired): lightweight editorial wireframe planes & motion arcs
+      const kineticGroup = new THREE.Group();
+      const kinFrameGeo = new THREE.BoxGeometry(10, 6.2, 0.2);
+      const kinFrameEdges = new THREE.EdgesGeometry(kinFrameGeo);
+      const kinArcGeo = new THREE.TorusGeometry(14, 0.05, 6, isMobile ? 48 : 80);
+      const kinArcWire = new THREE.WireframeGeometry(kinArcGeo);
+
+      const kinArcMesh = new THREE.LineSegments(kinArcWire, sharedLineMaterial);
+      kinArcMesh.position.set(0, 3, -12);
+      kinArcMesh.rotation.set(0.45, -0.3, 0.15);
+      kineticGroup.add(kinArcMesh);
+
+      const kinFrameSpecs = isMobile
         ? [
-            { pos: [-10, 8, -10], sc: 3.4 },
-            { pos: [11, 4, -12], sc: 4.0 },
-            { pos: [-7, -2, -9], sc: 2.6 },
+            { pos: [-7, 7, -12], rot: [0.15, 0.25, -0.06] },
+            { pos: [8, -2, -14], rot: [-0.12, -0.22, 0.08] },
           ]
         : [
-            { pos: [-19, 9, -12], sc: 4.4 },
-            { pos: [20, 7, -14], sc: 5.0 },
-            { pos: [-15, -2, -10], sc: 3.4 },
-            { pos: [16, -3, -11], sc: 3.8 },
-            { pos: [2, 13, -18], sc: 4.6 },
+            { pos: [-16, 8, -12], rot: [0.16, 0.28, -0.06] },
+            { pos: [17, 5, -14], rot: [-0.14, -0.26, 0.08] },
+            { pos: [12, -4, -10], rot: [0.12, -0.2, -0.05] },
           ];
-      const neuItems = neuSpecs.map((spec, idx) => {
-        const mesh = new THREE.Mesh(neuSphereGeo, neuMat);
+      const kineticItems = kinFrameSpecs.map((spec, idx) => {
+        const mesh = new THREE.LineSegments(kinFrameEdges, sharedLineMaterial);
         mesh.position.set(spec.pos[0], spec.pos[1], spec.pos[2]);
-        mesh.scale.setScalar(spec.sc);
-        neumorphGroup.add(mesh);
-        return { mesh, baseY: spec.pos[1], phase: idx * 1.25 };
+        mesh.rotation.set(spec.rot[0], spec.rot[1], spec.rot[2]);
+        kineticGroup.add(mesh);
+        return { mesh, baseY: spec.pos[1], phase: idx * 1.1 };
       });
-      scene.add(neumorphGroup);
-
-      // 4. Bento Grid: modular architectural isometric wireframe tiles
-      const bentoGroup = new THREE.Group();
-      const bentoWideGeo = new THREE.BoxGeometry(9, 4.5, 1.4);
-      const bentoSquareGeo = new THREE.BoxGeometry(4.5, 4.5, 1.4);
-      const bentoTallGeo = new THREE.BoxGeometry(4.5, 8.5, 1.4);
-      const bentoWideEdges = new THREE.EdgesGeometry(bentoWideGeo);
-      const bentoSquareEdges = new THREE.EdgesGeometry(bentoSquareGeo);
-      const bentoTallEdges = new THREE.EdgesGeometry(bentoTallGeo);
-
-      const bentoSpecs = isMobile
-        ? [
-            { edges: bentoWideEdges, pos: [-4, 6, -6] },
-            { edges: bentoSquareEdges, pos: [6, 6, -6] },
-            { edges: bentoSquareEdges, pos: [-6, -1, -6] },
-            { edges: bentoWideEdges, pos: [4, -1, -6] },
-          ]
-        : [
-            { edges: bentoWideEdges, pos: [-7, 6.5, -6] },
-            { edges: bentoSquareEdges, pos: [1.5, 6.5, -6] },
-            { edges: bentoTallEdges, pos: [7.5, 4.5, -6] },
-            { edges: bentoSquareEdges, pos: [-9.25, 0.5, -6] },
-            { edges: bentoWideEdges, pos: [-0.75, 0.5, -6] },
-            { edges: bentoWideEdges, pos: [5.25, -4, -6] },
-          ];
-      const bentoItems = bentoSpecs.map((spec, idx) => {
-        const mesh = new THREE.LineSegments(spec.edges, sharedLineMaterial);
-        mesh.position.set(spec.pos[0], spec.pos[1], spec.pos[2]);
-        bentoGroup.add(mesh);
-        return { mesh, baseZ: spec.pos[2], phase: idx * 0.85 };
-      });
-      bentoGroup.rotation.set(0.32, -0.35, 0.08);
-      bentoGroup.position.set(0, 2.5, -4);
-      scene.add(bentoGroup);
+      scene.add(kineticGroup);
 
       // 5. Editorial: calm rotating sculptural architectural rings
       const editorialGroup = new THREE.Group();
@@ -360,15 +367,15 @@ export default function ThreeBackground() {
         const override = customModeOverrideRef.current;
 
         const useBrutalist = !override && st === "neobrutalism";
-        const useNeumorph = !override && st === "neumorphism";
-        const useBento = !override && st === "bento";
+        const useCinematic = !override && st === "cinematic";
+        const useKinetic = !override && st === "kinetic";
         const useEditorial = !override && st === "editorial";
         const useNailong = !override && st === "nailong";
-        const useCustomWorld = useBrutalist || useNeumorph || useBento || useEditorial || useNailong;
+        const useCustomWorld = useBrutalist || useCinematic || useKinetic || useEditorial || useNailong;
 
         brutalistGroup.visible = useBrutalist;
-        neumorphGroup.visible = useNeumorph;
-        bentoGroup.visible = useBento;
+        cinematicGroup.visible = useCinematic;
+        kineticGroup.visible = useKinetic;
         editorialGroup.visible = useEditorial;
         nailongGroup.visible = st === "nailong";
 
@@ -381,10 +388,10 @@ export default function ThreeBackground() {
       const renderOnce = () => {
         if (nailongGroup.visible && !terrainMesh.visible && !sphereMesh.visible && !torusMesh.visible) {
           camera.lookAt(0, 6, -12);
-        } else if (editorialGroup.visible || bentoGroup.visible) {
-          camera.lookAt(0, 2.5, -5);
-        } else if (brutalistGroup.visible || neumorphGroup.visible) {
-          camera.lookAt(0, 4, -10);
+        } else if (editorialGroup.visible || kineticGroup.visible) {
+          camera.lookAt(0, 2.5, -8);
+        } else if (brutalistGroup.visible || cinematicGroup.visible) {
+          camera.lookAt(0, 3, -8);
         } else {
           camera.lookAt(scene.position);
         }
@@ -472,22 +479,30 @@ export default function ThreeBackground() {
             item.mesh.rotation.y += 0.006 * item.ry * speedFactor;
             item.mesh.position.y = item.baseY + Math.sin(time * 0.6 + item.phase) * 0.9;
           }
-        } else if (neumorphGroup.visible) {
-          const targetY = 5 - scrollProgress * 3 + (isMobile ? 0 : -mouseY * 0.4);
-          const targetZ = 30 - scrollProgress * 3;
-          camera.position.y += (targetY - camera.position.y) * 0.05;
-          camera.position.z += (targetZ - camera.position.z) * 0.05;
-          for (const item of neuItems) {
-            item.mesh.position.y = item.baseY + Math.sin(time * 0.45 * speedFactor + item.phase) * 1.1;
-          }
-        } else if (bentoGroup.visible) {
-          const targetY = 4 - scrollProgress * 3 + (isMobile ? 0 : -mouseY * 0.45);
-          const targetZ = 31 - scrollProgress * 4;
+        } else if (cinematicGroup.visible) {
+          // Scroll-driven product scrollytelling: horizontal hero -> vertical reveal -> orbital sweep
+          const targetY = 3.5 - scrollProgress * 2.5 + (isMobile ? 0 : -mouseY * 0.45);
+          const targetZ = 24 - Math.sin(scrollProgress * Math.PI) * 4.5;
           camera.position.y += (targetY - camera.position.y) * 0.06;
           camera.position.z += (targetZ - camera.position.z) * 0.06;
-          bentoGroup.rotation.y = -0.35 + Math.sin(time * 0.25 * speedFactor) * 0.14 + scrollProgress * 0.35;
-          for (const item of bentoItems) {
-            item.mesh.position.z = item.baseZ + Math.sin(time * 0.7 * speedFactor + item.phase) * 0.75;
+
+          const targetRotZ = Math.PI * 0.48 - scrollProgress * Math.PI * 0.72;
+          const targetRotY = scrollProgress * Math.PI * 1.4 + Math.sin(time * 0.35 * speedFactor) * 0.25;
+          const targetRotX = 0.12 + Math.sin(scrollProgress * Math.PI * 2) * 0.22;
+          cinRig.rotation.z += (targetRotZ - cinRig.rotation.z) * 0.07;
+          cinRig.rotation.y += (targetRotY - cinRig.rotation.y) * 0.07;
+          cinRig.rotation.x += (targetRotX - cinRig.rotation.x) * 0.07;
+          cinRig.position.y = 3 + Math.sin(time * 0.55 * speedFactor) * 0.45;
+          cinHaloMesh.rotation.z = time * 0.08 * speedFactor + scrollProgress * 1.2;
+        } else if (kineticGroup.visible) {
+          const targetY = 4 - scrollProgress * 4 + (isMobile ? 0 : -mouseY * 0.4);
+          const targetZ = 31 - scrollProgress * 3;
+          camera.position.y += (targetY - camera.position.y) * 0.06;
+          camera.position.z += (targetZ - camera.position.z) * 0.06;
+          kinArcMesh.rotation.z = time * 0.04 * speedFactor + scrollProgress * 0.7;
+          for (const item of kineticItems) {
+            item.mesh.position.y =
+              item.baseY + Math.sin(time * 0.45 * speedFactor + item.phase) * 0.8 + scrollProgress * 3.5;
           }
         } else if (editorialGroup.visible) {
           const targetY = 4 - scrollProgress * 3 + (isMobile ? 0 : -mouseY * 0.4);
@@ -647,6 +662,8 @@ export default function ThreeBackground() {
         syncVisibility();
         if (nextStyle === "minimalism") {
           camera.position.set(0, modeRef.current === "terrain" ? 15 : 3, 30);
+        } else if (nextStyle === "cinematic") {
+          camera.position.set(0, 3.5, 24);
         } else {
           camera.position.set(0, 5, 30);
         }
@@ -692,14 +709,16 @@ export default function ThreeBackground() {
         brutalCubeEdges.dispose();
         brutalOctGeo.dispose();
         brutalOctEdges.dispose();
-        neuSphereGeo.dispose();
-        neuMat.dispose();
-        bentoWideGeo.dispose();
-        bentoSquareGeo.dispose();
-        bentoTallGeo.dispose();
-        bentoWideEdges.dispose();
-        bentoSquareEdges.dispose();
-        bentoTallEdges.dispose();
+        cinBodyGeo.dispose();
+        cinBodyMat.dispose();
+        cinLedGeo.dispose();
+        cinLedMat.dispose();
+        cinHaloGeo.dispose();
+        cinHaloWire.dispose();
+        kinFrameGeo.dispose();
+        kinFrameEdges.dispose();
+        kinArcGeo.dispose();
+        kinArcWire.dispose();
         ringGeo1.dispose();
         ringGeo2.dispose();
         ringGeo3.dispose();
@@ -714,7 +733,8 @@ export default function ThreeBackground() {
         sharedLineMaterial.dispose();
         terrainMaterialRef.current = null;
         lineMaterialRef.current = null;
-        neumorphMatRef.current = null;
+        cinematicBodyMatRef.current = null;
+        cinematicLedMatRef.current = null;
         renderOnceRef.current = null;
         if (container.contains(renderer.domElement)) {
           container.removeChild(renderer.domElement);
@@ -762,8 +782,14 @@ export default function ThreeBackground() {
       lineMaterialRef.current.color.setHex(hex);
       lineMaterialRef.current.opacity = opacity;
     }
-    if (neumorphMatRef.current) {
-      neumorphMatRef.current.color.setHex(isDark ? 0x262c36 : 0xe3e9f1);
+    if (cinematicBodyMatRef.current) {
+      cinematicBodyMatRef.current.color.setHex(isDark ? 0x161920 : 0xdde5ee);
+    }
+    if (cinematicLedMatRef.current) {
+      const ledHex = isDark ? 0x38c7f4 : 0x0369a1;
+      cinematicLedMatRef.current.color.setHex(ledHex);
+      cinematicLedMatRef.current.emissive.setHex(ledHex);
+      cinematicLedMatRef.current.emissiveIntensity = isDark ? 1.5 : 0.75;
     }
     renderOnceRef.current?.();
   }, [resolvedTheme]);

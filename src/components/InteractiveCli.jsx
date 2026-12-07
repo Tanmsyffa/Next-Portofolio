@@ -25,7 +25,7 @@ const HELP_LINES = [
   "  skills               Daftar keahlian teknis",
   "  github               Ambil statistik repositori langsung dari GitHub API",
   "  theme <dark|light>   Ganti tema gelap/terang",
-  "  style <minimalism|neobrutalism|neumorphism|bento|editorial|nailong>  Ganti gaya UI & 3D",
+  "  style <minimalism|neobrutalism|cinematic|kinetic|editorial|nailong>  Ganti gaya UI & 3D",
   "  3d <terrain|sphere|torus|pause|play>          Atur latar WebGL 3D",
   "  shader               Buka Studio Tema & 3D",
   "  explore              Buka halaman Lab Eksplorasi (/eksplorasi)",
@@ -280,7 +280,7 @@ export default function InteractiveCli() {
         appendEntry(trimmed, [`Gaya tampilan diubah ke "${arg}".`]);
       } else {
         appendEntry(trimmed, [
-          'Gunakan: "style minimalism", "style neobrutalism", "style neumorphism", "style bento", "style editorial", atau "style nailong".',
+          'Gunakan: "style minimalism", "style neobrutalism", "style cinematic", "style kinetic", "style editorial", atau "style nailong".',
         ]);
       }
       return;
@@ -408,7 +408,7 @@ export default function InteractiveCli() {
         </div>
 
         <div className="px-4 py-2 border-t border-foreground/[0.07] flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-          {["help", "whoami", "style neobrutalism", "style nailong", "projects", "github"].map((quick) => (
+          {["help", "whoami", "style cinematic", "style kinetic", "style nailong", "projects"].map((quick) => (
             <button
               key={quick}
               type="button"

@@ -51,52 +51,52 @@
     --border: 0 0% 98%;
   }
 
-  /* 3. Neumorphism: monochromatic extruded soft 3D surfaces */
-  [data-style="neumorphism"] {
-    --background: 213 28% 93%;
-    --foreground: 222 47% 17%;
-    --card: 213 28% 93%;
-    --secondary: 213 24% 89%;
-    --muted: 213 24% 89%;
+  /* 3. Cinematic 3D (Ori Koji inspired): pitch-black scrollytelling & ice-cyan highlights */
+  [data-style="cinematic"] {
+    --background: 210 40% 98%;
+    --foreground: 240 10% 4%;
+    --card: 0 0% 100%;
+    --secondary: 210 28% 93%;
+    --muted: 210 28% 93%;
     --muted-foreground: 215 19% 35%;
-    --accent: 222 47% 17%;
-    --border: 213 20% 84%;
+    --accent: 201 96% 32%;
+    --border: 214 25% 86%;
+    --panel-radius: 0.875rem;
+  }
+
+  [data-style="cinematic"].dark {
+    --background: 240 10% 2%;
+    --foreground: 0 0% 100%;
+    --card: 240 6% 6%;
+    --secondary: 240 5% 11%;
+    --muted: 240 5% 11%;
+    --muted-foreground: 240 5% 65%;
+    --accent: 194 90% 59%;
+    --border: 240 5% 15%;
+  }
+
+  /* 4. Kinetic Studio (CalumCC inspired): warm cream <-> deep charcoal, vermilion accent & stacking cards */
+  [data-style="kinetic"] {
+    --background: 35 45% 93%;
+    --foreground: 0 0% 8%;
+    --card: 0 0% 100%;
+    --secondary: 35 28% 87%;
+    --muted: 35 28% 87%;
+    --muted-foreground: 34 11% 29%;
+    --accent: 4 80% 44%;
+    --border: 34 18% 80%;
     --panel-radius: 1.5rem;
   }
 
-  [data-style="neumorphism"].dark {
-    --background: 218 16% 14%;
-    --foreground: 210 40% 96%;
-    --card: 218 16% 14%;
-    --secondary: 218 15% 18%;
-    --muted: 218 15% 18%;
-    --muted-foreground: 216 17% 73%;
-    --accent: 210 40% 96%;
-    --border: 218 14% 22%;
-  }
-
-  /* 4. Bento Grid: crisp modular solid tiles & asymmetric grid hierarchy */
-  [data-style="bento"] {
-    --background: 220 14% 95%;
-    --foreground: 223 17% 8%;
-    --card: 0 0% 100%;
-    --secondary: 220 14% 91%;
-    --muted: 220 14% 91%;
-    --muted-foreground: 220 9% 34%;
-    --accent: 215 25% 27%;
-    --border: 220 13% 86%;
-    --panel-radius: 1.375rem;
-  }
-
-  [data-style="bento"].dark {
-    --background: 216 19% 5%;
-    --foreground: 210 40% 98%;
-    --card: 220 22% 11%;
-    --secondary: 220 18% 16%;
-    --muted: 220 18% 16%;
-    --muted-foreground: 216 16% 67%;
-    --accent: 214 25% 84%;
-    --border: 220 16% 18%;
+  [data-style="kinetic"].dark {
+    --background: 240 5% 8%;
+    --foreground: 35 45% 93%;
+    --card: 240 6% 13%;
+    --secondary: 240 6% 18%;
+    --muted: 240 6% 18%;
+    --muted-foreground: 33 14% 68%;
+    --accent: 4 80% 44%;
+    --border: 240 5% 22%;
   }
 
   /* 5. Editorial: Swiss print magazine, high-contrast serif & unboxed rules */
@@ -161,14 +161,21 @@
     background-size: 20px 20px;
   }
 
-  [data-style="neumorphism"] .style-root {
-    --font-heading: var(--font-jakarta);
-    --font-body: var(--font-jakarta);
-  }
-
-  [data-style="bento"] .style-root {
+  [data-style="cinematic"] .style-root {
     --font-heading: var(--font-outfit);
     --font-body: var(--font-outfit);
+    background-image: radial-gradient(760px circle at 50% 0%, hsl(var(--accent) / 0.08), transparent 64%);
+  }
+
+  [data-style="cinematic"].dark .style-root {
+    background-image:
+      radial-gradient(780px circle at 50% -4%, hsl(194 90% 59% / 0.14), transparent 58%),
+      radial-gradient(560px circle at 85% 65%, hsl(194 90% 59% / 0.06), transparent 60%);
+  }
+
+  [data-style="kinetic"] .style-root {
+    --font-heading: var(--font-jakarta);
+    --font-body: var(--font-jakarta);
   }
 
   [data-style="editorial"] .style-root {
@@ -205,6 +212,20 @@
   [data-style="neobrutalism"] .style-root h3 {
     font-weight: 700;
     letter-spacing: -0.025em;
+  }
+
+  [data-style="cinematic"] .style-root h1,
+  [data-style="cinematic"] .style-root h2 {
+    font-weight: 500;
+    letter-spacing: -0.03em;
+  }
+
+  [data-style="kinetic"] .style-root h1,
+  [data-style="kinetic"] .style-root h2 {
+    text-transform: uppercase;
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
   }
 
   [data-style="editorial"] .style-root h1,
@@ -397,156 +418,197 @@ html.lenis body {
   }
 
   /* =========================================================================
-     STYLE 3: NEUMORPHISM
-     Monochromatic soft extruded pillows & concave carved input wells
+     STYLE 3: CINEMATIC 3D (ORI KOJI INSPIRED)
+     Dark studio scrollytelling, hairline dividers, cyan focus, pure pill CTAs
      ========================================================================= */
-  [data-style="neumorphism"] header {
-    background-color: hsl(var(--background) / 0.92);
-    border-bottom-color: transparent;
-    box-shadow: 0 6px 18px -6px hsl(213 28% 76% / 0.75);
+  [data-style="cinematic"] header {
+    background-color: hsl(var(--background) / 0.86);
+    border-bottom: 1px solid hsl(var(--foreground) / 0.1);
   }
 
-  [data-style="neumorphism"].dark header {
-    box-shadow: 0 8px 22px -6px hsl(220 24% 4% / 0.85);
+  [data-style="cinematic"] .header-scroll-bar {
+    background-color: hsl(var(--accent));
+    height: 2px;
   }
 
-  [data-style="neumorphism"] .spatial-panel {
+  [data-style="cinematic"] .spatial-panel:not(.cv-sheet) {
     border-radius: var(--panel-radius);
-    background-color: hsl(var(--background));
-    border: 1px solid hsl(0 0% 100% / 0.55);
-    box-shadow:
-      9px 9px 18px hsl(213 28% 79%),
-      -9px -9px 18px hsl(0 0% 100% / 0.92);
+    background-color: hsl(var(--card) / 0.72);
+    border: 1px solid hsl(var(--foreground) / 0.1);
+    box-shadow: inset 0 1px 0 0 hsl(var(--foreground) / 0.06);
   }
 
-  [data-style="neumorphism"] .spatial-panel:hover {
-    border-color: hsl(0 0% 100% / 0.75);
-    background-color: hsl(var(--background));
+  [data-style="cinematic"] .spatial-panel:not(.cv-sheet):hover {
+    border-color: hsl(var(--accent) / 0.58);
+    background-color: hsl(var(--card) / 0.9);
     box-shadow:
-      12px 12px 24px hsl(213 28% 77%),
-      -12px -12px 24px hsl(0 0% 100% / 0.96);
+      0 18px 40px -24px hsl(var(--accent) / 0.35),
+      inset 0 1px 0 0 hsl(var(--accent) / 0.25);
   }
 
-  [data-style="neumorphism"].dark .spatial-panel {
-    background-color: hsl(var(--background));
-    border: 1px solid hsl(0 0% 100% / 0.05);
-    box-shadow:
-      9px 9px 18px hsl(220 22% 7%),
-      -8px -8px 16px hsl(218 16% 20%);
+  [data-style="cinematic"] .style-root button:not(.spatial-panel):not([role="tab"]):not([data-card-btn="true"]),
+  [data-style="cinematic"] .style-root a.rounded-xl {
+    border-radius: 9999px;
   }
 
-  [data-style="neumorphism"].dark .spatial-panel:hover {
-    border-color: hsl(0 0% 100% / 0.09);
-    background-color: hsl(var(--background));
-    box-shadow:
-      12px 12px 24px hsl(220 24% 6%),
-      -10px -10px 20px hsl(218 16% 22%);
+  [data-style="cinematic"] .cinematic-accent-text {
+    color: hsl(var(--accent));
   }
 
-  [data-style="neumorphism"] .spatial-panel::before {
-    display: none;
+  [data-style="cinematic"] .cinematic-footer-list:hover .cinematic-footer-link {
+    opacity: 0.36;
   }
 
-  [data-style="neumorphism"] .style-root button:not(.spatial-panel):not(.bg-foreground),
-  [data-style="neumorphism"] .style-root a.rounded-xl:not(.bg-foreground) {
-    border-radius: 1rem;
-    background-color: hsl(var(--background));
-    border-color: hsl(0 0% 100% / 0.5);
-    box-shadow:
-      4px 4px 10px hsl(213 28% 80%),
-      -4px -4px 10px hsl(0 0% 100% / 0.9);
-  }
-
-  [data-style="neumorphism"].dark .style-root button:not(.spatial-panel):not(.bg-foreground),
-  [data-style="neumorphism"].dark .style-root a.rounded-xl:not(.bg-foreground) {
-    background-color: hsl(var(--background));
-    border-color: hsl(0 0% 100% / 0.05);
-    box-shadow:
-      4px 4px 10px hsl(220 22% 7%),
-      -4px -4px 10px hsl(218 16% 20%);
-  }
-
-  [data-style="neumorphism"] .style-root button:not(.spatial-panel):not(.bg-foreground):active,
-  [data-style="neumorphism"] .style-root a.rounded-xl:not(.bg-foreground):active {
-    box-shadow:
-      inset 3px 3px 7px hsl(213 28% 79%),
-      inset -3px -3px 7px hsl(0 0% 100% / 0.88);
-  }
-
-  [data-style="neumorphism"].dark .style-root button:not(.spatial-panel):not(.bg-foreground):active,
-  [data-style="neumorphism"].dark .style-root a.rounded-xl:not(.bg-foreground):active {
-    box-shadow:
-      inset 3px 3px 7px hsl(220 22% 7%),
-      inset -3px -3px 7px hsl(218 16% 20%);
-  }
-
-  [data-style="neumorphism"] .style-root input:not([type="range"]):not(.cmd-search-input),
-  [data-style="neumorphism"] .style-root textarea {
-    border-radius: 1rem;
-    background-color: hsl(var(--background));
-    border-color: hsl(var(--foreground) / 0.14);
-    box-shadow:
-      inset 4px 4px 9px hsl(213 28% 79%),
-      inset -4px -4px 9px hsl(0 0% 100% / 0.9);
-  }
-
-  [data-style="neumorphism"].dark .style-root input:not([type="range"]):not(.cmd-search-input),
-  [data-style="neumorphism"].dark .style-root textarea {
-    background-color: hsl(var(--background));
-    border-color: hsl(var(--foreground) / 0.16);
-    box-shadow:
-      inset 4px 4px 9px hsl(220 22% 7%),
-      inset -4px -4px 9px hsl(218 16% 20%);
+  [data-style="cinematic"] .cinematic-footer-list .cinematic-footer-link:hover {
+    opacity: 1;
+    color: hsl(var(--accent));
+    transform: translateX(6px);
   }
 
   /* =========================================================================
-     STYLE 4: BENTO GRID
-     Modular crisp solid tiles + real asymmetric 3-column Bento mosaic on lg+
+     STYLE 4: KINETIC STUDIO (CALUMCC INSPIRED)
+     Warm Cream <-> Charcoal rhythm, vermilion pills & sticky stacking cards
      ========================================================================= */
-  [data-style="bento"] .spatial-panel {
+  [data-style="kinetic"] header {
+    background-color: hsl(var(--background) / 0.92);
+    border-bottom: 1px solid hsl(var(--foreground) / 0.09);
+  }
+
+  [data-style="kinetic"] .kinetic-vertical-rail {
+    display: block;
+  }
+
+  [data-style="kinetic"] .header-scroll-bar {
+    opacity: 0;
+  }
+
+  [data-style="kinetic"] .spatial-panel {
     border-radius: var(--panel-radius);
     background-color: hsl(var(--card));
-    border: 1px solid hsl(var(--border));
-    box-shadow:
-      0 2px 10px -2px hsl(220 25% 15% / 0.06),
-      0 1px 2px 0 hsl(220 25% 15% / 0.04);
+    border: 1px solid hsl(var(--foreground) / 0.1);
+    box-shadow: 0 10px 30px -18px hsl(0 0% 0% / 0.14);
   }
 
-  [data-style="bento"] .spatial-panel:hover {
-    border-color: hsl(var(--foreground) / 0.24);
+  [data-style="kinetic"] .spatial-panel:hover {
+    border-color: hsl(var(--foreground) / 0.22);
     background-color: hsl(var(--card));
-    transform: translateY(-2px);
-    box-shadow:
-      0 12px 26px -10px hsl(220 25% 15% / 0.12),
-      0 2px 6px 0 hsl(220 25% 15% / 0.05);
   }
 
-  [data-style="bento"].dark .spatial-panel {
-    background-color: hsl(var(--card));
-    border: 1px solid hsl(var(--border));
-    box-shadow:
-      0 6px 24px -8px hsl(0 0% 0% / 0.55),
-      inset 0 1px 0 0 hsl(0 0% 100% / 0.06);
+  [data-style="kinetic"].dark .spatial-panel {
+    box-shadow: 0 14px 36px -16px hsl(0 0% 0% / 0.55);
   }
 
-  [data-style="bento"].dark .spatial-panel:hover {
-    border-color: hsl(var(--foreground) / 0.26);
-    background-color: hsl(220 22% 13%);
+  [data-style="kinetic"] .spatial-panel::before {
+    display: none;
+  }
+
+  [data-style="kinetic"] .style-root button:not(.spatial-panel):not([data-card-btn="true"]),
+  [data-style="kinetic"] .style-root a.rounded-xl {
+    border-radius: 9999px;
+  }
+
+  [data-style="kinetic"] .style-root .bg-foreground.text-background {
+    background-color: #cc2417;
+    color: #ffffff;
+    border-color: #cc2417;
+  }
+
+  [data-style="kinetic"] .style-root .bg-foreground.text-background:hover {
+    opacity: 1;
+    background-color: #b51f13;
+  }
+
+  /* Contrasting deep charcoal band for Projects & Skills in Light mode (CalumCC rhythm) */
+  [data-style="kinetic"]:not(.dark) .kinetic-dark-band {
+    --foreground: 35 45% 93%;
+    --muted-foreground: 33 14% 68%;
+    --card: 240 6% 14%;
+    --secondary: 240 6% 18%;
+    --border: 240 5% 24%;
+    background-color: #161618;
+    color: #f5efe6;
+    border-radius: 1.75rem;
+    padding-left: 1.125rem;
+    padding-right: 1.125rem;
+    border-top-color: transparent;
+    margin-top: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    [data-style="kinetic"]:not(.dark) .kinetic-dark-band {
+      padding-left: 1.75rem;
+      padding-right: 1.75rem;
+    }
   }
 
   @media (min-width: 1024px) {
-    [data-style="bento"] .projects-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.125rem;
+    [data-style="kinetic"]:not(.dark) .kinetic-dark-band {
+      padding-left: 2.25rem;
+      padding-right: 2.25rem;
+    }
+  }
+
+  /* Restore pure light surface ink inside white cards & modals mounted inside dark bands */
+  [data-style="kinetic"]:not(.dark) .kinetic-dark-band .spatial-panel,
+  [data-style="kinetic"]:not(.dark) .kinetic-dark-band [role="dialog"] {
+    --foreground: 0 0% 8%;
+    --muted-foreground: 34 11% 29%;
+    --border: 34 18% 80%;
+    --card: 0 0% 100%;
+    --secondary: 35 28% 87%;
+    background-color: #ffffff;
+    color: #141414;
+  }
+
+  /* Sticky Stacking Split Showcase Cards on Desktop (lg+); smooth normal stack on tablet/mobile */
+  @media (min-width: 1024px) {
+    [data-style="kinetic"] .projects-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
     }
 
-    [data-style="bento"] .projects-grid > article:nth-child(1),
-    [data-style="bento"] .projects-grid > article:nth-child(4) {
-      grid-column: span 2 / span 2;
+    [data-style="kinetic"] .projects-grid > article {
+      position: sticky;
+      top: 5.5rem;
+      padding: 2rem;
+      box-shadow: 0 22px 48px -20px hsl(0 0% 0% / 0.34);
     }
 
-    [data-style="bento"] .projects-grid > article:only-child {
-      grid-column: span 3 / span 3;
+    [data-style="kinetic"] .projects-grid > article:nth-child(2) {
+      top: 6.25rem;
+    }
+
+    [data-style="kinetic"] .projects-grid > article:nth-child(3) {
+      top: 7rem;
+    }
+
+    [data-style="kinetic"] .projects-grid > article:nth-child(4) {
+      top: 7.75rem;
+    }
+
+    [data-style="kinetic"] .projects-grid > article:nth-child(5) {
+      top: 8.5rem;
+    }
+
+    [data-style="kinetic"] .projects-grid > article:nth-child(6) {
+      top: 9.25rem;
+    }
+
+    [data-style="kinetic"] .projects-grid > article .project-card-body.has-media {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 1.75rem;
+      align-items: center;
+    }
+
+    [data-style="kinetic"] .projects-grid > article .project-card-body.has-media .project-card-media {
+      order: 2;
+      margin-bottom: 0;
+    }
+
+    [data-style="kinetic"] .projects-grid > article .project-card-body.has-media .project-card-copy {
+      order: 1;
     }
   }
 
@@ -639,7 +701,7 @@ html.lenis body {
     display: none;
   }
 
-  [data-style="nailong"] .style-root button:not(.spatial-panel),
+  [data-style="nailong"] .style-root button:not(.spatial-panel):not([data-card-btn="true"]),
   [data-style="nailong"] .style-root a.rounded-xl {
     border-radius: 9999px;
   }
@@ -672,6 +734,10 @@ html.lenis body {
     }
     .spatial-panel::before {
       display: none;
+    }
+    [data-style="kinetic"] .projects-grid > article {
+      position: relative !important;
+      top: auto !important;
     }
   }
 }

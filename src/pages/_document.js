@@ -21,7 +21,7 @@ export default function Document() {
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "(function(){try{var s=localStorage.getItem('portfolio-style');if(s==='minimalism'||s==='neobrutalism'||s==='neumorphism'||s==='bento'||s==='editorial'||s==='nailong'){document.documentElement.setAttribute('data-style',s);}else{document.documentElement.setAttribute('data-style','minimalism');}}catch(e){}})();",
+              "(function(){try{var s=localStorage.getItem('portfolio-style');if(s==='minimalism'||s==='neobrutalism'||s==='cinematic'||s==='kinetic'||s==='editorial'||s==='nailong'){document.documentElement.setAttribute('data-style',s);}else{document.documentElement.setAttribute('data-style','minimalism');}}catch(e){}})();",
           }}
         />
         <Main />

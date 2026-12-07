@@ -1,6 +1,8 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { m } from "framer-motion";
+import { Plus } from "lucide-react";
 import { fadeUpVariant, staggerContainer } from "@/lib/animations";
+import { getCurrentStyle } from "@/lib/stylesConfig";
 
 const serviceScopes = [
   {
@@ -53,6 +55,18 @@ const workflowSteps = [
 ];
 
 export default function Services() {
+  const [activeStyle, setActiveStyle] = useState("minimalism");
+  const [openStep, setOpenStep] = useState("01");
+
+  useEffect(() => {
+    setActiveStyle(getCurrentStyle());
+    const onStyleChange = (e) => {
+      if (e.detail?.style) setActiveStyle(e.detail.style);
+    };
+    window.addEventListener("portfolio:style-change", onStyleChange);
+    return () => window.removeEventListener("portfolio:style-change", onStyleChange);
+  }, []);
+
   const handleSelectService = (prompt) => {
     window.dispatchEvent(
       new CustomEvent("portfolio:prefill-contact", { detail: { message: prompt } })
@@ -129,33 +143,88 @@ export default function Services() {
         </div>
 
         <m.div variants={fadeUpVariant}>
-          <div className="flex items-baseline justify-between gap-2 mb-6">
-            <h3 className="text-base sm:text-lg font-semibold tracking-tight text-foreground">
-              Alur Pengerjaan Proyek
-            </h3>
-            <span className="text-xs tabular-nums text-muted-foreground">
-              {workflowSteps.length} tahap utama
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-6">
-            {workflowSteps.map((item) => (
-              <div
-                key={item.step}
-                className="pt-4 border-t border-foreground/[0.08] flex flex-col gap-1.5"
-              >
-                <span className="text-xs font-medium tabular-nums text-muted-foreground">
-                  {item.step}
-                </span>
-                <h4 className="text-sm font-semibold text-foreground tracking-tight">
-                  {item.title}
-                </h4>
-                <p className="text-xs text-muted-foreground leading-relaxed">
-                  {item.detail}
+          {activeStyle === "cinematic" ? (
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 items-start">
+              <div className="md:col-span-4 md:sticky md:top-24">
+                <p className="text-xs font-medium cinematic-accent-text mb-2">
+                  Alur Pengerjaan
+                </p>
+                <h3 className="text-2xl sm:text-3xl font-medium tracking-tight text-foreground leading-tight">
+                  Tahap Kerja &amp; Kolaborasi
+                </h3>
+                <p className="text-xs sm:text-sm text-muted-foreground mt-2 leading-relaxed">
+                  {workflowSteps.length} langkah terstruktur dari diskusi awal hingga peluncuran produksi.
                 </p>
               </div>
-            ))}
-          </div>
+
+              <div className="md:col-span-8 divide-y divide-foreground/[0.12] border-t border-b border-foreground/[0.12]">
+                {workflowSteps.map((item) => {
+                  const isOpen = openStep === item.step;
+                  return (
+                    <div key={item.step}>
+                      <button
+                        type="button"
+                        data-card-btn="true"
+                        aria-expanded={isOpen}
+                        onClick={() => setOpenStep(isOpen ? "" : item.step)}
+                        className="w-full min-h-[56px] py-4 flex items-center justify-between gap-4 text-left text-foreground hover:opacity-85 transition-opacity"
+                      >
+                        <span className="flex items-baseline gap-3 min-w-0">
+                          <span className="text-xs font-medium tabular-nums cinematic-accent-text shrink-0">
+                            {item.step}
+                          </span>
+                          <span className="text-sm sm:text-base font-medium tracking-tight">
+                            {item.title}
+                          </span>
+                        </span>
+                        <Plus
+                          className={`w-4 h-4 shrink-0 text-muted-foreground transition-transform duration-200 ${
+                            isOpen ? "rotate-45 cinematic-accent-text" : ""
+                          }`}
+                          aria-hidden="true"
+                        />
+                      </button>
+                      {isOpen && (
+                        <p className="pb-5 pl-7 pr-6 text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                          {item.detail}
+                        </p>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          ) : (
+            <>
+              <div className="flex items-baseline justify-between gap-2 mb-6">
+                <h3 className="text-base sm:text-lg font-semibold tracking-tight text-foreground">
+                  Alur Pengerjaan Proyek
+                </h3>
+                <span className="text-xs tabular-nums text-muted-foreground">
+                  {workflowSteps.length} tahap utama
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-6">
+                {workflowSteps.map((item) => (
+                  <div
+                    key={item.step}
+                    className="pt-4 border-t border-foreground/[0.08] flex flex-col gap-1.5"
+                  >
+                    <span className="text-xs font-medium tabular-nums text-muted-foreground">
+                      {item.step}
+                    </span>
+                    <h4 className="text-sm font-semibold text-foreground tracking-tight">
+                      {item.title}
+                    </h4>
+                    <p className="text-xs text-muted-foreground leading-relaxed">
+                      {item.detail}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
         </m.div>
       </m.div>
     </section>
