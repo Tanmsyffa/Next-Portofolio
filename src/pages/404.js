@@ -6,9 +6,12 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { personalInfo } from "../data/portfolioData";
 import { navigateToSection } from "../lib/sectionNav";
+import { usePortfolioStyle } from "../lib/usePortfolioStyle";
+import { CinematicRevealText, KineticMaskHeading } from "../components/StyleMotionText";
 
 export default function Custom404() {
   const router = useRouter();
+  const activeStyle = usePortfolioStyle();
   return (
     <>
       <Head>
@@ -28,9 +31,26 @@ export default function Custom404() {
               <p className="text-xs font-medium tabular-nums text-muted-foreground mb-2">
                 Error 404
               </p>
-              <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground mb-3">
-                Halaman tidak ditemukan
-              </h1>
+              {activeStyle === "cinematic" ? (
+                <CinematicRevealText
+                  key="cinematic-404-h1"
+                  as="h1"
+                  immediate
+                  text="Halaman tidak ditemukan"
+                  className="text-2xl sm:text-3xl font-medium tracking-tight text-foreground mb-3"
+                />
+              ) : activeStyle === "kinetic" ? (
+                <KineticMaskHeading
+                  key="kinetic-404-h1"
+                  as="h1"
+                  text="Halaman tidak ditemukan"
+                  className="text-2xl sm:text-3xl tracking-tight text-foreground mb-3"
+                />
+              ) : (
+                <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground mb-3">
+                  Halaman tidak ditemukan
+                </h1>
+              )}
               <p className="text-sm text-muted-foreground leading-relaxed mb-7">
                 Tautan yang kamu buka tidak tersedia atau sudah dipindahkan. Kembali ke beranda untuk melihat profil dan daftar proyek.
               </p>

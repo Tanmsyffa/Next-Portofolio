@@ -8,6 +8,8 @@ import { personalInfo, projects } from "../../data/portfolioData";
 import { technicalNotes } from "../../data/notesData";
 import { handleSpatialPointerMove } from "../../lib/animations";
 import { copyToClipboard } from "../../lib/clipboard";
+import { usePortfolioStyle } from "../../lib/usePortfolioStyle";
+import { CinematicRevealText, KineticMaskHeading } from "../../components/StyleMotionText";
 
 export async function getStaticPaths() {
   return {
@@ -39,6 +41,7 @@ export async function getStaticProps({ params }) {
 
 export default function TechnicalNotePage({ note, relatedProject, prevNote, nextNote }) {
   const [copiedLink, setCopiedLink] = useState(false);
+  const activeStyle = usePortfolioStyle();
 
   const isEssay = note.format === "essay";
   const pageUrl = `${personalInfo.siteUrl}/tulisan/${note.slug}`;
@@ -160,20 +163,37 @@ export default function TechnicalNotePage({ note, relatedProject, prevNote, next
                 <span>{note.readTime}</span>
               </div>
 
-              <h1
-                className={
-                  isEssay
-                    ? "text-3xl sm:text-[2.5rem] font-medium tracking-tight text-foreground leading-[1.18] mb-4"
-                    : "text-2xl sm:text-3xl font-semibold tracking-tight text-foreground leading-snug mb-4"
-                }
-                style={
-                  isEssay
-                    ? { fontFamily: "var(--font-newsreader), Georgia, serif" }
-                    : undefined
-                }
-              >
-                {note.title}
-              </h1>
+              {!isEssay && activeStyle === "cinematic" ? (
+                <CinematicRevealText
+                  key={`cinematic-note-${note.slug}`}
+                  as="h1"
+                  immediate
+                  text={note.title}
+                  className="text-2xl sm:text-3xl font-medium tracking-tight text-foreground leading-snug mb-4"
+                />
+              ) : !isEssay && activeStyle === "kinetic" ? (
+                <KineticMaskHeading
+                  key={`kinetic-note-${note.slug}`}
+                  as="h1"
+                  text={note.title}
+                  className="text-2xl sm:text-3xl tracking-tight text-foreground leading-snug mb-4"
+                />
+              ) : (
+                <h1
+                  className={
+                    isEssay
+                      ? "text-3xl sm:text-[2.5rem] font-medium tracking-tight text-foreground leading-[1.18] mb-4"
+                      : "text-2xl sm:text-3xl font-semibold tracking-tight text-foreground leading-snug mb-4"
+                  }
+                  style={
+                    isEssay
+                      ? { fontFamily: "var(--font-newsreader), Georgia, serif" }
+                      : undefined
+                  }
+                >
+                  {note.title}
+                </h1>
+              )}
 
               <p
                 className={

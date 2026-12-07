@@ -18,6 +18,7 @@ import { fadeUpVariant, staggerContainer, handleSpatialPointerMove } from "@/lib
 import { trapFocusKeyDown } from "@/lib/focusTrap";
 import { usePortfolioStyle } from "@/lib/usePortfolioStyle";
 import { CinematicRevealText, KineticMaskHeading } from "@/components/StyleMotionText";
+import ScrollMediaFrame from "@/components/ScrollMediaFrame";
 
 const ITEMS_PER_PAGE = 6;
 
@@ -404,13 +405,19 @@ export default function Projects() {
 
                     <div className="lg:col-span-6 relative min-h-[220px] sm:min-h-[280px] lg:min-h-full bg-[#101013] overflow-hidden">
                       {project.screenshots && project.screenshots.length > 0 ? (
-                        <Image
-                          src={project.screenshots[0]}
-                          alt={`Tangkapan layar ${project.title}`}
-                          fill
-                          className="object-cover object-top group-hover:scale-[1.04] transition-transform duration-700"
-                          sizes="(max-width: 1024px) 100vw, 560px"
-                        />
+                        <ScrollMediaFrame
+                          activeStyle={activeStyle}
+                          intensity={1.15}
+                          className="relative w-full h-full min-h-[220px] sm:min-h-[280px]"
+                        >
+                          <Image
+                            src={project.screenshots[0]}
+                            alt={`Tangkapan layar ${project.title}`}
+                            fill
+                            className="object-cover object-top group-hover:scale-[1.04] transition-transform duration-700"
+                            sizes="(max-width: 1024px) 100vw, 560px"
+                          />
+                        </ScrollMediaFrame>
                       ) : (
                         <div className="w-full h-full min-h-[220px] sm:min-h-[280px] p-7 sm:p-10 flex flex-col justify-between bg-[#121216] text-[#f5efe6]">
                           <div className="flex items-center justify-between text-xs text-[#b8afa4]">
@@ -457,7 +464,11 @@ export default function Projects() {
                     }`}
                   >
                     {project.screenshots && project.screenshots.length > 0 && (
-                      <div className="project-card-media relative w-full aspect-[16/10] rounded-xl overflow-hidden border border-foreground/[0.08] bg-secondary mb-4">
+                      <ScrollMediaFrame
+                        activeStyle={activeStyle}
+                        intensity={0.85}
+                        className="project-card-media relative w-full aspect-[16/10] rounded-xl border border-foreground/[0.08] bg-secondary mb-4"
+                      >
                         <Image
                           src={project.screenshots[0]}
                           alt={`Tangkapan layar ${project.title}`}
@@ -465,7 +476,7 @@ export default function Projects() {
                           className="object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
                           sizes="(max-width: 768px) 100vw, 480px"
                         />
-                      </div>
+                      </ScrollMediaFrame>
                     )}
 
                     <div className="project-card-copy">

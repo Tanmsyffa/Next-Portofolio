@@ -44,8 +44,7 @@ export default function ThreeBackground() {
   const containerRef = useRef(null);
   const terrainMaterialRef = useRef(null);
   const lineMaterialRef = useRef(null);
-  const cinematicBodyMatRef = useRef(null);
-  const cinematicLedMatRef = useRef(null);
+  const cinematicAccentMatRef = useRef(null);
   const renderOnceRef = useRef(null);
   const userPausedRef = useRef(false);
   const modeRef = useRef("terrain");
@@ -196,54 +195,41 @@ export default function ThreeBackground() {
       });
       scene.add(brutalistGroup);
 
-      // 3. Cinematic 3D (Ori Koji inspired): scroll-driven sculptural hardware prism + glowing cyan LEDs
+      // 3. Cinematic 3D: precision architectural wireframe gyroscope + geodesic core (zero solid text obstruction)
       const cinematicGroup = new THREE.Group();
-      const cinKeyLight = new THREE.DirectionalLight(0xffffff, 2.4);
-      cinKeyLight.position.set(14, 20, 24);
-      const cinRimLight = new THREE.DirectionalLight(0x38c7f4, 2.2);
-      cinRimLight.position.set(-18, 8, -8);
-      const cinUnderLight = new THREE.DirectionalLight(0x38c7f4, 1.1);
-      cinUnderLight.position.set(0, -14, 12);
-      const cinAmbient = new THREE.HemisphereLight(0xe0f2fe, 0x18181b, 0.9);
-      cinematicGroup.add(cinKeyLight, cinRimLight, cinUnderLight, cinAmbient);
-
       const cinRig = new THREE.Group();
-      const cinBodyGeo = new THREE.CapsuleGeometry(1.9, 12.5, isMobile ? 10 : 18, isMobile ? 18 : 32);
-      const cinBodyMat = new THREE.MeshStandardMaterial({
-        color: initialDark ? 0x2b3342 : 0xd5dfe9,
-        roughness: 0.22,
-        metalness: 0.72,
-        transparent: true,
-        opacity: 0.9,
-      });
-      cinematicBodyMatRef.current = cinBodyMat;
-      const cinBodyMesh = new THREE.Mesh(cinBodyGeo, cinBodyMat);
-      cinRig.add(cinBodyMesh);
 
-      const cinLedGeo = new THREE.BoxGeometry(0.48, 0.85, 0.22);
-      const cinLedMat = new THREE.MeshStandardMaterial({
+      const cinCoreGeo = new THREE.IcosahedronGeometry(5.6, isMobile ? 1 : 2);
+      const cinCoreWire = new THREE.WireframeGeometry(cinCoreGeo);
+      const cinAccentMat = new THREE.LineBasicMaterial({
         color: initialDark ? 0x38c7f4 : 0x0369a1,
-        emissive: new THREE.Color(initialDark ? 0x38c7f4 : 0x0369a1),
-        emissiveIntensity: initialDark ? 2.2 : 0.95,
-        roughness: 0.15,
+        transparent: true,
+        opacity: initialDark ? 0.24 : 0.14,
       });
-      cinematicLedMatRef.current = cinLedMat;
-      const ledOffsets = [-2.5, -0.85, 0.85, 2.5];
-      ledOffsets.forEach((ly) => {
-        const led = new THREE.Mesh(cinLedGeo, cinLedMat);
-        led.position.set(0, ly, 1.9);
-        cinRig.add(led);
-      });
+      cinematicAccentMatRef.current = cinAccentMat;
+      const cinCoreMesh = new THREE.LineSegments(cinCoreWire, cinAccentMat);
+      cinRig.add(cinCoreMesh);
 
-      const cinHaloGeo = new THREE.TorusGeometry(10.5, 0.05, 8, isMobile ? 56 : 96);
-      const cinHaloWire = new THREE.WireframeGeometry(cinHaloGeo);
-      const cinHaloMesh = new THREE.LineSegments(cinHaloWire, sharedLineMaterial);
-      cinHaloMesh.rotation.set(0.7, 0.35, 0.15);
-      cinRig.add(cinHaloMesh);
+      const cinRingOuterGeo = new THREE.TorusGeometry(10.8, 0.03, 6, isMobile ? 64 : 112);
+      const cinRingOuterWire = new THREE.WireframeGeometry(cinRingOuterGeo);
+      const cinRingOuter = new THREE.LineSegments(cinRingOuterWire, sharedLineMaterial);
+      cinRingOuter.rotation.set(0.75, 0.28, 0.12);
+      cinRig.add(cinRingOuter);
 
-      cinRig.scale.setScalar(isMobile ? 0.78 : 1.05);
-      cinRig.position.set(0, 3, -7);
-      cinRig.rotation.z = Math.PI * 0.5;
+      const cinRingMidGeo = new THREE.TorusGeometry(8.2, 0.025, 6, isMobile ? 56 : 96);
+      const cinRingMidWire = new THREE.WireframeGeometry(cinRingMidGeo);
+      const cinRingMid = new THREE.LineSegments(cinRingMidWire, cinAccentMat);
+      cinRingMid.rotation.set(-0.55, 0.72, 0.2);
+      cinRig.add(cinRingMid);
+
+      const cinRingInnerGeo = new THREE.TorusGeometry(13.8, 0.02, 6, isMobile ? 64 : 112);
+      const cinRingInnerWire = new THREE.WireframeGeometry(cinRingInnerGeo);
+      const cinRingInner = new THREE.LineSegments(cinRingInnerWire, sharedLineMaterial);
+      cinRingInner.rotation.set(1.2, -0.35, 0.4);
+      cinRig.add(cinRingInner);
+
+      cinRig.scale.setScalar(isMobile ? 0.78 : 1.0);
+      cinRig.position.set(isMobile ? 0 : 7, 2.5, -10);
       cinematicGroup.add(cinRig);
       scene.add(cinematicGroup);
 
@@ -483,28 +469,22 @@ export default function ThreeBackground() {
             item.mesh.position.y = item.baseY + Math.sin(time * 0.6 + item.phase) * 0.9;
           }
         } else if (cinematicGroup.visible) {
-          // Exact 3-beat Ori Koji scroll-driven choreography synced to Hero & full page
+          // Smooth scroll-driven architectural gyroscope choreography (never blocks foreground text)
           const heroBeat = Math.min(1, scrollProgress * 3.1);
-          const targetY = 3.2 - scrollProgress * 2.2 + (isMobile ? 0 : -mouseY * 0.45);
-          const targetZ = 22.5 - Math.sin(heroBeat * Math.PI) * 3.8 + scrollProgress * 3;
+          const targetY = 3 - scrollProgress * 2 + (isMobile ? 0 : -mouseY * 0.4);
+          const targetZ = 28 - Math.sin(heroBeat * Math.PI) * 3.2 + scrollProgress * 4;
           camera.position.y += (targetY - camera.position.y) * 0.06;
           camera.position.z += (targetZ - camera.position.z) * 0.06;
 
-          // Beat 1: horizontal center -> Beat 2: upright on left -> Beat 3: dramatic diagonal -> orbital glide
-          const targetPosX = isMobile ? 0 : -Math.sin(heroBeat * Math.PI) * 6.8;
-          const targetRotZ =
-            heroBeat < 0.55
-              ? Math.PI * 0.5 * (1 - heroBeat / 0.55)
-              : -0.58 * Math.min(1, (heroBeat - 0.55) / 0.45);
-          const targetRotY = scrollProgress * Math.PI * 1.65 + Math.sin(time * 0.38 * speedFactor) * 0.22;
-          const targetRotX = 0.08 + Math.sin(heroBeat * Math.PI * 1.5) * 0.22;
+          const targetPosX = isMobile ? 0 : 7 - heroBeat * 14;
+          cinRig.position.x += (targetPosX - cinRig.position.x) * 0.06;
+          cinRig.position.y = 2.5 + Math.sin(time * 0.45 * speedFactor) * 0.45;
 
-          cinRig.position.x += (targetPosX - cinRig.position.x) * 0.07;
-          cinRig.rotation.z += (targetRotZ - cinRig.rotation.z) * 0.08;
-          cinRig.rotation.y += (targetRotY - cinRig.rotation.y) * 0.07;
-          cinRig.rotation.x += (targetRotX - cinRig.rotation.x) * 0.07;
-          cinRig.position.y = 3 + Math.sin(time * 0.6 * speedFactor) * 0.42;
-          cinHaloMesh.rotation.z = time * 0.08 * speedFactor + scrollProgress * 1.4;
+          cinCoreMesh.rotation.y = time * 0.14 * speedFactor + scrollProgress * 2.2;
+          cinCoreMesh.rotation.x = time * 0.08 * speedFactor + scrollProgress * 1.1;
+          cinRingOuter.rotation.z = time * 0.09 * speedFactor + scrollProgress * 1.6;
+          cinRingMid.rotation.y = -time * 0.11 * speedFactor - scrollProgress * 1.4;
+          cinRingInner.rotation.x = 1.2 + time * 0.06 * speedFactor + scrollProgress * 0.9;
         } else if (kineticGroup.visible) {
           const targetY = 4 - scrollProgress * 4 + (isMobile ? 0 : -mouseY * 0.4);
           const targetZ = 31 - scrollProgress * 3;
@@ -720,12 +700,15 @@ export default function ThreeBackground() {
         brutalCubeEdges.dispose();
         brutalOctGeo.dispose();
         brutalOctEdges.dispose();
-        cinBodyGeo.dispose();
-        cinBodyMat.dispose();
-        cinLedGeo.dispose();
-        cinLedMat.dispose();
-        cinHaloGeo.dispose();
-        cinHaloWire.dispose();
+        cinCoreGeo.dispose();
+        cinCoreWire.dispose();
+        cinRingOuterGeo.dispose();
+        cinRingOuterWire.dispose();
+        cinRingMidGeo.dispose();
+        cinRingMidWire.dispose();
+        cinRingInnerGeo.dispose();
+        cinRingInnerWire.dispose();
+        cinAccentMat.dispose();
         kinFrameGeo.dispose();
         kinFrameEdges.dispose();
         kinArcGeo.dispose();
@@ -744,8 +727,7 @@ export default function ThreeBackground() {
         sharedLineMaterial.dispose();
         terrainMaterialRef.current = null;
         lineMaterialRef.current = null;
-        cinematicBodyMatRef.current = null;
-        cinematicLedMatRef.current = null;
+        cinematicAccentMatRef.current = null;
         renderOnceRef.current = null;
         if (container.contains(renderer.domElement)) {
           container.removeChild(renderer.domElement);
@@ -793,14 +775,9 @@ export default function ThreeBackground() {
       lineMaterialRef.current.color.setHex(hex);
       lineMaterialRef.current.opacity = opacity;
     }
-    if (cinematicBodyMatRef.current) {
-      cinematicBodyMatRef.current.color.setHex(isDark ? 0x2b3342 : 0xd5dfe9);
-    }
-    if (cinematicLedMatRef.current) {
-      const ledHex = isDark ? 0x38c7f4 : 0x0369a1;
-      cinematicLedMatRef.current.color.setHex(ledHex);
-      cinematicLedMatRef.current.emissive.setHex(ledHex);
-      cinematicLedMatRef.current.emissiveIntensity = isDark ? 2.2 : 0.95;
+    if (cinematicAccentMatRef.current) {
+      cinematicAccentMatRef.current.color.setHex(isDark ? 0x38c7f4 : 0x0369a1);
+      cinematicAccentMatRef.current.opacity = isDark ? 0.24 : 0.14;
     }
     renderOnceRef.current?.();
   }, [resolvedTheme]);

@@ -70,30 +70,31 @@ export default function Footer() {
   };
 
   return (
-    <footer className="pt-12 pb-8 sm:pt-16 border-t border-foreground/[0.07] bg-background/85 relative">
+    <footer
+      className={`pt-12 pb-8 sm:pt-16 border-t border-foreground/[0.07] relative ${
+        activeStyle === "cinematic" ? "bg-background" : "bg-background/85"
+      }`}
+    >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {activeStyle === "cinematic" ? (
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10 items-start mb-10 sm:mb-14">
-            <div className="md:col-span-5 flex flex-col items-start gap-5">
-              <div
-                aria-hidden="true"
-                className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border-2 border-foreground/20 bg-card flex items-center justify-center text-foreground font-semibold text-2xl sm:text-3xl tracking-tighter"
-              >
-                SM
-              </div>
-              <div>
-                <p className="text-sm font-medium text-foreground">{personalInfo.name}</p>
-                <p className="text-xs text-muted-foreground mt-1 max-w-xs leading-relaxed">
-                  {personalInfo.role} · {personalInfo.location}
-                </p>
-              </div>
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-12 items-start mb-10 sm:mb-14">
+            <div className="md:col-span-5 flex flex-col items-start gap-4">
+              <p className="text-xs font-medium uppercase tracking-widest cinematic-accent-text">
+                Kolaborasi &amp; Proyek
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-medium tracking-tight text-foreground leading-snug">
+                Tertarik bekerja sama?
+              </h2>
+              <p className="text-xs sm:text-sm text-muted-foreground max-w-xs leading-relaxed">
+                Terbuka untuk pengembangan aplikasi web, sistem informasi, maupun Android.
+              </p>
               <Link
                 href="/"
                 onClick={(e) => {
                   e.preventDefault();
                   navigateToSection(router, "kontak");
                 }}
-                className="min-h-[44px] inline-flex items-center justify-center px-6 rounded-full bg-foreground text-background font-medium text-xs sm:text-sm hover:opacity-90 active:scale-[0.98] transition-all"
+                className="min-h-[44px] mt-1 inline-flex items-center justify-center px-6 rounded-full bg-foreground text-background font-medium text-xs sm:text-sm hover:opacity-90 active:scale-[0.98] transition-all"
               >
                 Mulai Percakapan
               </Link>
@@ -101,7 +102,7 @@ export default function Footer() {
 
             <nav
               aria-label="Navigasi footer monumental"
-              className="md:col-span-7 cinematic-footer-list flex flex-col items-start"
+              className="md:col-span-7 cinematic-footer-list grid grid-cols-2 gap-x-8 gap-y-1"
             >
               {FOOTER_NAV.map((item) => (
                 <Link
@@ -115,7 +116,7 @@ export default function Footer() {
                         }
                       : undefined
                   }
-                  className="cinematic-footer-link min-h-[44px] inline-flex items-center text-2xl sm:text-4xl font-medium tracking-tight text-foreground/85 transition-all duration-200 leading-tight py-1"
+                  className="cinematic-footer-link min-h-[44px] inline-flex items-center text-xl sm:text-3xl font-medium tracking-tight text-foreground transition-all duration-200 leading-tight py-1"
                 >
                   {item.label}
                 </Link>

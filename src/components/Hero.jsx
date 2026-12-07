@@ -8,6 +8,7 @@ import { fadeUpVariant, staggerContainer } from "@/lib/animations";
 import { scrollToSection } from "@/lib/sectionNav";
 import { usePortfolioStyle } from "@/lib/usePortfolioStyle";
 import { CinematicRevealText, KineticTypewriterText } from "@/components/StyleMotionText";
+import ScrollMediaFrame from "@/components/ScrollMediaFrame";
 
 const HERO_HEADLINE =
   "Membangun aplikasi web full-stack dan Android yang rapi untuk penggunaan nyata.";
@@ -19,16 +20,22 @@ function CinematicHeroScrollytelling({ githubSocial, linkedinSocial }) {
     offset: ["start start", "end end"],
   });
 
-  // 3 smooth Ori Koji narrative beats synced with the 3D prism rotation
+  // 3 smooth Ori Koji narrative beats synced with both text AND media
   const beat1Opacity = useTransform(scrollYProgress, [0, 0.28, 0.42], [1, 1, 0]);
   const beat1Y = useTransform(scrollYProgress, [0, 0.42], [0, -48]);
+  const beat1PortraitY = useTransform(scrollYProgress, [0, 0.42], [0, -76]);
+  const beat1ImageScale = useTransform(scrollYProgress, [0, 0.42], [1, 1.14]);
   const beat1PointerEvents = useTransform(scrollYProgress, (v) => (v > 0.36 ? "none" : "auto"));
 
-  const beat2Opacity = useTransform(scrollYProgress, [0.28, 0.44, 0.66, 0.78], [0, 1, 1, 0]);
-  const beat2Y = useTransform(scrollYProgress, [0.28, 0.46, 0.78], [44, 0, -36]);
+  const beat2Opacity = useTransform(scrollYProgress, [0.28, 0.44, 0.68, 0.8], [0, 1, 1, 0]);
+  const beat2Y = useTransform(scrollYProgress, [0.28, 0.46, 0.8], [44, 0, -36]);
+  const beat2MediaScale = useTransform(scrollYProgress, [0.28, 0.56, 0.8], [1.14, 1.03, 1.0]);
+  const beat2Slide2Opacity = useTransform(scrollYProgress, [0.46, 0.56], [0, 1]);
+  const beat2Slide3Opacity = useTransform(scrollYProgress, [0.58, 0.68], [0, 1]);
 
-  const beat3Opacity = useTransform(scrollYProgress, [0.68, 0.82, 1], [0, 1, 1]);
-  const beat3Y = useTransform(scrollYProgress, [0.68, 0.85], [40, 0]);
+  const beat3Opacity = useTransform(scrollYProgress, [0.7, 0.84, 1], [0, 1, 1]);
+  const beat3Y = useTransform(scrollYProgress, [0.7, 0.86], [40, 0]);
+  const beat3Scale = useTransform(scrollYProgress, [0.7, 0.9], [0.95, 1]);
 
   return (
     <section id="beranda" ref={stageRef} className="relative">
@@ -36,174 +43,417 @@ function CinematicHeroScrollytelling({ githubSocial, linkedinSocial }) {
       <div className="hidden lg:block min-h-[210vh] relative">
         <div className="sticky top-16 h-[calc(100dvh-4rem)] flex items-center">
           <div className="relative w-full h-full flex items-center">
-            {/* Beat 1: Full-stage Hero statement */}
+            {/* Beat 1: Balanced 2-column Hero statement + Portrait Card */}
             <m.div
               style={{ opacity: beat1Opacity, y: beat1Y, pointerEvents: beat1PointerEvents }}
-              className="absolute inset-0 flex flex-col justify-center max-w-2xl"
+              className="absolute inset-0 grid grid-cols-12 gap-10 items-center"
             >
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-muted-foreground mb-4">
-                <span className="font-medium cinematic-accent-text">{personalInfo.role}</span>
-                <span aria-hidden="true" className="text-foreground/25">/</span>
-                <span className="inline-flex items-center gap-1.5 font-medium">
-                  <span
-                    className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"
-                    aria-hidden="true"
-                  />
-                  <span>{personalInfo.status}</span>
-                </span>
-              </div>
+              <div className="col-span-7 flex flex-col justify-center">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-muted-foreground mb-4">
+                  <span className="font-medium cinematic-accent-text">{personalInfo.role}</span>
+                  <span aria-hidden="true" className="text-foreground/25">/</span>
+                  <span className="inline-flex items-center gap-1.5 font-medium">
+                    <span
+                      className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>{personalInfo.status}</span>
+                  </span>
+                </div>
 
-              <CinematicRevealText
-                as="h1"
-                immediate
-                text={HERO_HEADLINE}
-                className="text-[clamp(2.4rem,4.6vw,3.6rem)] font-medium tracking-[-0.03em] text-foreground leading-[1.06] mb-5"
-              />
+                <CinematicRevealText
+                  as="h1"
+                  immediate
+                  text={HERO_HEADLINE}
+                  className="text-[clamp(2.25rem,4.1vw,3.35rem)] font-medium tracking-[-0.03em] text-foreground leading-[1.08] mb-5"
+                />
 
-              <p className="text-base text-muted-foreground leading-relaxed max-w-xl mb-8">
-                Halo, saya <span className="font-medium text-foreground">{personalInfo.name}</span>.
-                Mahasiswa {education.degree.replace("S1 ", "")} di {education.institution} yang berfokus
-                pada pengembangan web full-stack dan aplikasi mobile Android.
-              </p>
+                <p className="text-base text-muted-foreground leading-relaxed max-w-xl mb-8">
+                  Halo, saya <span className="font-medium text-foreground">{personalInfo.name}</span>.
+                  Mahasiswa {education.degree.replace("S1 ", "")} di {education.institution} yang berfokus
+                  pada pengembangan web full-stack dan aplikasi mobile Android.
+                </p>
 
-              <div className="flex flex-wrap items-center gap-3 mb-8">
-                <Link
-                  href="/"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToSection("proyek");
-                  }}
-                  className="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 rounded-full bg-foreground text-background text-sm font-medium hover:opacity-90 active:scale-[0.98] transition-all"
-                >
-                  <span>Lihat Proyek</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </Link>
-                <Link
-                  href="/"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToSection("kontak");
-                  }}
-                  className="min-h-[44px] inline-flex items-center justify-center px-6 rounded-full border border-foreground/20 bg-card/70 text-foreground text-sm font-medium hover:border-foreground/45 transition-all"
-                >
-                  <span>Hubungi Saya</span>
-                </Link>
-                <Link
-                  href="/cv"
-                  className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 rounded-full border border-foreground/20 bg-card/70 text-muted-foreground hover:text-foreground text-sm font-medium transition-all"
-                >
-                  <FileText className="w-4 h-4" aria-hidden="true" />
-                  <span>Lihat CV</span>
-                </Link>
-              </div>
+                <div className="flex flex-wrap items-center gap-3 mb-8">
+                  <Link
+                    href="/"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      scrollToSection("proyek");
+                    }}
+                    className="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 rounded-full bg-foreground text-background text-sm font-medium hover:opacity-90 active:scale-[0.98] transition-all"
+                  >
+                    <span>Lihat Proyek</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </Link>
+                  <Link
+                    href="/"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      scrollToSection("kontak");
+                    }}
+                    className="min-h-[44px] inline-flex items-center justify-center px-6 rounded-full border border-foreground/20 bg-card/80 text-foreground text-sm font-medium hover:border-foreground/45 transition-all"
+                  >
+                    <span>Hubungi Saya</span>
+                  </Link>
+                  <Link
+                    href="/cv"
+                    className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 rounded-full border border-foreground/20 bg-card/80 text-muted-foreground hover:text-foreground text-sm font-medium transition-all"
+                  >
+                    <FileText className="w-4 h-4" aria-hidden="true" />
+                    <span>Lihat CV</span>
+                  </Link>
+                </div>
 
-              <div className="flex items-center gap-5 text-xs text-muted-foreground">
-                {githubSocial && (
-                  <a href={githubSocial.url} target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors inline-flex items-center gap-1.5">
-                    <Github className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>{githubSocial.name}</span>
+                <div className="flex items-center gap-5 text-xs text-muted-foreground">
+                  {githubSocial && (
+                    <a href={githubSocial.url} target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors inline-flex items-center gap-1.5">
+                      <Github className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>{githubSocial.name}</span>
+                    </a>
+                  )}
+                  {linkedinSocial && (
+                    <a href={linkedinSocial.url} target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors inline-flex items-center gap-1.5">
+                      <Linkedin className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>{linkedinSocial.name}</span>
+                    </a>
+                  )}
+                  <a href={`mailto:${personalInfo.contact.email}`} className="hover:text-foreground transition-colors inline-flex items-center gap-1.5">
+                    <Mail className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>{personalInfo.contact.email}</span>
                   </a>
-                )}
-                {linkedinSocial && (
-                  <a href={linkedinSocial.url} target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors inline-flex items-center gap-1.5">
-                    <Linkedin className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>{linkedinSocial.name}</span>
-                  </a>
-                )}
-                <a href={`mailto:${personalInfo.contact.email}`} className="hover:text-foreground transition-colors inline-flex items-center gap-1.5">
-                  <Mail className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>{personalInfo.contact.email}</span>
-                </a>
+                </div>
               </div>
+
+              <m.div style={{ y: beat1PortraitY }} className="col-span-5 flex justify-end will-change-transform">
+                <div className="spatial-panel w-full max-w-[300px] rounded-2xl p-3">
+                  <div className="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-secondary">
+                    <m.div
+                      style={{ scale: beat1ImageScale }}
+                      className="relative w-full h-full will-change-transform"
+                    >
+                      <Image
+                        src={personalInfo.profileImage}
+                        alt={personalInfo.name}
+                        fill
+                        className="object-cover object-center grayscale hover:grayscale-0 transition-[filter] duration-500"
+                        priority
+                        fetchPriority="high"
+                        sizes="300px"
+                      />
+                    </m.div>
+                  </div>
+                  <div className="pt-3.5 px-1">
+                    <p className="font-semibold text-sm text-foreground tracking-tight truncate">
+                      {personalInfo.name}
+                    </p>
+                    <p className="text-xs text-muted-foreground mb-2.5">{personalInfo.role}</p>
+                    <div className="flex items-center justify-between gap-2 pt-2.5 border-t border-foreground/[0.08] text-xs text-muted-foreground">
+                      <span className="inline-flex items-center gap-1">
+                        <MapPin className="w-3 h-3 shrink-0" aria-hidden="true" />
+                        <span>{personalInfo.contact.location}</span>
+                      </span>
+                      <span className="truncate">{education.shortInstitution}</span>
+                    </div>
+                  </div>
+                </div>
+              </m.div>
             </m.div>
 
-            {/* Beat 2: Right-aligned editorial spotlight while 3D prism pivots vertically on the left */}
+            {/* Beat 2: Scroll-synced Media Showcase left + Narrative & Pillars right */}
             <m.div
               style={{ opacity: beat2Opacity, y: beat2Y }}
-              className="absolute inset-0 flex items-center justify-end pointer-events-none"
+              className="absolute inset-0 grid grid-cols-12 gap-10 items-center pointer-events-none"
             >
-              <div className="w-full max-w-lg pl-8">
+              <div className="col-span-6">
+                <div className="spatial-panel rounded-2xl p-3">
+                  <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden bg-secondary">
+                    <m.div
+                      style={{ scale: beat2MediaScale }}
+                      className="relative w-full h-full will-change-transform"
+                    >
+                      <Image
+                        src="/images/projects/sebakul.jpg"
+                        alt="Pratinjau proyek SEBAKUL"
+                        fill
+                        className="object-cover object-top"
+                        sizes="520px"
+                      />
+                      <m.div
+                        style={{ opacity: beat2Slide2Opacity }}
+                        className="absolute inset-0"
+                      >
+                        <Image
+                          src="/images/projects/web-interior.jpg"
+                          alt="Pratinjau proyek Griyacipta Interior"
+                          fill
+                          className="object-cover object-top"
+                          sizes="520px"
+                        />
+                      </m.div>
+                      <m.div
+                        style={{ opacity: beat2Slide3Opacity }}
+                        className="absolute inset-0"
+                      >
+                        <Image
+                          src="/images/projects/senti-knn.jpg"
+                          alt="Pratinjau proyek SentiKNN"
+                          fill
+                          className="object-cover object-top"
+                          sizes="520px"
+                        />
+                      </m.div>
+                    </m.div>
+                  </div>
+                  <div className="flex items-center justify-between pt-3 px-1 text-xs text-muted-foreground">
+                    <span>Cuplikan Proyek Nyata</span>
+                    <span className="cinematic-accent-text font-medium tabular-nums">01 · 02 · 03</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="col-span-6 pl-2">
                 <p className="text-xs font-medium uppercase tracking-widest cinematic-accent-text mb-3">
                   Arsitektur &amp; Presisi
                 </p>
-                <p className="text-3xl xl:text-4xl font-medium tracking-[-0.025em] text-foreground leading-[1.15] mb-4">
+                <p className="text-3xl xl:text-4xl font-medium tracking-[-0.025em] text-foreground leading-[1.15] mb-5">
                   Dirancang ringan, terukur, dan siap dipakai di lingkungan produksi.
                 </p>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  {personalInfo.subBio}
-                </p>
+                <div className="space-y-2.5 border-t border-foreground/[0.1] pt-4">
+                  {[
+                    { num: "01", title: "Full-Stack Web", detail: "Next.js, React, Laravel & Node.js" },
+                    { num: "02", title: "Mobile Android", detail: "Flutter lintas platform & Java" },
+                    { num: "03", title: "Data & Integrasi AI", detail: "Supabase, MySQL, Whisper & Gemini" },
+                  ].map((pillar) => (
+                    <div key={pillar.num} className="flex items-baseline gap-3 text-xs sm:text-sm">
+                      <span className="tabular-nums font-medium cinematic-accent-text shrink-0">
+                        {pillar.num}
+                      </span>
+                      <span className="font-medium text-foreground shrink-0">{pillar.title}</span>
+                      <span className="text-muted-foreground truncate">{pillar.detail}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
             </m.div>
 
-            {/* Beat 3: Key real proof metrics spotlight before entering #tentang */}
+            {/* Beat 3: Clean 3-column hairline proof spotlight scaling smoothly on scroll */}
             <m.div
-              style={{ opacity: beat3Opacity, y: beat3Y }}
-              className="absolute inset-0 flex items-center justify-center pointer-events-none"
+              style={{ opacity: beat3Opacity, y: beat3Y, scale: beat3Scale }}
+              className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none will-change-transform"
             >
-              <div className="text-center max-w-2xl">
-                <p className="text-xs font-medium uppercase tracking-widest cinematic-accent-text mb-3">
-                  Rekam Jejak Nyata
-                </p>
-                <p className="text-5xl xl:text-6xl font-medium tracking-[-0.03em] text-foreground mb-5 tabular-nums">
-                  {projects.length} Proyek · {certifications.length} Sertifikat
-                </p>
-                <p className="text-sm text-muted-foreground">
-                  {education.degree} · {education.institution} ({education.period})
-                </p>
+              <p className="text-xs font-medium uppercase tracking-widest cinematic-accent-text mb-3">
+                Rekam Jejak Nyata
+              </p>
+              <p className="text-3xl xl:text-4xl font-medium tracking-[-0.03em] text-foreground mb-10 text-center max-w-2xl">
+                Portofolio terverifikasi dari proyek web, sistem informasi, hingga Android.
+              </p>
+              <div className="w-full max-w-3xl grid grid-cols-3 gap-6 border-t border-b border-foreground/[0.12] py-7">
+                <div className="text-center">
+                  <p className="text-4xl xl:text-5xl font-medium tracking-tight text-foreground tabular-nums mb-1">
+                    {projects.length}
+                  </p>
+                  <p className="text-xs text-muted-foreground">Proyek Nyata</p>
+                </div>
+                <div className="text-center border-x border-foreground/[0.12] px-4">
+                  <p className="text-4xl xl:text-5xl font-medium tracking-tight text-foreground tabular-nums mb-1">
+                    {certifications.length}
+                  </p>
+                  <p className="text-xs text-muted-foreground">Sertifikat Resmi</p>
+                </div>
+                <div className="text-center">
+                  <p className="text-4xl xl:text-5xl font-medium tracking-tight text-foreground tabular-nums mb-1">
+                    2023+
+                  </p>
+                  <p className="text-xs text-muted-foreground">{education.shortInstitution}</p>
+                </div>
               </div>
             </m.div>
           </div>
         </div>
       </div>
 
-      {/* Tablet & Mobile: clean non-sticky cinematic hero (zero scroll trap) */}
-      <div className="lg:hidden pt-6 pb-14 sm:pt-12 sm:pb-20">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-muted-foreground mb-3">
-          <span className="font-medium cinematic-accent-text">{personalInfo.role}</span>
-          <span aria-hidden="true" className="text-foreground/25">/</span>
-          <span>{personalInfo.status}</span>
+      {/* Tablet & Mobile: complete scroll-synced Cinematic story without sticky scroll traps */}
+      <div className="lg:hidden pt-6 pb-14 sm:pt-12 sm:pb-20 space-y-10">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center">
+          <div className="md:col-span-7 order-2 md:order-1">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-muted-foreground mb-3">
+              <span className="font-medium cinematic-accent-text">{personalInfo.role}</span>
+              <span aria-hidden="true" className="text-foreground/25">/</span>
+              <span>{personalInfo.status}</span>
+            </div>
+            <CinematicRevealText
+              as="h1"
+              immediate
+              text={HERO_HEADLINE}
+              className="text-[clamp(1.85rem,5.5vw,2.75rem)] font-medium tracking-[-0.03em] text-foreground leading-[1.1] mb-4"
+            />
+            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl mb-6">
+              Halo, saya <span className="font-medium text-foreground">{personalInfo.name}</span>.
+              Mahasiswa {education.degree.replace("S1 ", "")} di {education.institution} yang berfokus
+              pada pengembangan web full-stack dan aplikasi mobile Android.
+            </p>
+            <div className="flex flex-col sm:flex-row flex-wrap gap-2.5 mb-5">
+              <Link
+                href="/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection("proyek");
+                }}
+                className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 rounded-full bg-foreground text-background text-sm font-medium"
+              >
+                <span>Lihat Proyek</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection("kontak");
+                }}
+                className="min-h-[44px] inline-flex items-center justify-center px-5 rounded-full border border-foreground/20 bg-card/80 text-foreground text-sm font-medium"
+              >
+                <span>Hubungi Saya</span>
+              </Link>
+              <Link
+                href="/cv"
+                className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 rounded-full border border-foreground/20 bg-card/80 text-muted-foreground hover:text-foreground text-sm font-medium"
+              >
+                <FileText className="w-4 h-4" aria-hidden="true" />
+                <span>Lihat CV</span>
+              </Link>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-muted-foreground">
+              {githubSocial && (
+                <a href={githubSocial.url} target="_blank" rel="noopener noreferrer" className="min-h-[44px] inline-flex items-center gap-1.5 hover:text-foreground">
+                  <Github className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{githubSocial.name}</span>
+                </a>
+              )}
+              {linkedinSocial && (
+                <a href={linkedinSocial.url} target="_blank" rel="noopener noreferrer" className="min-h-[44px] inline-flex items-center gap-1.5 hover:text-foreground">
+                  <Linkedin className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{linkedinSocial.name}</span>
+                </a>
+              )}
+              <a href={`mailto:${personalInfo.contact.email}`} className="min-h-[44px] inline-flex items-center gap-1.5 hover:text-foreground">
+                <Mail className="w-3.5 h-3.5" aria-hidden="true" />
+                <span className="truncate">{personalInfo.contact.email}</span>
+              </a>
+            </div>
+          </div>
+
+          <div className="md:col-span-5 order-1 md:order-2">
+            <div className="spatial-panel rounded-2xl p-3 flex flex-row md:flex-col items-center md:items-stretch gap-3.5 md:gap-0">
+              <ScrollMediaFrame
+                activeStyle="cinematic"
+                intensity={0.75}
+                className="relative w-20 h-24 sm:w-24 sm:h-28 md:w-full md:h-auto md:aspect-[4/5] rounded-xl bg-secondary shrink-0"
+              >
+                <Image
+                  src={personalInfo.profileImage}
+                  alt={personalInfo.name}
+                  fill
+                  className="object-cover object-center"
+                  priority
+                  fetchPriority="high"
+                  sizes="(max-width: 768px) 96px, 280px"
+                />
+              </ScrollMediaFrame>
+              <div className="flex-1 min-w-0 md:pt-3.5 md:px-1">
+                <p className="font-semibold text-sm text-foreground tracking-tight truncate">
+                  {personalInfo.name}
+                </p>
+                <p className="text-xs text-muted-foreground mb-2">{personalInfo.role}</p>
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-foreground/[0.08] text-xs text-muted-foreground">
+                  <span className="inline-flex items-center gap-1">
+                    <MapPin className="w-3 h-3 shrink-0" aria-hidden="true" />
+                    <span>{personalInfo.contact.location}</span>
+                  </span>
+                  <span className="truncate">{education.shortInstitution}</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-        <CinematicRevealText
-          as="h1"
-          immediate
-          text={HERO_HEADLINE}
-          className="text-[clamp(1.85rem,6vw,2.75rem)] font-medium tracking-[-0.03em] text-foreground leading-[1.1] mb-4"
-        />
-        <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl mb-6">
-          Halo, saya <span className="font-medium text-foreground">{personalInfo.name}</span>.
-          Mahasiswa {education.degree.replace("S1 ", "")} di {education.institution}.
-        </p>
-        <div className="flex flex-col sm:flex-row flex-wrap gap-2.5">
-          <Link
-            href="/"
-            onClick={(e) => {
-              e.preventDefault();
-              scrollToSection("proyek");
-            }}
-            className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 rounded-full bg-foreground text-background text-sm font-medium"
-          >
-            <span>Lihat Proyek</span>
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </Link>
-          <Link
-            href="/"
-            onClick={(e) => {
-              e.preventDefault();
-              scrollToSection("kontak");
-            }}
-            className="min-h-[44px] inline-flex items-center justify-center px-5 rounded-full border border-foreground/20 bg-card/70 text-foreground text-sm font-medium"
-          >
-            <span>Hubungi Saya</span>
-          </Link>
+
+        {/* Mobile/Tablet Beat 2 + Beat 3: scroll-synced project media & proof metrics */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center pt-6 border-t border-foreground/[0.08]">
+          <div className="md:col-span-6 spatial-panel rounded-2xl p-3">
+            <ScrollMediaFrame
+              activeStyle="cinematic"
+              intensity={0.9}
+              className="relative w-full aspect-[16/10] rounded-xl bg-secondary"
+            >
+              <Image
+                src="/images/projects/sebakul.jpg"
+                alt="Pratinjau proyek SEBAKUL"
+                fill
+                className="object-cover object-top"
+                sizes="(max-width: 768px) 100vw, 480px"
+              />
+            </ScrollMediaFrame>
+          </div>
+          <div className="md:col-span-6 space-y-4">
+            <p className="text-xs font-medium uppercase tracking-widest cinematic-accent-text">
+              Arsitektur &amp; Presisi
+            </p>
+            <CinematicRevealText
+              as="p"
+              text="Dirancang ringan, terukur, dan siap dipakai di lingkungan produksi."
+              className="text-xl sm:text-2xl font-medium tracking-tight text-foreground leading-snug"
+            />
+            <div className="grid grid-cols-3 gap-3 pt-4 border-t border-foreground/[0.1] text-center">
+              <div>
+                <p className="text-2xl sm:text-3xl font-medium text-foreground tabular-nums">
+                  {projects.length}
+                </p>
+                <p className="text-[11px] text-muted-foreground">Proyek</p>
+              </div>
+              <div className="border-x border-foreground/[0.1] px-2">
+                <p className="text-2xl sm:text-3xl font-medium text-foreground tabular-nums">
+                  {certifications.length}
+                </p>
+                <p className="text-[11px] text-muted-foreground">Sertifikat</p>
+              </div>
+              <div>
+                <p className="text-2xl sm:text-3xl font-medium text-foreground tabular-nums">
+                  2023+
+                </p>
+                <p className="text-[11px] text-muted-foreground truncate">{education.shortInstitution}</p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
-export default function Hero() {
+function StandardHero({ activeStyle, githubSocial, linkedinSocial }) {
   const [enableTilt, setEnableTilt] = useState(false);
-  const activeStyle = usePortfolioStyle();
+  const [kineticMotion, setKineticMotion] = useState({ enabled: false, isMobile: false });
+  const heroSectionRef = useRef(null);
+
+  const { scrollYProgress: heroScrollProgress } = useScroll({
+    target: heroSectionRef,
+    offset: ["start start", "end start"],
+  });
+  const kineticCopyY = useTransform(
+    heroScrollProgress,
+    [0, 1],
+    [0, kineticMotion.isMobile ? -12 : -24]
+  );
+  const kineticMediaY = useTransform(
+    heroScrollProgress,
+    [0, 1],
+    [0, kineticMotion.isMobile ? -26 : -56]
+  );
+  const kineticMediaScale = useTransform(
+    heroScrollProgress,
+    [0, 1],
+    [1, kineticMotion.isMobile ? 1.08 : 1.13]
+  );
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -216,8 +466,21 @@ export default function Hero() {
 
   useEffect(() => {
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setEnableTilt(finePointer && !reducedMotion);
+    const mqReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updateScrollSync = () => {
+      setEnableTilt(finePointer && !mqReduced.matches);
+      setKineticMotion({
+        enabled: !mqReduced.matches,
+        isMobile: window.innerWidth < 768,
+      });
+    };
+    updateScrollSync();
+    mqReduced.addEventListener?.("change", updateScrollSync);
+    window.addEventListener("resize", updateScrollSync);
+    return () => {
+      mqReduced.removeEventListener?.("change", updateScrollSync);
+      window.removeEventListener("resize", updateScrollSync);
+    };
   }, []);
 
   const handleMouseMove = (e) => {
@@ -235,21 +498,12 @@ export default function Hero() {
     y.set(0);
   };
 
-  const githubSocial = personalInfo.socials.find((s) => s.id === "github");
-  const linkedinSocial = personalInfo.socials.find((s) => s.id === "linkedin");
-
-  if (activeStyle === "cinematic") {
-    return (
-      <CinematicHeroScrollytelling
-        githubSocial={githubSocial}
-        linkedinSocial={linkedinSocial}
-      />
-    );
-  }
+  const useKineticParallax = activeStyle === "kinetic" && kineticMotion.enabled;
 
   return (
     <section
       id="beranda"
+      ref={heroSectionRef}
       className={
         activeStyle === "kinetic"
           ? "pt-8 pb-16 sm:pt-14 sm:pb-24 lg:pt-20 lg:pb-28"
@@ -262,6 +516,7 @@ export default function Hero() {
           variants={staggerContainer(0.07, 0.04)}
           initial="hidden"
           animate="visible"
+          style={useKineticParallax ? { y: kineticCopyY } : undefined}
         >
           <m.div
             variants={fadeUpVariant}
@@ -417,7 +672,11 @@ export default function Hero() {
           style={enableTilt ? { perspective: 1000 } : undefined}
         >
           <m.div
-            className="spatial-panel relative w-full md:max-w-[300px] rounded-2xl p-3 flex flex-row md:flex-col items-center md:items-stretch gap-3.5 md:gap-0"
+            style={useKineticParallax ? { y: kineticMediaY } : undefined}
+            className="w-full md:max-w-[300px]"
+          >
+          <m.div
+            className="spatial-panel relative w-full rounded-2xl p-3 flex flex-row md:flex-col items-center md:items-stretch gap-3.5 md:gap-0"
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
             style={
@@ -434,19 +693,24 @@ export default function Hero() {
               className="relative w-20 h-24 sm:w-24 sm:h-28 md:w-full md:h-auto md:aspect-[4/5] rounded-xl overflow-hidden bg-secondary shrink-0"
               style={enableTilt ? { transform: "translateZ(20px)" } : undefined}
             >
-              <Image
-                src={personalInfo.profileImage}
-                alt={personalInfo.name}
-                fill
-                className={`object-cover object-center transition-[filter] duration-500 ${
-                  activeStyle === "kinetic" || activeStyle === "nailong"
-                    ? ""
-                    : "md:grayscale md:hover:grayscale-0"
-                }`}
-                priority
-                fetchPriority="high"
-                sizes="(max-width: 768px) 96px, 300px"
-              />
+              <m.div
+                style={useKineticParallax ? { scale: kineticMediaScale } : undefined}
+                className="relative w-full h-full will-change-transform"
+              >
+                <Image
+                  src={personalInfo.profileImage}
+                  alt={personalInfo.name}
+                  fill
+                  className={`object-cover object-center transition-[filter] duration-500 ${
+                    activeStyle === "kinetic" || activeStyle === "nailong"
+                      ? ""
+                      : "md:grayscale md:hover:grayscale-0"
+                  }`}
+                  priority
+                  fetchPriority="high"
+                  sizes="(max-width: 768px) 96px, 300px"
+                />
+              </m.div>
             </div>
 
             <div
@@ -468,8 +732,33 @@ export default function Hero() {
               </div>
             </div>
           </m.div>
+          </m.div>
         </m.div>
       </div>
     </section>
+  );
+}
+
+export default function Hero() {
+  const activeStyle = usePortfolioStyle();
+  const githubSocial = personalInfo.socials.find((s) => s.id === "github");
+  const linkedinSocial = personalInfo.socials.find((s) => s.id === "linkedin");
+
+  if (activeStyle === "cinematic") {
+    return (
+      <CinematicHeroScrollytelling
+        githubSocial={githubSocial}
+        linkedinSocial={linkedinSocial}
+      />
+    );
+  }
+
+  return (
+    <StandardHero
+      key={activeStyle}
+      activeStyle={activeStyle}
+      githubSocial={githubSocial}
+      linkedinSocial={linkedinSocial}
+    />
   );
 }

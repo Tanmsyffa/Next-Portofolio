@@ -9,15 +9,19 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
+import { m } from "framer-motion";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import { personalInfo } from "../../data/portfolioData";
 import { technicalNotes, noteCategories } from "../../data/notesData";
 import { handleSpatialPointerMove } from "../../lib/animations";
+import { usePortfolioStyle } from "../../lib/usePortfolioStyle";
+import { CinematicRevealText, KineticMaskHeading } from "../../components/StyleMotionText";
 
 const NOTES_PER_PAGE = 6;
 
 export default function NotesIndexPage() {
+  const activeStyle = usePortfolioStyle();
   const [activeCategory, setActiveCategory] = useState("Semua");
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
@@ -114,9 +118,26 @@ export default function NotesIndexPage() {
                 <p className="text-xs font-medium tracking-wide text-muted-foreground mb-2">
                   Catatan &amp; Tulisan
                 </p>
-                <h1 className="text-2xl sm:text-4xl font-semibold tracking-tight text-foreground mb-2">
-                  Arsitektur, studi kasus &amp; catatan
-                </h1>
+                {activeStyle === "cinematic" ? (
+                  <CinematicRevealText
+                    key="cinematic-notes-h1"
+                    as="h1"
+                    immediate
+                    text="Arsitektur, studi kasus & catatan"
+                    className="text-2xl sm:text-4xl font-medium tracking-tight text-foreground mb-2"
+                  />
+                ) : activeStyle === "kinetic" ? (
+                  <KineticMaskHeading
+                    key="kinetic-notes-h1"
+                    as="h1"
+                    text="Arsitektur, studi kasus & catatan"
+                    className="text-2xl sm:text-4xl tracking-tight text-foreground mb-2"
+                  />
+                ) : (
+                  <h1 className="text-2xl sm:text-4xl font-semibold tracking-tight text-foreground mb-2">
+                    Arsitektur, studi kasus &amp; catatan
+                  </h1>
+                )}
                 <p className="text-sm text-muted-foreground max-w-xl leading-relaxed">
                   Dokumentasi ringkas mengenai keputusan teknis dan alur sistem dari ke-18 proyek, ditambah beberapa catatan personal.
                 </p>
@@ -216,8 +237,18 @@ export default function NotesIndexPage() {
           ) : (
             <div className="space-y-4">
               {paginatedNotes.map((note, idx) => (
+                <m.div
+                  key={`${note.slug}-${activeStyle}`}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{
+                    duration: 0.42,
+                    delay: Math.min(idx * 0.04, 0.16),
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                >
                 <Link
-                  key={note.slug}
                   href={`/tulisan/${note.slug}`}
                   onMouseMove={handleSpatialPointerMove}
                   className="spatial-panel rounded-2xl p-5 sm:p-7 block group"
@@ -253,6 +284,7 @@ export default function NotesIndexPage() {
                     </div>
                   </div>
                 </Link>
+                </m.div>
               ))}
             </div>
           )}

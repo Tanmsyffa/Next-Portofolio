@@ -17,6 +17,7 @@ import { fadeUpVariant, staggerContainer, handleSpatialPointerMove } from "@/lib
 import { trapFocusKeyDown } from "@/lib/focusTrap";
 import { usePortfolioStyle } from "@/lib/usePortfolioStyle";
 import { CinematicRevealText, KineticMaskHeading } from "@/components/StyleMotionText";
+import ScrollMediaFrame from "@/components/ScrollMediaFrame";
 
 const corePrinciples = [
   "Clean Architecture",
@@ -269,15 +270,21 @@ export default function About() {
                           isLead ? "sm:col-span-5 aspect-[16/11]" : "aspect-[16/11]"
                         }`}
                       >
-                        <Image
-                          src={cover.src}
-                          alt={`Pratinjau ${cert.title}`}
-                          fill
-                          className="object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
-                          sizes={isLead ? "(max-width: 640px) 100vw, 400px" : "(max-width: 640px) 100vw, 460px"}
-                        />
+                        <ScrollMediaFrame
+                          activeStyle={activeStyle}
+                          intensity={0.65}
+                          className="relative w-full h-full"
+                        >
+                          <Image
+                            src={cover.src}
+                            alt={`Pratinjau ${cert.title}`}
+                            fill
+                            className="object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
+                            sizes={isLead ? "(max-width: 640px) 100vw, 400px" : "(max-width: 640px) 100vw, 460px"}
+                          />
+                        </ScrollMediaFrame>
                         {cert.previewImages.length > 1 && (
-                          <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-background/85 border border-foreground/[0.12] text-[10px] font-medium text-foreground tabular-nums">
+                          <span className="absolute bottom-2 right-2 z-10 px-2 py-0.5 rounded-md bg-background/85 border border-foreground/[0.12] text-[10px] font-medium text-foreground tabular-nums">
                             {cert.previewImages.length} halaman
                           </span>
                         )}

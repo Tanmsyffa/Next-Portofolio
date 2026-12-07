@@ -455,8 +455,8 @@ html.lenis body {
     color: hsl(var(--accent));
   }
 
-  [data-style="cinematic"] .cinematic-footer-list:hover .cinematic-footer-link {
-    opacity: 0.36;
+  [data-style="cinematic"] .cinematic-footer-list:has(.cinematic-footer-link:hover) .cinematic-footer-link:not(:hover) {
+    opacity: 0.48;
   }
 
   [data-style="cinematic"] .cinematic-footer-list .cinematic-footer-link:hover {
@@ -561,10 +561,16 @@ html.lenis body {
     color: #141414;
   }
 
-  /* Sticky Stacking Split Showcase Cards on Desktop (lg+); smooth normal stack on tablet/mobile */
-  @media (min-width: 1024px) {
+  /* Full-width Kinetic showcase cards on tablet+ (md), sticky stacking on desktop (lg+) */
+  @media (min-width: 768px) {
     [data-style="kinetic"] .projects-grid {
       grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    [data-style="kinetic"] .projects-grid {
       gap: 2.5rem;
     }
 

@@ -5,6 +5,9 @@ import { useRouter } from "next/router";
 import Image from "next/image";
 import { navigateToSection, setPendingSectionScroll } from "../../lib/sectionNav";
 import { copyToClipboard } from "../../lib/clipboard";
+import { usePortfolioStyle } from "../../lib/usePortfolioStyle";
+import { CinematicRevealText, KineticMaskHeading } from "../../components/StyleMotionText";
+import ScrollMediaFrame from "../../components/ScrollMediaFrame";
 import {
   ArrowLeft,
   ArrowRight,
@@ -63,6 +66,7 @@ export default function ProjectDetailPage({
 }) {
   const [copiedLink, setCopiedLink] = useState(false);
   const router = useRouter();
+  const activeStyle = usePortfolioStyle();
 
   const pageUrl = `${personalInfo.siteUrl}/proyek/${project.id}`;
   const pageTitle = `${project.title} - ${personalInfo.name}`;
@@ -185,9 +189,26 @@ export default function ProjectDetailPage({
                 )}
               </div>
 
-              <h1 className="text-2xl sm:text-4xl font-semibold tracking-tight text-foreground leading-tight mb-3">
-                {project.title}
-              </h1>
+              {activeStyle === "cinematic" ? (
+                <CinematicRevealText
+                  key={`cinematic-proj-${project.id}`}
+                  as="h1"
+                  immediate
+                  text={project.title}
+                  className="text-2xl sm:text-4xl font-medium tracking-tight text-foreground leading-tight mb-3"
+                />
+              ) : activeStyle === "kinetic" ? (
+                <KineticMaskHeading
+                  key={`kinetic-proj-${project.id}`}
+                  as="h1"
+                  text={project.title}
+                  className="text-2xl sm:text-4xl tracking-tight text-foreground leading-tight mb-3"
+                />
+              ) : (
+                <h1 className="text-2xl sm:text-4xl font-semibold tracking-tight text-foreground leading-tight mb-3">
+                  {project.title}
+                </h1>
+              )}
 
               {project.role && (
                 <p className="text-xs sm:text-sm font-medium text-muted-foreground mb-5">
@@ -200,9 +221,11 @@ export default function ProjectDetailPage({
               {project.screenshots && project.screenshots.length > 0 && (
                 <div className="grid grid-cols-1 gap-4 mb-7">
                   {project.screenshots.map((shot, idx) => (
-                    <div
+                    <ScrollMediaFrame
                       key={shot}
-                      className="relative w-full aspect-[16/10] rounded-xl overflow-hidden border border-foreground/[0.08] bg-secondary"
+                      activeStyle={activeStyle}
+                      intensity={0.95}
+                      className="relative w-full aspect-[16/10] rounded-xl border border-foreground/[0.08] bg-secondary"
                     >
                       <Image
                         src={shot}
@@ -212,7 +235,7 @@ export default function ProjectDetailPage({
                         priority={idx === 0}
                         sizes="(max-width: 768px) 100vw, 800px"
                       />
-                    </div>
+                    </ScrollMediaFrame>
                   ))}
                 </div>
               )}

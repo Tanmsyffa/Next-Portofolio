@@ -10,12 +10,15 @@ import {
   Sliders,
   Terminal,
 } from "lucide-react";
+import { m } from "framer-motion";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import ProjectConstellation from "../components/ProjectConstellation";
 import StackMatcher from "../components/StackMatcher";
 import PortfolioAssistant from "../components/PortfolioAssistant";
 import { personalInfo } from "../data/portfolioData";
+import { usePortfolioStyle } from "../lib/usePortfolioStyle";
+import { CinematicRevealText, KineticMaskHeading } from "../components/StyleMotionText";
 
 const TABS = [
   { id: "peta", label: "Peta Relasi", icon: Network },
@@ -25,6 +28,7 @@ const TABS = [
 
 export default function EksplorasiPage() {
   const router = useRouter();
+  const activeStyle = usePortfolioStyle();
   const [activeTab, setActiveTab] = useState("peta");
 
   useEffect(() => {
@@ -110,9 +114,26 @@ export default function EksplorasiPage() {
             <p className="text-xs font-medium tracking-wide text-muted-foreground mb-2">
               Lab Eksplorasi Interaktif
             </p>
-            <h1 className="text-2xl sm:text-4xl font-semibold tracking-tight text-foreground mb-2">
-              Telusuri proyek &amp; stack secara visual
-            </h1>
+            {activeStyle === "cinematic" ? (
+              <CinematicRevealText
+                key="cinematic-explore-h1"
+                as="h1"
+                immediate
+                text="Telusuri proyek & stack secara visual"
+                className="text-2xl sm:text-4xl font-medium tracking-tight text-foreground mb-2"
+              />
+            ) : activeStyle === "kinetic" ? (
+              <KineticMaskHeading
+                key="kinetic-explore-h1"
+                as="h1"
+                text="Telusuri proyek & stack secara visual"
+                className="text-2xl sm:text-4xl tracking-tight text-foreground mb-2"
+              />
+            ) : (
+              <h1 className="text-2xl sm:text-4xl font-semibold tracking-tight text-foreground mb-2">
+                Telusuri proyek &amp; stack secara visual
+              </h1>
+            )}
             <p className="text-sm sm:text-base text-muted-foreground max-w-2xl leading-relaxed mb-6">
               Seluruh alat eksplorasi di halaman ini terhubung langsung ke data asli 18 proyek, keahlian, dan catatan teknis tanpa data fiktif.
             </p>
@@ -146,11 +167,17 @@ export default function EksplorasiPage() {
             </div>
           </div>
 
-          <div className="pt-2">
+          <m.div
+            key={activeTab}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+            className="pt-2"
+          >
             {activeTab === "peta" && <ProjectConstellation />}
             {activeTab === "stack" && <StackMatcher />}
             {activeTab === "tanya" && <PortfolioAssistant />}
-          </div>
+          </m.div>
         </main>
 
         <Footer />

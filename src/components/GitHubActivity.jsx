@@ -3,6 +3,8 @@ import { Github, ArrowUpRight, RefreshCw, Star, GitCommitHorizontal } from "luci
 import { m } from "framer-motion";
 import { personalInfo } from "@/data/portfolioData";
 import { fadeUpVariant, staggerContainer, handleSpatialPointerMove } from "@/lib/animations";
+import { usePortfolioStyle } from "@/lib/usePortfolioStyle";
+import { CinematicRevealText, KineticMaskHeading } from "@/components/StyleMotionText";
 
 const barShadeClasses = [
   "bg-foreground",
@@ -33,6 +35,7 @@ function formatRelativeDate(isoDate) {
 }
 
 export default function GitHubActivity() {
+  const activeStyle = usePortfolioStyle();
   const [status, setStatus] = useState("loading");
   const [data, setData] = useState(null);
 
@@ -76,9 +79,25 @@ export default function GitHubActivity() {
             <p className="text-xs font-medium tracking-wide text-muted-foreground mb-2">
               Aktivitas Kode Langsung
             </p>
-            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
-              Repositori terbaru di GitHub
-            </h2>
+            {activeStyle === "cinematic" ? (
+              <CinematicRevealText
+                key="cinematic-github-h2"
+                as="h2"
+                text="Repositori terbaru di GitHub"
+                className="text-2xl sm:text-4xl font-medium tracking-tight text-foreground"
+              />
+            ) : activeStyle === "kinetic" ? (
+              <KineticMaskHeading
+                key="kinetic-github-h2"
+                as="h2"
+                text="Repositori terbaru di GitHub"
+                className="text-2xl sm:text-4xl tracking-tight text-foreground"
+              />
+            ) : (
+              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
+                Repositori terbaru di GitHub
+              </h2>
+            )}
           </div>
 
           <a
