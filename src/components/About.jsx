@@ -15,6 +15,8 @@ import { m } from "framer-motion";
 import { personalInfo, education, experiences, certifications } from "@/data/portfolioData";
 import { fadeUpVariant, staggerContainer, handleSpatialPointerMove } from "@/lib/animations";
 import { trapFocusKeyDown } from "@/lib/focusTrap";
+import { usePortfolioStyle } from "@/lib/usePortfolioStyle";
+import { CinematicRevealText, KineticMaskHeading } from "@/components/StyleMotionText";
 
 const corePrinciples = [
   "Clean Architecture",
@@ -23,6 +25,7 @@ const corePrinciples = [
 ];
 
 export default function About() {
+  const activeStyle = usePortfolioStyle();
   const [selectedCertIndex, setSelectedCertIndex] = useState(null);
   const [activePage, setActivePage] = useState(0);
   const closeCertButtonRef = useRef(null);
@@ -82,16 +85,41 @@ export default function About() {
           <p className="text-xs font-medium tracking-wide text-muted-foreground mb-2">
             Tentang Saya
           </p>
-          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
-            Latar belakang &amp; prinsip kerja
-          </h2>
+          {activeStyle === "cinematic" ? (
+            <CinematicRevealText
+              key="cinematic-about-h2"
+              as="h2"
+              text="Latar belakang & prinsip kerja"
+              className="text-2xl sm:text-4xl font-medium tracking-tight text-foreground"
+            />
+          ) : activeStyle === "kinetic" ? (
+            <KineticMaskHeading
+              key="kinetic-about-h2"
+              as="h2"
+              text="Latar belakang & prinsip kerja"
+              className="text-2xl sm:text-4xl tracking-tight text-foreground"
+            />
+          ) : (
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
+              Latar belakang &amp; prinsip kerja
+            </h2>
+          )}
         </m.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start mb-10 sm:mb-14">
           <m.div variants={fadeUpVariant} className="lg:col-span-7 flex flex-col justify-between">
-            <h3 className="text-lg sm:text-xl font-semibold tracking-tight text-foreground mb-3 leading-snug">
-              Menulis kode yang terstruktur rapi dan siap dijalankan di lingkungan produksi.
-            </h3>
+            {activeStyle === "cinematic" ? (
+              <CinematicRevealText
+                key="cinematic-about-h3"
+                as="h3"
+                text="Menulis kode yang terstruktur rapi dan siap dijalankan di lingkungan produksi."
+                className="text-xl sm:text-2xl font-medium tracking-tight text-foreground mb-3 leading-snug"
+              />
+            ) : (
+              <h3 className="text-lg sm:text-xl font-semibold tracking-tight text-foreground mb-3 leading-snug">
+                Menulis kode yang terstruktur rapi dan siap dijalankan di lingkungan produksi.
+              </h3>
+            )}
             <p className="text-sm text-muted-foreground leading-relaxed mb-3">
               {personalInfo.bio}
             </p>

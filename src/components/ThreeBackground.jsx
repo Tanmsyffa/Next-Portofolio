@@ -198,49 +198,52 @@ export default function ThreeBackground() {
 
       // 3. Cinematic 3D (Ori Koji inspired): scroll-driven sculptural hardware prism + glowing cyan LEDs
       const cinematicGroup = new THREE.Group();
-      const cinKeyLight = new THREE.DirectionalLight(0xffffff, 1.5);
-      cinKeyLight.position.set(12, 18, 22);
-      const cinRimLight = new THREE.DirectionalLight(0x38c7f4, 1.35);
-      cinRimLight.position.set(-18, 6, -10);
-      const cinAmbient = new THREE.HemisphereLight(0xdbeafe, 0x09090b, 0.65);
-      cinematicGroup.add(cinKeyLight, cinRimLight, cinAmbient);
+      const cinKeyLight = new THREE.DirectionalLight(0xffffff, 2.4);
+      cinKeyLight.position.set(14, 20, 24);
+      const cinRimLight = new THREE.DirectionalLight(0x38c7f4, 2.2);
+      cinRimLight.position.set(-18, 8, -8);
+      const cinUnderLight = new THREE.DirectionalLight(0x38c7f4, 1.1);
+      cinUnderLight.position.set(0, -14, 12);
+      const cinAmbient = new THREE.HemisphereLight(0xe0f2fe, 0x18181b, 0.9);
+      cinematicGroup.add(cinKeyLight, cinRimLight, cinUnderLight, cinAmbient);
 
       const cinRig = new THREE.Group();
-      const cinBodyGeo = new THREE.CapsuleGeometry(1.75, 11.5, isMobile ? 10 : 18, isMobile ? 18 : 32);
+      const cinBodyGeo = new THREE.CapsuleGeometry(1.9, 12.5, isMobile ? 10 : 18, isMobile ? 18 : 32);
       const cinBodyMat = new THREE.MeshStandardMaterial({
-        color: initialDark ? 0x161920 : 0xdde5ee,
-        roughness: 0.28,
-        metalness: 0.68,
+        color: initialDark ? 0x2b3342 : 0xd5dfe9,
+        roughness: 0.22,
+        metalness: 0.72,
         transparent: true,
-        opacity: 0.72,
+        opacity: 0.9,
       });
       cinematicBodyMatRef.current = cinBodyMat;
       const cinBodyMesh = new THREE.Mesh(cinBodyGeo, cinBodyMat);
       cinRig.add(cinBodyMesh);
 
-      const cinLedGeo = new THREE.BoxGeometry(0.42, 0.72, 0.18);
+      const cinLedGeo = new THREE.BoxGeometry(0.48, 0.85, 0.22);
       const cinLedMat = new THREE.MeshStandardMaterial({
         color: initialDark ? 0x38c7f4 : 0x0369a1,
         emissive: new THREE.Color(initialDark ? 0x38c7f4 : 0x0369a1),
-        emissiveIntensity: initialDark ? 1.5 : 0.75,
-        roughness: 0.2,
+        emissiveIntensity: initialDark ? 2.2 : 0.95,
+        roughness: 0.15,
       });
       cinematicLedMatRef.current = cinLedMat;
-      const ledOffsets = [-2.2, -0.75, 0.75, 2.2];
+      const ledOffsets = [-2.5, -0.85, 0.85, 2.5];
       ledOffsets.forEach((ly) => {
         const led = new THREE.Mesh(cinLedGeo, cinLedMat);
-        led.position.set(0, ly, 1.72);
+        led.position.set(0, ly, 1.9);
         cinRig.add(led);
       });
 
-      const cinHaloGeo = new THREE.TorusGeometry(9.5, 0.04, 8, isMobile ? 56 : 96);
+      const cinHaloGeo = new THREE.TorusGeometry(10.5, 0.05, 8, isMobile ? 56 : 96);
       const cinHaloWire = new THREE.WireframeGeometry(cinHaloGeo);
       const cinHaloMesh = new THREE.LineSegments(cinHaloWire, sharedLineMaterial);
       cinHaloMesh.rotation.set(0.7, 0.35, 0.15);
       cinRig.add(cinHaloMesh);
 
-      cinRig.scale.setScalar(isMobile ? 0.78 : 1.0);
-      cinRig.position.set(0, 3, -8);
+      cinRig.scale.setScalar(isMobile ? 0.78 : 1.05);
+      cinRig.position.set(0, 3, -7);
+      cinRig.rotation.z = Math.PI * 0.5;
       cinematicGroup.add(cinRig);
       scene.add(cinematicGroup);
 
@@ -480,20 +483,28 @@ export default function ThreeBackground() {
             item.mesh.position.y = item.baseY + Math.sin(time * 0.6 + item.phase) * 0.9;
           }
         } else if (cinematicGroup.visible) {
-          // Scroll-driven product scrollytelling: horizontal hero -> vertical reveal -> orbital sweep
-          const targetY = 3.5 - scrollProgress * 2.5 + (isMobile ? 0 : -mouseY * 0.45);
-          const targetZ = 24 - Math.sin(scrollProgress * Math.PI) * 4.5;
+          // Exact 3-beat Ori Koji scroll-driven choreography synced to Hero & full page
+          const heroBeat = Math.min(1, scrollProgress * 3.1);
+          const targetY = 3.2 - scrollProgress * 2.2 + (isMobile ? 0 : -mouseY * 0.45);
+          const targetZ = 22.5 - Math.sin(heroBeat * Math.PI) * 3.8 + scrollProgress * 3;
           camera.position.y += (targetY - camera.position.y) * 0.06;
           camera.position.z += (targetZ - camera.position.z) * 0.06;
 
-          const targetRotZ = Math.PI * 0.48 - scrollProgress * Math.PI * 0.72;
-          const targetRotY = scrollProgress * Math.PI * 1.4 + Math.sin(time * 0.35 * speedFactor) * 0.25;
-          const targetRotX = 0.12 + Math.sin(scrollProgress * Math.PI * 2) * 0.22;
-          cinRig.rotation.z += (targetRotZ - cinRig.rotation.z) * 0.07;
+          // Beat 1: horizontal center -> Beat 2: upright on left -> Beat 3: dramatic diagonal -> orbital glide
+          const targetPosX = isMobile ? 0 : -Math.sin(heroBeat * Math.PI) * 6.8;
+          const targetRotZ =
+            heroBeat < 0.55
+              ? Math.PI * 0.5 * (1 - heroBeat / 0.55)
+              : -0.58 * Math.min(1, (heroBeat - 0.55) / 0.45);
+          const targetRotY = scrollProgress * Math.PI * 1.65 + Math.sin(time * 0.38 * speedFactor) * 0.22;
+          const targetRotX = 0.08 + Math.sin(heroBeat * Math.PI * 1.5) * 0.22;
+
+          cinRig.position.x += (targetPosX - cinRig.position.x) * 0.07;
+          cinRig.rotation.z += (targetRotZ - cinRig.rotation.z) * 0.08;
           cinRig.rotation.y += (targetRotY - cinRig.rotation.y) * 0.07;
           cinRig.rotation.x += (targetRotX - cinRig.rotation.x) * 0.07;
-          cinRig.position.y = 3 + Math.sin(time * 0.55 * speedFactor) * 0.45;
-          cinHaloMesh.rotation.z = time * 0.08 * speedFactor + scrollProgress * 1.2;
+          cinRig.position.y = 3 + Math.sin(time * 0.6 * speedFactor) * 0.42;
+          cinHaloMesh.rotation.z = time * 0.08 * speedFactor + scrollProgress * 1.4;
         } else if (kineticGroup.visible) {
           const targetY = 4 - scrollProgress * 4 + (isMobile ? 0 : -mouseY * 0.4);
           const targetZ = 31 - scrollProgress * 3;
@@ -783,13 +794,13 @@ export default function ThreeBackground() {
       lineMaterialRef.current.opacity = opacity;
     }
     if (cinematicBodyMatRef.current) {
-      cinematicBodyMatRef.current.color.setHex(isDark ? 0x161920 : 0xdde5ee);
+      cinematicBodyMatRef.current.color.setHex(isDark ? 0x2b3342 : 0xd5dfe9);
     }
     if (cinematicLedMatRef.current) {
       const ledHex = isDark ? 0x38c7f4 : 0x0369a1;
       cinematicLedMatRef.current.color.setHex(ledHex);
       cinematicLedMatRef.current.emissive.setHex(ledHex);
-      cinematicLedMatRef.current.emissiveIntensity = isDark ? 1.5 : 0.75;
+      cinematicLedMatRef.current.emissiveIntensity = isDark ? 2.2 : 0.95;
     }
     renderOnceRef.current?.();
   }, [resolvedTheme]);

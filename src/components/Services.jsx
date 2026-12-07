@@ -1,9 +1,10 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { m } from "framer-motion";
 import { Plus } from "lucide-react";
 import { fadeUpVariant, staggerContainer } from "@/lib/animations";
-import { getCurrentStyle } from "@/lib/stylesConfig";
 import { scrollToSection } from "@/lib/sectionNav";
+import { usePortfolioStyle } from "@/lib/usePortfolioStyle";
+import { CinematicRevealText, KineticMaskHeading } from "@/components/StyleMotionText";
 
 const serviceScopes = [
   {
@@ -56,17 +57,8 @@ const workflowSteps = [
 ];
 
 export default function Services() {
-  const [activeStyle, setActiveStyle] = useState("minimalism");
+  const activeStyle = usePortfolioStyle();
   const [openStep, setOpenStep] = useState("01");
-
-  useEffect(() => {
-    setActiveStyle(getCurrentStyle());
-    const onStyleChange = (e) => {
-      if (e.detail?.style) setActiveStyle(e.detail.style);
-    };
-    window.addEventListener("portfolio:style-change", onStyleChange);
-    return () => window.removeEventListener("portfolio:style-change", onStyleChange);
-  }, []);
 
   const handleSelectService = (prompt) => {
     window.dispatchEvent(
@@ -88,9 +80,25 @@ export default function Services() {
           <p className="text-xs font-medium tracking-wide text-muted-foreground mb-2">
             Layanan &amp; Kolaborasi
           </p>
-          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
-            Cakupan pengerjaan &amp; alur kerja
-          </h2>
+          {activeStyle === "cinematic" ? (
+            <CinematicRevealText
+              key="cinematic-services-h2"
+              as="h2"
+              text="Cakupan pengerjaan & alur kerja"
+              className="text-2xl sm:text-4xl font-medium tracking-tight text-foreground"
+            />
+          ) : activeStyle === "kinetic" ? (
+            <KineticMaskHeading
+              key="kinetic-services-h2"
+              as="h2"
+              text="Cakupan pengerjaan & alur kerja"
+              className="text-2xl sm:text-4xl tracking-tight text-foreground"
+            />
+          ) : (
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
+              Cakupan pengerjaan &amp; alur kerja
+            </h2>
+          )}
           <p className="text-sm text-muted-foreground mt-2 max-w-xl leading-relaxed">
             Terbuka untuk kerja sama proyek lepas maupun posisi tim pengembangan. Pilih bidang di bawah untuk langsung memulai diskusi di form kontak.
           </p>
@@ -178,11 +186,17 @@ export default function Services() {
                           aria-hidden="true"
                         />
                       </button>
-                      {isOpen && (
-                        <p className="pb-5 pl-7 pr-6 text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                          {item.detail}
-                        </p>
-                      )}
+                      <div
+                        className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                          isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                        }`}
+                      >
+                        <div className="overflow-hidden">
+                          <p className="pb-5 pl-7 pr-6 text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                            {item.detail}
+                          </p>
+                        </div>
+                      </div>
                     </div>
                   );
                 })}

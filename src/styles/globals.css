@@ -565,50 +565,39 @@ html.lenis body {
   @media (min-width: 1024px) {
     [data-style="kinetic"] .projects-grid {
       grid-template-columns: minmax(0, 1fr);
-      gap: 2rem;
+      gap: 2.5rem;
     }
 
     [data-style="kinetic"] .projects-grid > article {
       position: sticky;
-      top: 5.5rem;
+      top: 5.25rem;
+      box-shadow:
+        0 -10px 34px -12px hsl(0 0% 0% / 0.38),
+        0 24px 56px -18px hsl(0 0% 0% / 0.44);
+    }
+
+    [data-style="kinetic"] .projects-grid > article:not(.kinetic-stack-card) {
       padding: 2rem;
-      box-shadow: 0 22px 48px -20px hsl(0 0% 0% / 0.34);
     }
 
     [data-style="kinetic"] .projects-grid > article:nth-child(2) {
-      top: 6.25rem;
+      top: 6rem;
     }
 
     [data-style="kinetic"] .projects-grid > article:nth-child(3) {
-      top: 7rem;
+      top: 6.75rem;
     }
 
     [data-style="kinetic"] .projects-grid > article:nth-child(4) {
-      top: 7.75rem;
+      top: 7.5rem;
     }
 
     [data-style="kinetic"] .projects-grid > article:nth-child(5) {
-      top: 8.5rem;
+      top: 8.25rem;
     }
 
     [data-style="kinetic"] .projects-grid > article:nth-child(6) {
-      top: 9.25rem;
-    }
-
-    [data-style="kinetic"] .projects-grid > article .project-card-body.has-media {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-      gap: 1.75rem;
-      align-items: center;
-    }
-
-    [data-style="kinetic"] .projects-grid > article .project-card-body.has-media .project-card-media {
-      order: 2;
-      margin-bottom: 0;
-    }
-
-    [data-style="kinetic"] .projects-grid > article .project-card-body.has-media .project-card-copy {
-      order: 1;
+      top: 9rem;
     }
   }
 

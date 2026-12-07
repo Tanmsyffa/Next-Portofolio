@@ -15,6 +15,8 @@ import {
 import { personalInfo } from "@/data/portfolioData";
 import { fadeUpVariant, staggerContainer, handleSpatialPointerMove } from "@/lib/animations";
 import { copyToClipboard } from "@/lib/clipboard";
+import { usePortfolioStyle } from "@/lib/usePortfolioStyle";
+import { CinematicRevealText, KineticMaskHeading } from "@/components/StyleMotionText";
 
 const socialIconMap = {
   github: Github,
@@ -38,6 +40,7 @@ function formatJakartaTime() {
 }
 
 export default function Contact() {
+  const activeStyle = usePortfolioStyle();
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [jakartaTime, setJakartaTime] = useState("");
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
@@ -180,9 +183,25 @@ export default function Contact() {
           <p className="text-xs font-medium tracking-wide text-muted-foreground mb-2">
             Kontak
           </p>
-          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
-            Hubungi saya secara langsung
-          </h2>
+          {activeStyle === "cinematic" ? (
+            <CinematicRevealText
+              key="cinematic-contact-h2"
+              as="h2"
+              text="Hubungi saya secara langsung"
+              className="text-2xl sm:text-4xl font-medium tracking-tight text-foreground"
+            />
+          ) : activeStyle === "kinetic" ? (
+            <KineticMaskHeading
+              key="kinetic-contact-h2"
+              as="h2"
+              text="Hubungi saya secara langsung"
+              className="text-2xl sm:text-4xl tracking-tight text-foreground"
+            />
+          ) : (
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
+              Hubungi saya secara langsung
+            </h2>
+          )}
           <p className="text-sm text-muted-foreground mt-2 max-w-lg leading-relaxed">
             Terbuka untuk peluang kerja freelance, magang, full-time, maupun diskusi proyek web dan Android.
           </p>

@@ -4,7 +4,7 @@ import { useRouter } from "next/router";
 import { ArrowUp, Mail, Github, Linkedin, Pause, Play, Sliders, Terminal, Compass } from "lucide-react";
 import { personalInfo } from "@/data/portfolioData";
 import { navigateToSection } from "@/lib/sectionNav";
-import { DEFAULT_STYLE_ID, getCurrentStyle } from "@/lib/stylesConfig";
+import { usePortfolioStyle } from "@/lib/usePortfolioStyle";
 
 const FOOTER_NAV = [
   { label: "Tentang", href: "/", section: "tentang" },
@@ -18,23 +18,17 @@ const FOOTER_NAV = [
 
 export default function Footer() {
   const [bgPaused, setBgPaused] = useState(false);
-  const [activeStyle, setActiveStyle] = useState(DEFAULT_STYLE_ID);
+  const activeStyle = usePortfolioStyle();
   const router = useRouter();
 
   useEffect(() => {
     setBgPaused(Boolean(window.__bgPaused));
-    setActiveStyle(getCurrentStyle());
     const onMotionSync = (e) => {
       setBgPaused(Boolean(e.detail?.paused));
     };
-    const onStyleSync = (e) => {
-      if (e.detail?.style) setActiveStyle(e.detail.style);
-    };
     window.addEventListener("portfolio:bg-motion", onMotionSync);
-    window.addEventListener("portfolio:style-change", onStyleSync);
     return () => {
       window.removeEventListener("portfolio:bg-motion", onMotionSync);
-      window.removeEventListener("portfolio:style-change", onStyleSync);
     };
   }, []);
 

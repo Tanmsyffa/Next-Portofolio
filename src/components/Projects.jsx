@@ -16,10 +16,52 @@ import { m } from "framer-motion";
 import { projects, projectCategories } from "@/data/portfolioData";
 import { fadeUpVariant, staggerContainer, handleSpatialPointerMove } from "@/lib/animations";
 import { trapFocusKeyDown } from "@/lib/focusTrap";
+import { usePortfolioStyle } from "@/lib/usePortfolioStyle";
+import { CinematicRevealText, KineticMaskHeading } from "@/components/StyleMotionText";
 
 const ITEMS_PER_PAGE = 6;
 
+function ProjectCardShell({ activeStyle, index, className, onMouseMove, children }) {
+  if (activeStyle === "kinetic") {
+    return (
+      <m.article
+        onMouseMove={onMouseMove}
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.12 }}
+        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        style={{ zIndex: index + 1 }}
+        className={className}
+      >
+        {children}
+      </m.article>
+    );
+  }
+
+  if (activeStyle === "cinematic") {
+    return (
+      <m.article
+        onMouseMove={onMouseMove}
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-40px" }}
+        transition={{ duration: 0.55, delay: Math.min(index * 0.06, 0.18), ease: [0.22, 1, 0.36, 1] }}
+        className={className}
+      >
+        {children}
+      </m.article>
+    );
+  }
+
+  return (
+    <article onMouseMove={onMouseMove} className={className}>
+      {children}
+    </article>
+  );
+}
+
 export default function Projects() {
+  const activeStyle = usePortfolioStyle();
   const [activeCategory, setActiveCategory] = useState("Semua");
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
@@ -163,9 +205,25 @@ export default function Projects() {
               <p className="text-xs font-medium tracking-wide text-muted-foreground mb-2">
                 Proyek Pilihan
               </p>
-              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
-                Koleksi aplikasi &amp; sistem
-              </h2>
+              {activeStyle === "cinematic" ? (
+                <CinematicRevealText
+                  key="cinematic-projects-h2"
+                  as="h2"
+                  text="Koleksi aplikasi & sistem"
+                  className="text-2xl sm:text-4xl font-medium tracking-tight text-foreground"
+                />
+              ) : activeStyle === "kinetic" ? (
+                <KineticMaskHeading
+                  key="kinetic-projects-h2"
+                  as="h2"
+                  text="Koleksi aplikasi & sistem"
+                  className="text-2xl sm:text-4xl tracking-tight text-foreground"
+                />
+              ) : (
+                <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
+                  Koleksi aplikasi &amp; sistem
+                </h2>
+              )}
             </div>
 
             <div className="relative w-full lg:w-72">
@@ -276,9 +334,116 @@ export default function Projects() {
           >
             {paginatedProjects.map((project, idx) => {
               const globalIndex = String(startIndex + idx + 1).padStart(2, "0");
+
+              if (activeStyle === "kinetic") {
+                return (
+                  <ProjectCardShell
+                    key={`${project.id}-kinetic`}
+                    activeStyle="kinetic"
+                    index={idx}
+                    onMouseMove={handleSpatialPointerMove}
+                    className="spatial-panel kinetic-stack-card rounded-[24px] overflow-hidden grid grid-cols-1 lg:grid-cols-12 lg:min-h-[440px] group"
+                  >
+                    <div className="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6">
+                      <div>
+                        <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground mb-3">
+                          <span className="tabular-nums font-medium">{globalIndex} · {project.category}</span>
+                          <span className="tabular-nums">{project.year}</span>
+                        </div>
+                        <h3 className="text-xl sm:text-2xl lg:text-[1.75rem] font-normal uppercase tracking-tight text-foreground leading-[1.1] mb-4">
+                          {project.title}
+                        </h3>
+                        <div className="flex flex-wrap gap-1.5 mb-5">
+                          {project.tags.slice(0, 5).map((tag) => (
+                            <span
+                              key={tag}
+                              className="text-[11px] font-medium px-3 py-1 rounded-full bg-[#141414] text-[#f5efe6] dark:bg-[#f5efe6] dark:text-[#141414]"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                        <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                          {project.description}
+                        </p>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2.5 pt-2">
+                        <button
+                          type="button"
+                          onClick={(e) => openDetailModal(project, e.currentTarget)}
+                          className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 rounded-full bg-foreground text-background text-xs sm:text-sm font-medium transition-all active:scale-[0.98]"
+                        >
+                          <span>Lihat Detail</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                        </button>
+                        {project.link && (
+                          <a
+                            href={project.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="min-h-[44px] inline-flex items-center gap-1.5 px-4 rounded-full border border-foreground/20 text-foreground text-xs font-medium hover:border-foreground/45 transition-colors"
+                          >
+                            <span>Live Demo</span>
+                            <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                          </a>
+                        )}
+                        {project.github && (
+                          <a
+                            href={project.github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="min-h-[44px] inline-flex items-center gap-1.5 px-4 rounded-full border border-foreground/20 text-foreground text-xs font-medium hover:border-foreground/45 transition-colors"
+                          >
+                            <Github className="w-3.5 h-3.5" aria-hidden="true" />
+                            <span>GitHub</span>
+                          </a>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="lg:col-span-6 relative min-h-[220px] sm:min-h-[280px] lg:min-h-full bg-[#101013] overflow-hidden">
+                      {project.screenshots && project.screenshots.length > 0 ? (
+                        <Image
+                          src={project.screenshots[0]}
+                          alt={`Tangkapan layar ${project.title}`}
+                          fill
+                          className="object-cover object-top group-hover:scale-[1.04] transition-transform duration-700"
+                          sizes="(max-width: 1024px) 100vw, 560px"
+                        />
+                      ) : (
+                        <div className="w-full h-full min-h-[220px] sm:min-h-[280px] p-7 sm:p-10 flex flex-col justify-between bg-[#121216] text-[#f5efe6]">
+                          <div className="flex items-center justify-between text-xs text-[#b8afa4]">
+                            <span className="uppercase tracking-widest">{project.category}</span>
+                            <span className="tabular-nums">{project.year}</span>
+                          </div>
+                          <div>
+                            <p className="text-4xl sm:text-5xl font-normal uppercase tracking-tight text-[#f5efe6]/90 tabular-nums mb-3">
+                              {globalIndex}
+                            </p>
+                            <p className="text-sm sm:text-base font-medium text-[#f5efe6] mb-3">
+                              {project.title}
+                            </p>
+                            <p className="text-xs text-[#b8afa4] leading-relaxed">
+                              {project.tags.join(" · ")}
+                            </p>
+                          </div>
+                          <div className="flex items-center justify-between text-[11px] text-[#b8afa4] pt-4 border-t border-white/10">
+                            <span>{project.isPrivate ? "Proyek Internal" : "Repositori Kode"}</span>
+                            <span className="w-2.5 h-2.5 rounded-full bg-[#cc2417]" aria-hidden="true" />
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </ProjectCardShell>
+                );
+              }
+
               return (
-                <article
-                  key={project.id}
+                <ProjectCardShell
+                  key={`${project.id}-${activeStyle}`}
+                  activeStyle={activeStyle}
+                  index={idx}
                   onMouseMove={handleSpatialPointerMove}
                   className={`spatial-panel rounded-2xl p-5 sm:p-6 flex flex-col justify-between group ${
                     project.featured
@@ -388,7 +553,7 @@ export default function Projects() {
                       </button>
                     </div>
                   </div>
-                </article>
+                </ProjectCardShell>
               );
             })}
           </div>

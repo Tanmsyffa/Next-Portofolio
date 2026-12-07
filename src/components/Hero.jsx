@@ -1,14 +1,209 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { m, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { m, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowRight, Mail, Github, Linkedin, MapPin, FileText } from "lucide-react";
-import { personalInfo, education } from "@/data/portfolioData";
+import { personalInfo, education, projects, certifications } from "@/data/portfolioData";
 import { fadeUpVariant, staggerContainer } from "@/lib/animations";
 import { scrollToSection } from "@/lib/sectionNav";
+import { usePortfolioStyle } from "@/lib/usePortfolioStyle";
+import { CinematicRevealText, KineticTypewriterText } from "@/components/StyleMotionText";
+
+const HERO_HEADLINE =
+  "Membangun aplikasi web full-stack dan Android yang rapi untuk penggunaan nyata.";
+
+function CinematicHeroScrollytelling({ githubSocial, linkedinSocial }) {
+  const stageRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: stageRef,
+    offset: ["start start", "end end"],
+  });
+
+  // 3 smooth Ori Koji narrative beats synced with the 3D prism rotation
+  const beat1Opacity = useTransform(scrollYProgress, [0, 0.28, 0.42], [1, 1, 0]);
+  const beat1Y = useTransform(scrollYProgress, [0, 0.42], [0, -48]);
+  const beat1PointerEvents = useTransform(scrollYProgress, (v) => (v > 0.36 ? "none" : "auto"));
+
+  const beat2Opacity = useTransform(scrollYProgress, [0.28, 0.44, 0.66, 0.78], [0, 1, 1, 0]);
+  const beat2Y = useTransform(scrollYProgress, [0.28, 0.46, 0.78], [44, 0, -36]);
+
+  const beat3Opacity = useTransform(scrollYProgress, [0.68, 0.82, 1], [0, 1, 1]);
+  const beat3Y = useTransform(scrollYProgress, [0.68, 0.85], [40, 0]);
+
+  return (
+    <section id="beranda" ref={stageRef} className="relative">
+      {/* Desktop: true sticky 3-beat scrollytelling stage (Ori Koji rhythm) */}
+      <div className="hidden lg:block min-h-[210vh] relative">
+        <div className="sticky top-16 h-[calc(100dvh-4rem)] flex items-center">
+          <div className="relative w-full h-full flex items-center">
+            {/* Beat 1: Full-stage Hero statement */}
+            <m.div
+              style={{ opacity: beat1Opacity, y: beat1Y, pointerEvents: beat1PointerEvents }}
+              className="absolute inset-0 flex flex-col justify-center max-w-2xl"
+            >
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-muted-foreground mb-4">
+                <span className="font-medium cinematic-accent-text">{personalInfo.role}</span>
+                <span aria-hidden="true" className="text-foreground/25">/</span>
+                <span className="inline-flex items-center gap-1.5 font-medium">
+                  <span
+                    className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span>{personalInfo.status}</span>
+                </span>
+              </div>
+
+              <CinematicRevealText
+                as="h1"
+                immediate
+                text={HERO_HEADLINE}
+                className="text-[clamp(2.4rem,4.6vw,3.6rem)] font-medium tracking-[-0.03em] text-foreground leading-[1.06] mb-5"
+              />
+
+              <p className="text-base text-muted-foreground leading-relaxed max-w-xl mb-8">
+                Halo, saya <span className="font-medium text-foreground">{personalInfo.name}</span>.
+                Mahasiswa {education.degree.replace("S1 ", "")} di {education.institution} yang berfokus
+                pada pengembangan web full-stack dan aplikasi mobile Android.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3 mb-8">
+                <Link
+                  href="/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollToSection("proyek");
+                  }}
+                  className="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 rounded-full bg-foreground text-background text-sm font-medium hover:opacity-90 active:scale-[0.98] transition-all"
+                >
+                  <span>Lihat Proyek</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollToSection("kontak");
+                  }}
+                  className="min-h-[44px] inline-flex items-center justify-center px-6 rounded-full border border-foreground/20 bg-card/70 text-foreground text-sm font-medium hover:border-foreground/45 transition-all"
+                >
+                  <span>Hubungi Saya</span>
+                </Link>
+                <Link
+                  href="/cv"
+                  className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 rounded-full border border-foreground/20 bg-card/70 text-muted-foreground hover:text-foreground text-sm font-medium transition-all"
+                >
+                  <FileText className="w-4 h-4" aria-hidden="true" />
+                  <span>Lihat CV</span>
+                </Link>
+              </div>
+
+              <div className="flex items-center gap-5 text-xs text-muted-foreground">
+                {githubSocial && (
+                  <a href={githubSocial.url} target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors inline-flex items-center gap-1.5">
+                    <Github className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>{githubSocial.name}</span>
+                  </a>
+                )}
+                {linkedinSocial && (
+                  <a href={linkedinSocial.url} target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors inline-flex items-center gap-1.5">
+                    <Linkedin className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>{linkedinSocial.name}</span>
+                  </a>
+                )}
+                <a href={`mailto:${personalInfo.contact.email}`} className="hover:text-foreground transition-colors inline-flex items-center gap-1.5">
+                  <Mail className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{personalInfo.contact.email}</span>
+                </a>
+              </div>
+            </m.div>
+
+            {/* Beat 2: Right-aligned editorial spotlight while 3D prism pivots vertically on the left */}
+            <m.div
+              style={{ opacity: beat2Opacity, y: beat2Y }}
+              className="absolute inset-0 flex items-center justify-end pointer-events-none"
+            >
+              <div className="w-full max-w-lg pl-8">
+                <p className="text-xs font-medium uppercase tracking-widest cinematic-accent-text mb-3">
+                  Arsitektur &amp; Presisi
+                </p>
+                <p className="text-3xl xl:text-4xl font-medium tracking-[-0.025em] text-foreground leading-[1.15] mb-4">
+                  Dirancang ringan, terukur, dan siap dipakai di lingkungan produksi.
+                </p>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  {personalInfo.subBio}
+                </p>
+              </div>
+            </m.div>
+
+            {/* Beat 3: Key real proof metrics spotlight before entering #tentang */}
+            <m.div
+              style={{ opacity: beat3Opacity, y: beat3Y }}
+              className="absolute inset-0 flex items-center justify-center pointer-events-none"
+            >
+              <div className="text-center max-w-2xl">
+                <p className="text-xs font-medium uppercase tracking-widest cinematic-accent-text mb-3">
+                  Rekam Jejak Nyata
+                </p>
+                <p className="text-5xl xl:text-6xl font-medium tracking-[-0.03em] text-foreground mb-5 tabular-nums">
+                  {projects.length} Proyek · {certifications.length} Sertifikat
+                </p>
+                <p className="text-sm text-muted-foreground">
+                  {education.degree} · {education.institution} ({education.period})
+                </p>
+              </div>
+            </m.div>
+          </div>
+        </div>
+      </div>
+
+      {/* Tablet & Mobile: clean non-sticky cinematic hero (zero scroll trap) */}
+      <div className="lg:hidden pt-6 pb-14 sm:pt-12 sm:pb-20">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-muted-foreground mb-3">
+          <span className="font-medium cinematic-accent-text">{personalInfo.role}</span>
+          <span aria-hidden="true" className="text-foreground/25">/</span>
+          <span>{personalInfo.status}</span>
+        </div>
+        <CinematicRevealText
+          as="h1"
+          immediate
+          text={HERO_HEADLINE}
+          className="text-[clamp(1.85rem,6vw,2.75rem)] font-medium tracking-[-0.03em] text-foreground leading-[1.1] mb-4"
+        />
+        <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl mb-6">
+          Halo, saya <span className="font-medium text-foreground">{personalInfo.name}</span>.
+          Mahasiswa {education.degree.replace("S1 ", "")} di {education.institution}.
+        </p>
+        <div className="flex flex-col sm:flex-row flex-wrap gap-2.5">
+          <Link
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection("proyek");
+            }}
+            className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 rounded-full bg-foreground text-background text-sm font-medium"
+          >
+            <span>Lihat Proyek</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </Link>
+          <Link
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection("kontak");
+            }}
+            className="min-h-[44px] inline-flex items-center justify-center px-5 rounded-full border border-foreground/20 bg-card/70 text-foreground text-sm font-medium"
+          >
+            <span>Hubungi Saya</span>
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export default function Hero() {
   const [enableTilt, setEnableTilt] = useState(false);
+  const activeStyle = usePortfolioStyle();
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -43,8 +238,24 @@ export default function Hero() {
   const githubSocial = personalInfo.socials.find((s) => s.id === "github");
   const linkedinSocial = personalInfo.socials.find((s) => s.id === "linkedin");
 
+  if (activeStyle === "cinematic") {
+    return (
+      <CinematicHeroScrollytelling
+        githubSocial={githubSocial}
+        linkedinSocial={linkedinSocial}
+      />
+    );
+  }
+
   return (
-    <section id="beranda" className="pt-5 pb-12 sm:pt-12 sm:pb-20 lg:pt-16 lg:pb-24">
+    <section
+      id="beranda"
+      className={
+        activeStyle === "kinetic"
+          ? "pt-8 pb-16 sm:pt-14 sm:pb-24 lg:pt-20 lg:pb-28"
+          : "pt-5 pb-12 sm:pt-12 sm:pb-20 lg:pt-16 lg:pb-24"
+      }
+    >
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
         <m.div
           className="md:col-span-7 flex flex-col items-start order-2 md:order-1"
@@ -69,12 +280,36 @@ export default function Hero() {
             </span>
           </m.div>
 
-          <m.h1
-            variants={fadeUpVariant}
-            className="text-[clamp(1.75rem,4.5vw,3rem)] font-semibold tracking-[-0.025em] text-foreground leading-[1.12] mb-4 sm:mb-5"
-          >
-            Membangun aplikasi web full-stack dan Android yang rapi untuk penggunaan nyata.
-          </m.h1>
+          {activeStyle === "kinetic" ? (
+            <KineticTypewriterText
+              key="kinetic-hero-h1"
+              as="h1"
+              text={HERO_HEADLINE}
+              className="text-[clamp(2rem,5vw,3.45rem)] font-normal tracking-[-0.03em] text-foreground leading-[1.04] mb-5 sm:mb-6"
+            />
+          ) : (
+            <m.h1
+              key={`hero-h1-${activeStyle}`}
+              initial={
+                activeStyle === "neobrutalism"
+                  ? { opacity: 0, x: -12, y: -6 }
+                  : activeStyle === "nailong"
+                  ? { opacity: 0, scale: 0.94, y: 12 }
+                  : { opacity: 0, y: 16 }
+              }
+              animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+              transition={
+                activeStyle === "nailong"
+                  ? { type: "spring", stiffness: 300, damping: 18 }
+                  : activeStyle === "neobrutalism"
+                  ? { duration: 0.22, ease: "easeOut" }
+                  : { duration: 0.45, ease: [0.22, 1, 0.36, 1] }
+              }
+              className="text-[clamp(1.75rem,4.5vw,3rem)] font-semibold tracking-[-0.025em] text-foreground leading-[1.12] mb-4 sm:mb-5"
+            >
+              {HERO_HEADLINE}
+            </m.h1>
+          )}
 
           <m.p
             variants={fadeUpVariant}
@@ -158,10 +393,27 @@ export default function Hero() {
         </m.div>
 
         <m.div
+          key={`hero-portrait-${activeStyle}`}
           className="md:col-span-5 flex justify-start md:justify-end order-1 md:order-2 w-full"
-          initial={{ opacity: 0, scale: 0.97 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.45, ease: "easeOut" }}
+          initial={
+            activeStyle === "kinetic"
+              ? { opacity: 0, y: 92, scale: 0.94 }
+              : activeStyle === "nailong"
+              ? { opacity: 0, scale: 0.9, y: 16 }
+              : activeStyle === "neobrutalism"
+              ? { opacity: 0, x: 10, y: -10 }
+              : { opacity: 0, scale: 0.97 }
+          }
+          animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+          transition={
+            activeStyle === "kinetic"
+              ? { duration: 0.72, delay: 0.45, ease: [0.22, 1, 0.36, 1] }
+              : activeStyle === "nailong"
+              ? { type: "spring", stiffness: 280, damping: 17 }
+              : activeStyle === "neobrutalism"
+              ? { duration: 0.22, ease: "easeOut" }
+              : { duration: 0.5, ease: [0.22, 1, 0.36, 1] }
+          }
           style={enableTilt ? { perspective: 1000 } : undefined}
         >
           <m.div
@@ -186,7 +438,11 @@ export default function Hero() {
                 src={personalInfo.profileImage}
                 alt={personalInfo.name}
                 fill
-                className="object-cover object-center md:grayscale md:hover:grayscale-0 transition-[filter] duration-500"
+                className={`object-cover object-center transition-[filter] duration-500 ${
+                  activeStyle === "kinetic" || activeStyle === "nailong"
+                    ? ""
+                    : "md:grayscale md:hover:grayscale-0"
+                }`}
                 priority
                 fetchPriority="high"
                 sizes="(max-width: 768px) 96px, 300px"
@@ -208,7 +464,7 @@ export default function Hero() {
                   <MapPin className="w-3 h-3 shrink-0" aria-hidden="true" />
                   <span>{personalInfo.contact.location}</span>
                 </span>
-                <span>{education.shortInstitution}</span>
+                <span className="truncate">{education.shortInstitution}</span>
               </div>
             </div>
           </m.div>

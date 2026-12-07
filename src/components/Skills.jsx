@@ -6,6 +6,8 @@ import { m } from "framer-motion";
 import { skillCategories, additionalExpertise, projects } from "@/data/portfolioData";
 import { fadeUpVariant, staggerContainer, handleSpatialPointerMove } from "@/lib/animations";
 import { scrollToSection } from "@/lib/sectionNav";
+import { usePortfolioStyle } from "@/lib/usePortfolioStyle";
+import { CinematicRevealText, KineticMaskHeading } from "@/components/StyleMotionText";
 
 const countMatchingProjects = (query) => {
   if (!query) return 0;
@@ -42,7 +44,12 @@ function LevelGauge({ tier, level, projectCount }) {
 }
 
 export default function Skills() {
+  const activeStyle = usePortfolioStyle();
   const [activeDomain, setActiveDomain] = useState("all");
+  const [kineticTab, setKineticTab] = useState(skillCategories[0]?.id || "frontend");
+
+  const activeKineticCategory =
+    skillCategories.find((cat) => cat.id === kineticTab) || skillCategories[0];
 
   const visibleCategories =
     activeDomain === "all"
@@ -67,6 +74,105 @@ export default function Skills() {
         whileInView="visible"
         viewport={{ once: true, margin: "-60px" }}
       >
+        {activeStyle === "kinetic" ? (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start">
+            <div className="lg:col-span-5">
+              <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground mb-2">
+                Kemampuan Teknis
+              </p>
+              <KineticMaskHeading
+                key="kinetic-skills-split-h2"
+                as="h2"
+                text="Apa yang bisa saya bangun"
+                className="text-3xl sm:text-4xl lg:text-5xl tracking-tight text-foreground mb-5 leading-[1.04]"
+              />
+              <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+                Dari antarmuka web modern berbasis Next.js dan React, sistem informasi backend Laravel &amp; Node.js, hingga aplikasi mobile Android menggunakan Flutter dan Java.
+              </p>
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                Klik teknologi di kartu sebelah untuk langsung memfilter daftar proyek, atau buka{" "}
+                <Link
+                  href="/eksplorasi?tab=stack"
+                  className="font-medium text-foreground underline underline-offset-4 hover:opacity-75 transition-opacity"
+                >
+                  Stack Match Rekruter
+                </Link>
+                .
+              </p>
+            </div>
+
+            <div className="lg:col-span-7 spatial-panel rounded-[24px] p-5 sm:p-7">
+              <div
+                role="tablist"
+                aria-label="Kategori kemampuan interaktif"
+                className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-4 mb-5 border-b border-foreground/[0.1]"
+              >
+                {skillCategories.map((cat) => {
+                  const isTabActive = activeKineticCategory.id === cat.id;
+                  return (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isTabActive}
+                      onClick={() => setKineticTab(cat.id)}
+                      className={`min-h-[44px] sm:min-h-[38px] px-4 rounded-full text-xs font-medium uppercase tracking-wide whitespace-nowrap transition-all shrink-0 ${
+                        isTabActive
+                          ? "bg-[#141414] text-[#f5efe6] dark:bg-[#f5efe6] dark:text-[#141414]"
+                          : "text-muted-foreground hover:text-foreground hover:bg-foreground/[0.06]"
+                      }`}
+                    >
+                      {cat.shortLabel}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <m.div
+                key={activeKineticCategory.id}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground mb-1.5">
+                  {activeKineticCategory.index} · {activeKineticCategory.title}
+                </p>
+                <p className="text-sm sm:text-base text-foreground leading-relaxed mb-6">
+                  {activeKineticCategory.description}
+                </p>
+
+                <div className="flex flex-wrap gap-2">
+                  {activeKineticCategory.skills.map((skill) => {
+                    const matchCount = countMatchingProjects(skill.projectQuery);
+                    const isInteractive = matchCount > 0;
+                    if (isInteractive) {
+                      return (
+                        <button
+                          key={skill.name}
+                          type="button"
+                          onClick={() => handleSkillClick(skill.projectQuery)}
+                          className="min-h-[44px] sm:min-h-[36px] inline-flex items-center gap-2 px-4 rounded-full bg-[#141414] text-[#f5efe6] dark:bg-[#f5efe6] dark:text-[#141414] text-xs font-medium hover:opacity-85 active:scale-[0.98] transition-all"
+                        >
+                          <span>{skill.name}</span>
+                          <span className="opacity-70 tabular-nums">({matchCount})</span>
+                        </button>
+                      );
+                    }
+                    return (
+                      <span
+                        key={skill.name}
+                        className="min-h-[36px] inline-flex items-center px-4 rounded-full border border-foreground/15 text-foreground text-xs font-medium"
+                      >
+                        {skill.name}
+                      </span>
+                    );
+                  })}
+                </div>
+              </m.div>
+            </div>
+          </div>
+        ) : (
+        <>
         <m.div
           variants={fadeUpVariant}
           className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8 sm:mb-12"
@@ -75,9 +181,25 @@ export default function Skills() {
             <p className="text-xs font-medium tracking-wide text-muted-foreground mb-2">
               Kemampuan Teknis
             </p>
-            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
-              Teknologi &amp; keahlian
-            </h2>
+            {activeStyle === "cinematic" ? (
+              <CinematicRevealText
+                key="cinematic-skills-h2"
+                as="h2"
+                text="Teknologi & keahlian"
+                className="text-2xl sm:text-4xl font-medium tracking-tight text-foreground"
+              />
+            ) : activeStyle === "kinetic" ? (
+              <KineticMaskHeading
+                key="kinetic-skills-h2"
+                as="h2"
+                text="Teknologi & keahlian"
+                className="text-2xl sm:text-4xl tracking-tight text-foreground"
+              />
+            ) : (
+              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
+                Teknologi &amp; keahlian
+              </h2>
+            )}
             <p className="text-xs sm:text-sm text-muted-foreground mt-1.5">
               Klik teknologi yang memiliki jumlah proyek untuk langsung memfilter daftar proyek, atau buka{" "}
               <Link
@@ -263,6 +385,8 @@ export default function Skills() {
             ))}
           </div>
         </m.div>
+        </>
+        )}
       </m.div>
     </section>
   );
