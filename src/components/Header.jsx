@@ -80,6 +80,7 @@ export default function Header() {
     if (!isMenuOpen) return;
 
     document.documentElement.style.overflow = "hidden";
+    document.documentElement.dataset.navOpen = "true";
     window.__lenis?.stop();
 
     const frame = requestAnimationFrame(() => {
@@ -99,6 +100,7 @@ export default function Header() {
       cancelAnimationFrame(frame);
       window.removeEventListener("keydown", handleDrawerKeyDown);
       document.documentElement.style.overflow = "";
+      delete document.documentElement.dataset.navOpen;
       window.__lenis?.start();
     };
   }, [isMenuOpen]);
@@ -150,21 +152,21 @@ export default function Header() {
         Lewati ke konten utama
       </a>
       <header className="fixed top-0 inset-x-0 z-50 bg-background/85 backdrop-blur-md border-b border-foreground/[0.07] transition-colors">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-3">
+        <div className="motion-header-inner max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-3">
           <Link
             href="/"
             onClick={(e) => handleSectionLink(e, "beranda")}
             className="min-h-[44px] inline-flex items-center group min-w-0"
           >
-            <span className="font-semibold text-sm sm:text-base text-foreground tracking-tight group-hover:opacity-75 transition-opacity truncate lg:hidden">
+            <span className="brand-short font-semibold text-sm sm:text-base text-foreground tracking-tight group-hover:opacity-75 transition-opacity truncate lg:hidden">
               {personalInfo.brandName}
             </span>
-            <span className="hidden lg:inline font-semibold text-base text-foreground tracking-tight group-hover:opacity-75 transition-opacity whitespace-nowrap">
+            <span className="brand-full hidden lg:inline font-semibold text-base text-foreground tracking-tight group-hover:opacity-75 transition-opacity whitespace-nowrap">
               {personalInfo.name}
             </span>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-0.5" aria-label="Navigasi utama">
+          <nav className="primary-nav hidden md:flex items-center gap-0.5" aria-label="Navigasi utama">
             {navItems.map((item) => {
               const isActive = isNavItemActive(item);
               return (
@@ -238,6 +240,7 @@ export default function Header() {
             </button>
 
             <Link
+              id="header-contact-link"
               href="/"
               onClick={(e) => handleSectionLink(e, "kontak")}
               className="hidden md:inline-flex items-center justify-center min-h-[38px] px-4 rounded-xl text-xs font-medium bg-foreground text-background hover:opacity-90 active:scale-[0.98] transition-all"
@@ -252,6 +255,7 @@ export default function Header() {
               aria-expanded={isMenuOpen}
               aria-controls="mobile-nav-drawer"
               aria-label={isMenuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
+              id="style-menu-trigger"
               className="md:hidden min-h-[44px] px-3.5 rounded-xl inline-flex items-center justify-center gap-1.5 text-xs font-medium text-foreground bg-card/70 hover:bg-foreground/[0.06] active:scale-[0.97] border border-foreground/[0.08] transition-all"
             >
               {isMenuOpen ? (
@@ -289,13 +293,13 @@ export default function Header() {
           id="mobile-nav-drawer"
           role="dialog"
           aria-modal="true"
-          aria-label="Menu navigasi seluler"
+          aria-label="Menu navigasi"
           onKeyDown={(e) => trapFocusKeyDown(e, e.currentTarget)}
-          className="fixed inset-0 z-40 h-[100dvh] md:hidden bg-background/95 backdrop-blur-md flex flex-col justify-between pt-20 pb-[max(2rem,env(safe-area-inset-bottom))] px-5 overflow-y-auto overscroll-contain"
+          className="motion-nav-drawer fixed inset-0 z-40 h-[100dvh] md:hidden bg-background/95 backdrop-blur-md flex flex-col justify-between pt-20 pb-[max(2rem,env(safe-area-inset-bottom))] px-5 overflow-y-auto overscroll-contain"
         >
           <nav
             className="flex flex-col divide-y divide-foreground/[0.07] border-t border-b border-foreground/[0.07]"
-            aria-label="Navigasi seluler"
+            aria-label="Navigasi utama"
           >
             {navItems.map((item, idx) => {
               const isActive = isNavItemActive(item);

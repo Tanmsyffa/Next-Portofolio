@@ -12,6 +12,8 @@ import ScrollMediaFrame from "@/components/ScrollMediaFrame";
 
 const HERO_HEADLINE =
   "Membangun aplikasi web full-stack dan Android yang rapi untuk penggunaan nyata.";
+const KINETIC_HEADLINE =
+  "Saya merancang web dan Android untuk penggunaan nyata.";
 
 function CinematicHeroScrollytelling({ githubSocial, linkedinSocial }) {
   const stageRef = useRef(null);
@@ -46,10 +48,10 @@ function CinematicHeroScrollytelling({ githubSocial, linkedinSocial }) {
             {/* Beat 1: Balanced 2-column Hero statement + Portrait Card */}
             <m.div
               style={{ opacity: beat1Opacity, y: beat1Y, pointerEvents: beat1PointerEvents }}
-              className="absolute inset-0 grid grid-cols-12 gap-10 items-center"
+              className="cinematic-hero-beat absolute inset-0 grid grid-cols-12 gap-10 items-center"
             >
-              <div className="col-span-7 flex flex-col justify-center">
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-muted-foreground mb-4">
+              <div className="cinematic-hero-copy col-span-7 flex flex-col justify-center">
+                <div className="cinematic-hero-meta flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-muted-foreground mb-4">
                   <span className="font-medium cinematic-accent-text">{personalInfo.role}</span>
                   <span aria-hidden="true" className="text-foreground/25">/</span>
                   <span className="inline-flex items-center gap-1.5 font-medium">
@@ -65,10 +67,10 @@ function CinematicHeroScrollytelling({ githubSocial, linkedinSocial }) {
                   as="h1"
                   immediate
                   text={HERO_HEADLINE}
-                  className="text-[clamp(2.25rem,4.1vw,3.35rem)] font-medium tracking-[-0.03em] text-foreground leading-[1.08] mb-5"
+                  className="cinematic-hero-title text-[clamp(2.25rem,4.1vw,3.35rem)] font-medium tracking-[-0.03em] text-foreground leading-[1.08] mb-5"
                 />
 
-                <p className="text-base text-muted-foreground leading-relaxed max-w-xl mb-8">
+                <p className="cinematic-hero-description text-base text-muted-foreground leading-relaxed max-w-xl mb-8">
                   Halo, saya <span className="font-medium text-foreground">{personalInfo.name}</span>.
                   Mahasiswa {education.degree.replace("S1 ", "")} di {education.institution} yang berfokus
                   pada pengembangan web full-stack dan aplikasi mobile Android.
@@ -125,9 +127,9 @@ function CinematicHeroScrollytelling({ githubSocial, linkedinSocial }) {
                 </div>
               </div>
 
-              <m.div style={{ y: beat1PortraitY }} className="col-span-5 flex justify-end will-change-transform">
+              <m.div style={{ y: beat1PortraitY }} className="cinematic-hero-portrait col-span-5 flex justify-end will-change-transform">
                 <div className="spatial-panel w-full max-w-[300px] rounded-2xl p-3">
-                  <div className="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-secondary">
+                  <div className="cinematic-portrait-image relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-secondary">
                     <m.div
                       style={{ scale: beat1ImageScale }}
                       className="relative w-full h-full will-change-transform"
@@ -505,15 +507,15 @@ function StandardHero({ activeStyle, githubSocial, linkedinSocial }) {
     <section
       id="beranda"
       ref={heroSectionRef}
-      className={
+      className={`motion-hero motion-hero-${activeStyle} ${
         activeStyle === "kinetic"
           ? "pt-8 pb-16 sm:pt-14 sm:pb-24 lg:pt-20 lg:pb-28"
           : "pt-5 pb-12 sm:pt-12 sm:pb-20 lg:pt-16 lg:pb-24"
-      }
+      }`}
     >
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
         <m.div
-          className="md:col-span-7 flex flex-col items-start order-2 md:order-1"
+          className={`hero-copy md:col-span-7 flex flex-col items-start order-2 md:order-1 ${activeStyle === "kinetic" ? "kinetic-hero-copy" : ""}`}
           variants={staggerContainer(0.07, 0.04)}
           initial="hidden"
           animate="visible"
@@ -540,8 +542,8 @@ function StandardHero({ activeStyle, githubSocial, linkedinSocial }) {
             <KineticTypewriterText
               key="kinetic-hero-h1"
               as="h1"
-              text={HERO_HEADLINE}
-              className="text-[clamp(2rem,5vw,3.45rem)] font-normal tracking-[-0.03em] text-foreground leading-[1.04] mb-5 sm:mb-6"
+              text={KINETIC_HEADLINE}
+              className="kinetic-hero-title text-[clamp(2rem,5vw,3.45rem)] font-normal tracking-[-0.03em] text-foreground leading-[1.04] mb-5 sm:mb-6"
             />
           ) : (
             <m.h1
@@ -650,7 +652,7 @@ function StandardHero({ activeStyle, githubSocial, linkedinSocial }) {
 
         <m.div
           key={`hero-portrait-${activeStyle}`}
-          className="md:col-span-5 flex justify-start md:justify-end order-1 md:order-2 w-full"
+          className={`hero-portrait md:col-span-5 flex justify-start md:justify-end order-1 md:order-2 w-full ${activeStyle === "kinetic" ? "kinetic-hero-portrait" : ""}`}
           initial={
             activeStyle === "kinetic"
               ? { opacity: 0, y: 92, scale: 0.94 }

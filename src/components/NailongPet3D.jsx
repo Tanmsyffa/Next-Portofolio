@@ -49,6 +49,7 @@ export default function NailongPet3D() {
   const [pose, setPose] = useState("wave");
   const [message, setMessage] = useState("Halo! Aku Nailong, selamat datang di portofolio Sultan!");
   const [bubbleVisible, setBubbleVisible] = useState(true);
+  const [hasInteracted, setHasInteracted] = useState(false);
   const [bouncing, setBouncing] = useState(false);
   const cycleIndexRef = useRef(0);
   const idleTimerRef = useRef(null);
@@ -76,7 +77,8 @@ export default function NailongPet3D() {
       setActive(isNailong);
       if (isNailong) {
         setMinimized(false);
-        setBubbleVisible(true);
+        setBubbleVisible(window.innerWidth > 480);
+        setHasInteracted(false);
         setPose("wave");
         setMessage("Halo! Aku Nailong, selamat datang di portofolio Sultan!");
         triggerBounce();
@@ -142,6 +144,7 @@ export default function NailongPet3D() {
     setPose(next.pose);
     setMessage(next.message);
     setBubbleVisible(true);
+    setHasInteracted(true);
     triggerBounce();
   };
 
@@ -180,13 +183,14 @@ export default function NailongPet3D() {
   return (
     <aside
       aria-label="Maskot 3D Nailong penyambut pengunjung"
-      className="no-print fixed right-3 sm:right-5 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-[60] flex flex-col items-end pointer-events-none"
+      className="nailong-widget no-print fixed right-3 sm:right-5 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-[60] flex flex-col items-end pointer-events-none"
     >
       {bubbleVisible && (
         <div
+          className="nailong-bubble pointer-events-auto mb-1.5 max-w-[236px] sm:max-w-[268px] rounded-2xl border-2 border-amber-400/60 dark:border-amber-400/35 bg-card text-foreground shadow-lg px-3.5 py-2.5 text-xs leading-relaxed"
+          data-user-open={hasInteracted ? "true" : "false"}
           role="status"
           aria-live="polite"
-          className="pointer-events-auto mb-1.5 max-w-[236px] sm:max-w-[268px] rounded-2xl border-2 border-amber-400/60 dark:border-amber-400/35 bg-card text-foreground shadow-lg px-3.5 py-2.5 text-xs leading-relaxed"
         >
           <div className="flex items-start justify-between gap-1.5">
             <p className="font-medium">{message}</p>
@@ -223,7 +227,7 @@ export default function NailongPet3D() {
             }
             transition={bouncing ? { duration: 0.46, times: [0, 0.35, 0.7, 1], ease: [0.2, 0.8, 0.2, 1] } : { type: "spring", stiffness: 320, damping: 22 }}
             style={motionEnabled ? { rotateX, rotateY } : undefined}
-            className="relative block w-[132px] h-[132px] sm:w-[164px] sm:h-[164px]"
+            className="nailong-pet-figure relative block w-[132px] h-[132px] sm:w-[164px] sm:h-[164px]"
           >
             <m.div
               animate={
