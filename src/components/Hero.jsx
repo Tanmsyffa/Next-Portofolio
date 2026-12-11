@@ -468,9 +468,10 @@ function StandardHero({ activeStyle, githubSocial, linkedinSocial }) {
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     const mqReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const updateScrollSync = () => {
-      setEnableTilt(finePointer && !mqReduced.matches);
+      const fullMotion = ["cinematic", "kinetic", "nailong"].includes(activeStyle);
+      setEnableTilt(finePointer && (fullMotion || !mqReduced.matches));
       setKineticMotion({
-        enabled: !mqReduced.matches,
+        enabled: fullMotion || !mqReduced.matches,
         isMobile: window.innerWidth < 1024,
       });
     };
@@ -481,7 +482,7 @@ function StandardHero({ activeStyle, githubSocial, linkedinSocial }) {
       mqReduced.removeEventListener?.("change", updateScrollSync);
       window.removeEventListener("resize", updateScrollSync);
     };
-  }, []);
+  }, [activeStyle]);
 
   const handleMouseMove = (e) => {
     if (!enableTilt) return;

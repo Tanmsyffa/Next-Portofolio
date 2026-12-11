@@ -66,9 +66,10 @@ export default function ThreeBackground() {
 
       const isMobile = window.innerWidth < 768;
       let isCompactMotionViewport = window.matchMedia("(max-width: 1023px)").matches;
-      let prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
       const initialDark = document.documentElement.classList.contains("dark");
       styleRef.current = getCurrentStyle();
+      let prefersReducedMotion = reducedMotionQuery.matches && !MOTION_STYLES.has(styleRef.current);
       const initialStyleMeta = getStyleMeta(styleRef.current);
       userPausedRef.current = Boolean(window.__bgPaused);
       modeRef.current = VALID_MODES.has(window.__bgMode) ? window.__bgMode : "terrain";
@@ -698,6 +699,7 @@ export default function ThreeBackground() {
       const onStyleChange = (event) => {
         const nextStyle = event.detail?.style || getCurrentStyle();
         styleRef.current = nextStyle;
+        prefersReducedMotion = reducedMotionQuery.matches && !MOTION_STYLES.has(nextStyle);
         renderer.setPixelRatio(getPixelRatio(nextStyle));
         customModeOverrideRef.current = false;
         const meta = getStyleMeta(nextStyle);
@@ -722,12 +724,16 @@ export default function ThreeBackground() {
           camera.position.set(0, 5, 30);
         }
         renderOnce();
+        if (prefersReducedMotion) {
+          stopLoop();
+        } else {
+          startLoop();
+        }
       };
       window.addEventListener("portfolio:style-change", onStyleChange);
 
-      const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
       const onReducedMotionChange = (event) => {
-        prefersReducedMotion = event.matches;
+        prefersReducedMotion = event.matches && !MOTION_STYLES.has(styleRef.current);
         if (prefersReducedMotion) {
           stopLoop();
           renderOnce();

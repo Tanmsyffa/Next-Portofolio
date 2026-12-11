@@ -3,21 +3,18 @@ import { m, useScroll, useTransform } from "framer-motion";
 
 function EnhancedScrollMedia({ activeStyle, className, intensity, children }) {
   const frameRef = useRef(null);
-  const [motionState, setMotionState] = useState({ enabled: false, isMobile: false });
+  const [motionState, setMotionState] = useState({ enabled: true, isMobile: false });
 
   useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     const update = () => {
       setMotionState({
-        enabled: !mq.matches,
+        enabled: true,
         isMobile: window.innerWidth < 1024,
       });
     };
     update();
-    mq.addEventListener?.("change", update);
     window.addEventListener("resize", update);
     return () => {
-      mq.removeEventListener?.("change", update);
       window.removeEventListener("resize", update);
     };
   }, []);
@@ -72,7 +69,7 @@ function EnhancedScrollMedia({ activeStyle, className, intensity, children }) {
 /**
  * Scroll-synchronized media wrapper for the three motion-led portfolio styles.
  * Works smoothly across desktop, tablet, and mobile (GPU transform only),
- * and disables automatically under prefers-reduced-motion.
+ * with the full motion sequence kept on every screen size.
  */
 export default function ScrollMediaFrame({
   activeStyle,

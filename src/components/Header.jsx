@@ -280,7 +280,7 @@ export default function Header() {
       <div
         ref={verticalProgressRef}
         aria-hidden="true"
-        className="kinetic-vertical-rail hidden fixed top-0 right-0 bottom-0 w-1 bg-[#cc2417] origin-top z-[55] pointer-events-none will-change-transform"
+        className="style-vertical-rail hidden fixed top-0 right-0 bottom-0 w-1 origin-top z-[55] pointer-events-none will-change-transform"
         style={{ transform: "scaleY(0)" }}
       />
 

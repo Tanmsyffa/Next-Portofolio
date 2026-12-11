@@ -38,7 +38,7 @@ Six switchable UI design-movement styles (`Minimalism`, `Neobrutalism`, `Cinemat
 - **Kinetic Studio** uses staggered movement, decisive changes in direction, and controlled overshoot to give project and type transitions a tactile editorial rhythm.
 - **Nailong 3D** uses anticipation, squash and stretch, follow-through, scroll-reactive media, and tap reactions so the mascot feels responsive and playful.
 - Mobile and tablet keep each style's composition and motion sequence. They reduce render resolution, geometry detail, and frame rate instead of removing scene elements or interactions.
-- All three styles respect `prefers-reduced-motion`; ambient motion can be paused where a pause control is provided.
+- All three styles keep their full motion sequence; ambient motion can be paused with the visible pause control where provided.
 
 ## Status & Surface Rules
 - Real status indicator only: Emerald (`#34D399` dark / `#047857` light, static dot without pulse) for availability and copied confirmation; Red (`#F87171` dark / `#B91C1C` light) for form validation errors.

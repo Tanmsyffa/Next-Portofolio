@@ -46,7 +46,6 @@ export default function NailongPet3D() {
   const [active, setActive] = useState(false);
   const [minimized, setMinimized] = useState(false);
   const [paused, setPaused] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
   const [pose, setPose] = useState("wave");
   const [message, setMessage] = useState("Halo! Aku Nailong, selamat datang di portofolio Sultan!");
   const [bubbleVisible, setBubbleVisible] = useState(true);
@@ -69,14 +68,6 @@ export default function NailongPet3D() {
       setBouncing(false);
     }, 260);
   };
-
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReducedMotion(mq.matches);
-    const onMqChange = (e) => setReducedMotion(e.matches);
-    mq.addEventListener?.("change", onMqChange);
-    return () => mq.removeEventListener?.("change", onMqChange);
-  }, []);
 
   useEffect(() => {
     const syncStyle = (nextStyle) => {
@@ -102,7 +93,7 @@ export default function NailongPet3D() {
   }, []);
 
   useEffect(() => {
-    if (!active || minimized || paused || reducedMotion) return;
+    if (!active || minimized || paused) return;
 
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     if (!finePointer) return;
@@ -117,21 +108,21 @@ export default function NailongPet3D() {
       mouseX.set(0);
       mouseY.set(0);
     };
-  }, [active, minimized, paused, reducedMotion, mouseX, mouseY]);
+  }, [active, minimized, paused, mouseX, mouseY]);
 
   // Return calmly to idle after welcome or reaction pose
   useEffect(() => {
-    if (!active || minimized || paused || reducedMotion || pose === "idle") return;
+    if (!active || minimized || paused || pose === "idle") return;
     clearTimeout(idleTimerRef.current);
     idleTimerRef.current = setTimeout(() => {
       setPose("idle");
     }, 3400);
     return () => clearTimeout(idleTimerRef.current);
-  }, [active, minimized, paused, reducedMotion, pose, message]);
+  }, [active, minimized, paused, pose, message]);
 
   // Gentle occasional lively pose while idle
   useEffect(() => {
-    if (!active || minimized || paused || reducedMotion) return;
+    if (!active || minimized || paused) return;
     const interval = setInterval(() => {
       setPose((current) => {
         if (current !== "idle") return current;
@@ -139,11 +130,11 @@ export default function NailongPet3D() {
       });
     }, 11000);
     return () => clearInterval(interval);
-  }, [active, minimized, paused, reducedMotion]);
+  }, [active, minimized, paused]);
 
   if (!active) return null;
 
-  const motionEnabled = !paused && !reducedMotion;
+  const motionEnabled = !paused;
 
   const handleInteract = () => {
     const next = INTERACT_CYCLE[cycleIndexRef.current % INTERACT_CYCLE.length];

@@ -68,6 +68,7 @@ const ibmPlexSans = IBM_Plex_Sans({
 });
 
 const FONT_VARS = `${outfit.variable} ${fredoka.variable} ${plusJakarta.variable} ${newsreader.variable} ${ibmPlexSans.variable}`;
+const FULL_MOTION_STYLES = new Set(["cinematic", "kinetic", "nailong"]);
 
 function getPageTransition(styleId) {
   if (styleId === "cinematic") {
@@ -118,6 +119,7 @@ function MyApp({ Component, pageProps }) {
   const activeStyle = usePortfolioStyle();
   const [styleCurtainTick, setStyleCurtainTick] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const fullMotion = FULL_MOTION_STYLES.has(activeStyle);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -125,8 +127,8 @@ function MyApp({ Component, pageProps }) {
     const onMq = (e) => setReducedMotion(e.matches);
     mq.addEventListener?.("change", onMq);
 
-    const onStyleChange = () => {
-      if (mq.matches) return;
+    const onStyleChange = (event) => {
+      if (mq.matches && !FULL_MOTION_STYLES.has(event.detail?.style)) return;
       setStyleCurtainTick((n) => n + 1);
     };
     window.addEventListener("portfolio:style-change", onStyleChange);
@@ -150,7 +152,7 @@ function MyApp({ Component, pageProps }) {
         <meta property="og:locale" content="id_ID" />
         <meta property="og:site_name" content="Sultan Tammam Musyaffa" />
       </Head>
-      <MotionConfig reducedMotion="user">
+              <MotionConfig reducedMotion={fullMotion ? "never" : "user"}>
         <LazyMotion features={domAnimation} strict>
           <SmoothScroll>
             <div
@@ -161,7 +163,7 @@ function MyApp({ Component, pageProps }) {
               <ShaderStudio />
               <InteractiveCli />
               <NailongPet3D />
-              {!reducedMotion &&
+              {(fullMotion || !reducedMotion) &&
                 (styleCurtainTick > 0 || activeStyle === "cinematic" || activeStyle === "kinetic") && (
                 <m.div
                   key={`curtain-${routeKey}-${styleCurtainTick}`}

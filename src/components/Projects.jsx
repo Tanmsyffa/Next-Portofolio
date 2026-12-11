@@ -12,7 +12,7 @@ import {
   X,
   ArrowUpRight,
 } from "lucide-react";
-import { m, useReducedMotion } from "framer-motion";
+import { m } from "framer-motion";
 import { projects, projectCategories } from "@/data/portfolioData";
 import { fadeUpVariant, staggerContainer, handleSpatialPointerMove } from "@/lib/animations";
 import { trapFocusKeyDown } from "@/lib/focusTrap";
@@ -23,15 +23,14 @@ import ScrollMediaFrame from "@/components/ScrollMediaFrame";
 const ITEMS_PER_PAGE = 6;
 
 function ProjectCardShell({ activeStyle, index, className, onMouseMove, children }) {
-  const shouldReduceMotion = useReducedMotion();
   if (activeStyle === "kinetic") {
     return (
       <m.article
         onMouseMove={onMouseMove}
-        initial={shouldReduceMotion ? false : { opacity: 0, y: 40 }}
+        initial={{ opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.12 }}
-        transition={{ duration: shouldReduceMotion ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         style={{ zIndex: index + 1 }}
         className={className}
       >
@@ -44,10 +43,10 @@ function ProjectCardShell({ activeStyle, index, className, onMouseMove, children
     return (
       <m.article
         onMouseMove={onMouseMove}
-        initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
+        initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-40px" }}
-        transition={{ duration: shouldReduceMotion ? 0 : 0.55, delay: shouldReduceMotion ? 0 : Math.min(index * 0.06, 0.18), ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.55, delay: Math.min(index * 0.06, 0.18), ease: [0.22, 1, 0.36, 1] }}
         className={className}
       >
         {children}
@@ -59,12 +58,12 @@ function ProjectCardShell({ activeStyle, index, className, onMouseMove, children
     return (
       <m.article
         onMouseMove={onMouseMove}
-        initial={shouldReduceMotion ? false : { opacity: 0, y: 28, scale: 0.975 }}
+        initial={{ opacity: 0, y: 28, scale: 0.975 }}
         whileInView={{ opacity: 1, y: 0, scale: 1 }}
         viewport={{ once: true, amount: 0.14 }}
         transition={{
-          duration: shouldReduceMotion ? 0 : 0.62,
-          delay: shouldReduceMotion ? 0 : Math.min(index * 0.055, 0.22),
+          duration: 0.62,
+          delay: Math.min(index * 0.055, 0.22),
           ease: [0.18, 0.82, 0.24, 1],
         }}
         className={className}

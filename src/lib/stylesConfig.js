@@ -29,7 +29,7 @@ export const PORTFOLIO_STYLES = [
   {
     id: "cinematic",
     label: "Cinematic 3D",
-    subtitle: "Scrollytelling gelap & cyan · Outfit",
+    subtitle: "Motion editorial · depth & cyan",
     keywords: "cinematic ori koji 3d scrollytelling gelap cyan dark showcase outfit",
     swatchLight: "#0369a1",
     swatchDark: "#38c7f4",
@@ -41,7 +41,7 @@ export const PORTFOLIO_STYLES = [
   {
     id: "kinetic",
     label: "Kinetic Studio",
-    subtitle: "Stacking cards & editorial · Jakarta",
+    subtitle: "Scroll rhythm · masks & vermilion",
     keywords: "kinetic calumcc editorial stacking cards cream merah vermilion studio jakarta",
     swatchLight: "#cc2417",
     swatchDark: "#f04435",
@@ -65,7 +65,7 @@ export const PORTFOLIO_STYLES = [
   {
     id: "nailong",
     label: "Nailong 3D",
-    subtitle: "Claymorphism & Pet 3D · Fredoka",
+    subtitle: "Clay world · playful scroll motion",
     keywords: "nailong claymorphism clay 3d pet naga dino lucu fredoka",
     swatchLight: "#f6c428",
     swatchDark: "#f7c948",

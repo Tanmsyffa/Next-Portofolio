@@ -2,12 +2,16 @@ import React, { useEffect } from "react";
 import { useRouter } from "next/router";
 import Lenis from "lenis";
 import { consumePendingSectionScroll, scrollToSection } from "@/lib/sectionNav";
+import { usePortfolioStyle } from "@/lib/usePortfolioStyle";
 
 export default function SmoothScroll({ children }) {
   const router = useRouter();
+  const activeStyle = usePortfolioStyle();
 
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const prefersReducedMotion =
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+      !["cinematic", "kinetic", "nailong"].includes(activeStyle);
 
     let lenis = null;
     if (!prefersReducedMotion) {
@@ -52,7 +56,7 @@ export default function SmoothScroll({ children }) {
         delete window.__lenis;
       }
     };
-  }, []);
+  }, [activeStyle]);
 
   // Resolve cross-page section scrolls and clean any legacy hash URLs on /
   useEffect(() => {

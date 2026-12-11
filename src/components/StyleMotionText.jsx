@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import { m, useScroll, useTransform } from "framer-motion";
 
 function CinematicScrollWord({ word, progress, range }) {
@@ -9,15 +9,10 @@ function CinematicScrollWord({ word, progress, range }) {
 
 /**
  * Scroll-illuminated word-by-word reveal inspired by ori-koji-global.webflow.io.
- * Falls back immediately to full opacity under prefers-reduced-motion.
+ * Reveals each word with a soft masked lift tied to scroll.
  */
 export function CinematicRevealText({ text, className = "", as = "h2", immediate = false }) {
   const ref = useRef(null);
-  const [reduced, setReduced] = useState(false);
-
-  useEffect(() => {
-    setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  }, []);
 
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -26,14 +21,6 @@ export function CinematicRevealText({ text, className = "", as = "h2", immediate
 
   const Tag = as;
   const words = text.split(" ");
-
-  if (reduced) {
-    return (
-      <Tag ref={ref} className={className}>
-        {text}
-      </Tag>
-    );
-  }
 
   if (immediate) {
     return (
@@ -87,12 +74,6 @@ export function KineticTypewriterText({ text, className = "", as = "h1" }) {
   const [done, setDone] = useState(true);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setVisibleCount(text.length);
-      setDone(true);
-      return;
-    }
-
     setVisibleCount(0);
     setDone(false);
     let current = 0;
