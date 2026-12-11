@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { m, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { AnimatePresence, m, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { Pause, Play, X } from "lucide-react";
 import { getCurrentStyle } from "@/lib/stylesConfig";
 import { projects } from "@/data/portfolioData";
@@ -121,13 +121,13 @@ export default function NailongPet3D() {
 
   // Return calmly to idle after welcome or reaction pose
   useEffect(() => {
-    if (!active || minimized || pose === "idle") return;
+    if (!active || minimized || paused || reducedMotion || pose === "idle") return;
     clearTimeout(idleTimerRef.current);
     idleTimerRef.current = setTimeout(() => {
       setPose("idle");
     }, 3400);
     return () => clearTimeout(idleTimerRef.current);
-  }, [active, minimized, pose, message]);
+  }, [active, minimized, paused, reducedMotion, pose, message]);
 
   // Gentle occasional lively pose while idle
   useEffect(() => {
@@ -225,13 +225,12 @@ export default function NailongPet3D() {
           <m.div
             animate={
               motionEnabled
-                ? {
-                    scale: bouncing ? 1.09 : 1,
-                    y: bouncing ? -10 : 0,
-                  }
-                : { scale: 1, y: 0 }
+                ? bouncing
+                  ? { scaleX: [1, 0.9, 1.06, 1], scaleY: [1, 1.12, 0.96, 1], y: [0, -12, 2, 0], rotateZ: [0, -3, 2, 0] }
+                  : { scaleX: 1, scaleY: 1, y: 0, rotateZ: 0 }
+                : { scaleX: 1, scaleY: 1, y: 0, rotateZ: 0 }
             }
-            transition={{ type: "spring", stiffness: 360, damping: 18 }}
+            transition={bouncing ? { duration: 0.46, times: [0, 0.35, 0.7, 1], ease: [0.2, 0.8, 0.2, 1] } : { type: "spring", stiffness: 320, damping: 22 }}
             style={motionEnabled ? { rotateX, rotateY } : undefined}
             className="relative block w-[132px] h-[132px] sm:w-[164px] sm:h-[164px]"
           >
@@ -255,22 +254,23 @@ export default function NailongPet3D() {
               }
               className="relative block w-full h-full"
             >
-              {Object.entries(POSES).map(([key, item]) => (
-                <img
-                  key={key}
-                  src={item.src}
-                  alt={pose === key ? item.alt : ""}
-                  aria-hidden={pose !== key}
+              <AnimatePresence mode="wait" initial={false}>
+                <m.img
+                  key={pose}
+                  src={POSES[pose].src}
+                  alt={POSES[pose].alt}
                   width={164}
                   height={164}
                   loading="eager"
                   decoding="async"
                   draggable={false}
-                  className={`absolute inset-0 w-full h-full object-contain transition-opacity duration-200 select-none drop-shadow-[0_12px_14px_rgba(43,29,18,0.28)] ${
-                    pose === key ? "opacity-100" : "opacity-0 pointer-events-none"
-                  }`}
+                  initial={motionEnabled ? { opacity: 0, scale: 0.92, y: 5 } : false}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={motionEnabled ? { opacity: 0, scale: 1.04, y: -3 } : { opacity: 0 }}
+                  transition={{ duration: motionEnabled ? 0.22 : 0, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute inset-0 w-full h-full object-contain select-none drop-shadow-[0_12px_14px_rgba(43,29,18,0.28)]"
                 />
-              ))}
+              </AnimatePresence>
             </m.div>
           </m.div>
         </button>

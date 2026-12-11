@@ -39,6 +39,7 @@ const TERRAIN_FRAGMENT_SHADER = `
 `;
 
 const VALID_MODES = new Set(["terrain", "sphere", "torus"]);
+const MOTION_STYLES = new Set(["cinematic", "kinetic", "nailong"]);
 
 export default function ThreeBackground() {
   const containerRef = useRef(null);
@@ -64,7 +65,8 @@ export default function ThreeBackground() {
       if (cancelled || !containerRef.current) return;
 
       const isMobile = window.innerWidth < 768;
-      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let isCompactMotionViewport = window.matchMedia("(max-width: 1023px)").matches;
+      let prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const initialDark = document.documentElement.classList.contains("dark");
       styleRef.current = getCurrentStyle();
       const initialStyleMeta = getStyleMeta(styleRef.current);
@@ -80,12 +82,25 @@ export default function ThreeBackground() {
         customOpacityRef.current = savedConfig.opacity;
       }
 
+      const getPixelRatio = (styleId) => {
+        const cap =
+          isCompactMotionViewport && MOTION_STYLES.has(styleId)
+            ? 1.2
+            : isMobile
+            ? 1.5
+            : 2;
+        return Math.min(window.devicePixelRatio || 1, cap);
+      };
+
       let renderer;
       try {
         renderer = new THREE.WebGLRenderer({
           alpha: true,
-          antialias: !isMobile,
-          powerPreference: "high-performance",
+          antialias: !(isCompactMotionViewport && MOTION_STYLES.has(styleRef.current)),
+          powerPreference:
+            isCompactMotionViewport && MOTION_STYLES.has(styleRef.current)
+              ? "low-power"
+              : "high-performance",
         });
       } catch {
         return;
@@ -101,7 +116,7 @@ export default function ThreeBackground() {
       camera.position.set(0, 15, 30);
 
       renderer.setSize(window.innerWidth, window.innerHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.5 : 2));
+      renderer.setPixelRatio(getPixelRatio(styleRef.current));
       container.appendChild(renderer.domElement);
 
       const initialColor = new THREE.Color(
@@ -199,7 +214,10 @@ export default function ThreeBackground() {
       const cinematicGroup = new THREE.Group();
       const cinRig = new THREE.Group();
 
-      const cinCoreGeo = new THREE.IcosahedronGeometry(5.6, isMobile ? 1 : 2);
+      const cinCoreGeo = new THREE.IcosahedronGeometry(
+        5.6,
+        isCompactMotionViewport ? 1 : 2
+      );
       const cinCoreWire = new THREE.WireframeGeometry(cinCoreGeo);
       const cinAccentMat = new THREE.LineBasicMaterial({
         color: initialDark ? 0x38c7f4 : 0x0369a1,
@@ -210,26 +228,44 @@ export default function ThreeBackground() {
       const cinCoreMesh = new THREE.LineSegments(cinCoreWire, cinAccentMat);
       cinRig.add(cinCoreMesh);
 
-      const cinRingOuterGeo = new THREE.TorusGeometry(10.8, 0.03, 6, isMobile ? 64 : 112);
+      const cinRingOuterGeo = new THREE.TorusGeometry(
+        10.8,
+        0.03,
+        6,
+        isCompactMotionViewport ? 56 : 112
+      );
       const cinRingOuterWire = new THREE.WireframeGeometry(cinRingOuterGeo);
       const cinRingOuter = new THREE.LineSegments(cinRingOuterWire, sharedLineMaterial);
       cinRingOuter.rotation.set(0.75, 0.28, 0.12);
       cinRig.add(cinRingOuter);
 
-      const cinRingMidGeo = new THREE.TorusGeometry(8.2, 0.025, 6, isMobile ? 56 : 96);
+      const cinRingMidGeo = new THREE.TorusGeometry(
+        8.2,
+        0.025,
+        6,
+        isCompactMotionViewport ? 48 : 96
+      );
       const cinRingMidWire = new THREE.WireframeGeometry(cinRingMidGeo);
       const cinRingMid = new THREE.LineSegments(cinRingMidWire, cinAccentMat);
       cinRingMid.rotation.set(-0.55, 0.72, 0.2);
       cinRig.add(cinRingMid);
 
-      const cinRingInnerGeo = new THREE.TorusGeometry(13.8, 0.02, 6, isMobile ? 64 : 112);
+      const cinRingInnerGeo = new THREE.TorusGeometry(
+        13.8,
+        0.02,
+        6,
+        isCompactMotionViewport ? 56 : 112
+      );
       const cinRingInnerWire = new THREE.WireframeGeometry(cinRingInnerGeo);
       const cinRingInner = new THREE.LineSegments(cinRingInnerWire, sharedLineMaterial);
       cinRingInner.rotation.set(1.2, -0.35, 0.4);
       cinRig.add(cinRingInner);
 
-      cinRig.scale.setScalar(isMobile ? 0.78 : 1.0);
-      cinRig.position.set(isMobile ? 0 : 7, 2.5, -10);
+      const cinematicScale = isCompactMotionViewport
+        ? Math.max(0.78, Math.min(1, window.innerWidth / 1050))
+        : 1;
+      cinRig.scale.setScalar(cinematicScale);
+      cinRig.position.set(isCompactMotionViewport ? 0 : 7, 2.5, -10);
       cinematicGroup.add(cinRig);
       scene.add(cinematicGroup);
 
@@ -237,7 +273,12 @@ export default function ThreeBackground() {
       const kineticGroup = new THREE.Group();
       const kinFrameGeo = new THREE.BoxGeometry(10, 6.2, 0.2);
       const kinFrameEdges = new THREE.EdgesGeometry(kinFrameGeo);
-      const kinArcGeo = new THREE.TorusGeometry(14, 0.05, 6, isMobile ? 48 : 80);
+      const kinArcGeo = new THREE.TorusGeometry(
+        14,
+        0.05,
+        6,
+        isCompactMotionViewport ? 40 : 80
+      );
       const kinArcWire = new THREE.WireframeGeometry(kinArcGeo);
 
       const kinArcMesh = new THREE.LineSegments(kinArcWire, sharedLineMaterial);
@@ -245,22 +286,21 @@ export default function ThreeBackground() {
       kinArcMesh.rotation.set(0.45, -0.3, 0.15);
       kineticGroup.add(kinArcMesh);
 
-      const kinFrameSpecs = isMobile
-        ? [
-            { pos: [-7, 7, -12], rot: [0.15, 0.25, -0.06] },
-            { pos: [8, -2, -14], rot: [-0.12, -0.22, 0.08] },
-          ]
-        : [
-            { pos: [-16, 8, -12], rot: [0.16, 0.28, -0.06] },
-            { pos: [17, 5, -14], rot: [-0.14, -0.26, 0.08] },
-            { pos: [12, -4, -10], rot: [0.12, -0.2, -0.05] },
-          ];
+      const kinFrameSpecs = [
+        { pos: [-16, 8, -12], rot: [0.16, 0.28, -0.06] },
+        { pos: [17, 5, -14], rot: [-0.14, -0.26, 0.08] },
+        { pos: [12, -4, -10], rot: [0.12, -0.2, -0.05] },
+      ];
+      const kineticScale = isCompactMotionViewport
+        ? Math.max(0.58, Math.min(1, window.innerWidth / 980))
+        : 1;
+      kineticGroup.scale.setScalar(kineticScale);
       const kineticItems = kinFrameSpecs.map((spec, idx) => {
         const mesh = new THREE.LineSegments(kinFrameEdges, sharedLineMaterial);
         mesh.position.set(spec.pos[0], spec.pos[1], spec.pos[2]);
         mesh.rotation.set(spec.rot[0], spec.rot[1], spec.rot[2]);
         kineticGroup.add(mesh);
-        return { mesh, baseY: spec.pos[1], phase: idx * 1.1 };
+        return { mesh, baseY: spec.pos[1], baseRotZ: spec.rot[2], phase: idx * 1.1, index: idx };
       });
       scene.add(kineticGroup);
 
@@ -291,9 +331,23 @@ export default function ThreeBackground() {
       orbRim.position.set(-16, 8, -12);
       nailongGroup.add(orbHemi, orbDir, orbRim);
 
-      const orbGeo = new THREE.SphereGeometry(1, 24, 18);
-      const donutGeo = new THREE.TorusGeometry(1.35, 0.46, 18, 36);
-      const capsuleGeo = new THREE.CapsuleGeometry(0.55, 1.1, 12, 18);
+      const orbGeo = new THREE.SphereGeometry(
+        1,
+        isCompactMotionViewport ? 16 : 24,
+        isCompactMotionViewport ? 12 : 18
+      );
+      const donutGeo = new THREE.TorusGeometry(
+        1.35,
+        0.46,
+        isCompactMotionViewport ? 12 : 18,
+        isCompactMotionViewport ? 24 : 36
+      );
+      const capsuleGeo = new THREE.CapsuleGeometry(
+        0.55,
+        1.1,
+        isCompactMotionViewport ? 8 : 12,
+        isCompactMotionViewport ? 12 : 18
+      );
 
       const clayYellow = new THREE.MeshStandardMaterial({ color: 0xffe047, roughness: 0.36, metalness: 0.02, transparent: true, opacity: 0.82 });
       const clayCream = new THREE.MeshStandardMaterial({ color: 0xfff6d6, roughness: 0.42, metalness: 0.0, transparent: true, opacity: 0.85 });
@@ -302,9 +356,16 @@ export default function ThreeBackground() {
       const orbMaterials = [clayYellow, clayCream, clayPeach, cloudMat];
 
       const orbSeeds = [];
-      const cloudPositions = isMobile
-        ? [[-14, 15, -16], [14, 13, -18]]
-        : [[-24, 15, -18], [22, 14, -20], [-8, 18, -26], [12, 6, -24]];
+      const cloudPositions = [
+        [-24, 15, -18],
+        [22, 14, -20],
+        [-8, 18, -26],
+        [12, 6, -24],
+      ];
+      const nailongScale = isCompactMotionViewport
+        ? Math.max(0.58, Math.min(1, window.innerWidth / 900))
+        : 1;
+      nailongGroup.scale.setScalar(nailongScale);
       cloudPositions.forEach(([cx, cy, cz], idx) => {
         const cloud = new THREE.Group();
         const puffs = [
@@ -324,23 +385,16 @@ export default function ThreeBackground() {
         orbSeeds.push({ mesh: cloud, baseY: cy, phase: idx * 1.4, speed: 0.42, spin: 0 });
       });
 
-      const toySpecs = isMobile
-        ? [
-            { geo: donutGeo, mat: clayYellow, pos: [-10, 4, -8], sc: 1.05, spin: 0.45 },
-            { geo: donutGeo, mat: clayPeach, pos: [11, 8, -11], sc: 0.95, spin: -0.4 },
-            { geo: orbGeo, mat: clayYellow, pos: [9, -2, -6], sc: 1.4, spin: 0.2 },
-            { geo: capsuleGeo, mat: clayCream, pos: [-9, 10, -12], sc: 1.1, spin: 0.35 },
-          ]
-        : [
-            { geo: donutGeo, mat: clayYellow, pos: [-19, 8, -10], sc: 1.35, spin: 0.42 },
-            { geo: donutGeo, mat: clayPeach, pos: [20, 10, -12], sc: 1.25, spin: -0.38 },
-            { geo: donutGeo, mat: clayCream, pos: [16, -2, -8], sc: 1.0, spin: 0.5 },
-            { geo: capsuleGeo, mat: clayYellow, pos: [-16, -1, -9], sc: 1.25, spin: 0.36 },
-            { geo: capsuleGeo, mat: clayPeach, pos: [-5, 13, -16], sc: 1.15, spin: -0.32 },
-            { geo: orbGeo, mat: clayYellow, pos: [10, 12, -14], sc: 1.65, spin: 0.15 },
-            { geo: orbGeo, mat: clayCream, pos: [-22, 1, -15], sc: 1.85, spin: 0.12 },
-            { geo: orbGeo, mat: clayPeach, pos: [23, 3, -15], sc: 1.5, spin: -0.18 },
-          ];
+      const toySpecs = [
+        { geo: donutGeo, mat: clayYellow, pos: [-19, 8, -10], sc: 1.35, spin: 0.42 },
+        { geo: donutGeo, mat: clayPeach, pos: [20, 10, -12], sc: 1.25, spin: -0.38 },
+        { geo: donutGeo, mat: clayCream, pos: [16, -2, -8], sc: 1.0, spin: 0.5 },
+        { geo: capsuleGeo, mat: clayYellow, pos: [-16, -1, -9], sc: 1.25, spin: 0.36 },
+        { geo: capsuleGeo, mat: clayPeach, pos: [-5, 13, -16], sc: 1.15, spin: -0.32 },
+        { geo: orbGeo, mat: clayYellow, pos: [10, 12, -14], sc: 1.65, spin: 0.15 },
+        { geo: orbGeo, mat: clayCream, pos: [-22, 1, -15], sc: 1.85, spin: 0.12 },
+        { geo: orbGeo, mat: clayPeach, pos: [23, 3, -15], sc: 1.5, spin: -0.18 },
+      ];
       toySpecs.forEach((spec, idx) => {
         const mesh = new THREE.Mesh(spec.geo, spec.mat);
         mesh.position.set(spec.pos[0], spec.pos[1], spec.pos[2]);
@@ -428,14 +482,12 @@ export default function ThreeBackground() {
         terrainMaterial.uniforms.uRippleAge.value = 0;
       };
 
-      if (!isMobile && !prefersReducedMotion) {
+      if (!isMobile) {
         document.addEventListener("mousemove", onDocumentMouseMove, { passive: true });
       }
-      if (!prefersReducedMotion) {
-        updateScrollProgress();
-        window.addEventListener("scroll", updateScrollProgress, { passive: true });
-        document.addEventListener("click", onDocumentClick, { passive: true });
-      }
+      updateScrollProgress();
+      window.addEventListener("scroll", updateScrollProgress, { passive: true });
+      document.addEventListener("click", onDocumentClick, { passive: true });
 
       const stopLoop = () => {
         if (animationFrameId !== null) {
@@ -448,8 +500,12 @@ export default function ThreeBackground() {
         }
       };
 
-      const animate = () => {
+      let lastFrameTimestamp = 0;
+      const animate = (timestamp = 0) => {
         animationFrameId = requestAnimationFrame(animate);
+        const frameInterval = isCompactMotionViewport && MOTION_STYLES.has(styleRef.current) ? 1000 / 30 : 0;
+        if (frameInterval && timestamp - lastFrameTimestamp < frameInterval) return;
+        lastFrameTimestamp = timestamp;
         const time = elapsedOffset + clock.getElapsedTime();
         const speedFactor = terrainMaterial.uniforms.uWaveSpeed.value / 0.45;
 
@@ -482,9 +538,11 @@ export default function ThreeBackground() {
 
           cinCoreMesh.rotation.y = time * 0.14 * speedFactor + scrollProgress * 2.2;
           cinCoreMesh.rotation.x = time * 0.08 * speedFactor + scrollProgress * 1.1;
+          cinCoreMesh.scale.setScalar(1 + Math.sin(heroBeat * Math.PI) * 0.08);
           cinRingOuter.rotation.z = time * 0.09 * speedFactor + scrollProgress * 1.6;
           cinRingMid.rotation.y = -time * 0.11 * speedFactor - scrollProgress * 1.4;
           cinRingInner.rotation.x = 1.2 + time * 0.06 * speedFactor + scrollProgress * 0.9;
+          cinRig.rotation.z += ((heroBeat - 0.5) * 0.12 - cinRig.rotation.z) * 0.035;
         } else if (kineticGroup.visible) {
           const targetY = 4 - scrollProgress * 4 + (isMobile ? 0 : -mouseY * 0.4);
           const targetZ = 31 - scrollProgress * 3;
@@ -492,8 +550,10 @@ export default function ThreeBackground() {
           camera.position.z += (targetZ - camera.position.z) * 0.06;
           kinArcMesh.rotation.z = time * 0.04 * speedFactor + scrollProgress * 0.7;
           for (const item of kineticItems) {
-            item.mesh.position.y =
-              item.baseY + Math.sin(time * 0.45 * speedFactor + item.phase) * 0.8 + scrollProgress * 3.5;
+            const phase = (scrollProgress * 2.4 + item.phase * 0.16) % 1;
+            const travel = phase < 0.5 ? 4 * phase * phase : 1 - Math.pow(-2 * phase + 2, 2) / 2;
+            item.mesh.position.y = item.baseY + Math.sin(time * 0.45 * speedFactor + item.phase) * 0.55 + travel * 2.2;
+            item.mesh.rotation.z = item.baseRotZ + Math.sin(time * 0.35 + item.phase) * 0.1 + scrollProgress * (item.index % 2 ? -0.5 : 0.5);
           }
         } else if (editorialGroup.visible) {
           const targetY = 4 - scrollProgress * 3 + (isMobile ? 0 : -mouseY * 0.4);
@@ -570,9 +630,11 @@ export default function ThreeBackground() {
       const onWindowResize = () => {
         windowHalfX = window.innerWidth / 2;
         windowHalfY = window.innerHeight / 2;
+        isCompactMotionViewport = window.innerWidth <= 1023;
         camera.aspect = window.innerWidth / window.innerHeight;
         camera.updateProjectionMatrix();
         renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(getPixelRatio(styleRef.current));
         if (animationFrameId === null) {
           renderOnce();
         }
@@ -636,6 +698,7 @@ export default function ThreeBackground() {
       const onStyleChange = (event) => {
         const nextStyle = event.detail?.style || getCurrentStyle();
         styleRef.current = nextStyle;
+        renderer.setPixelRatio(getPixelRatio(nextStyle));
         customModeOverrideRef.current = false;
         const meta = getStyleMeta(nextStyle);
         const dark = document.documentElement.classList.contains("dark");
@@ -662,6 +725,18 @@ export default function ThreeBackground() {
       };
       window.addEventListener("portfolio:style-change", onStyleChange);
 
+      const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const onReducedMotionChange = (event) => {
+        prefersReducedMotion = event.matches;
+        if (prefersReducedMotion) {
+          stopLoop();
+          renderOnce();
+        } else {
+          startLoop();
+        }
+      };
+      reducedMotionQuery.addEventListener?.("change", onReducedMotionChange);
+
       const onVisibilityChange = () => {
         if (document.hidden) {
           stopLoop();
@@ -675,13 +750,12 @@ export default function ThreeBackground() {
       startLoop();
 
       cleanupScene = () => {
-        if (!isMobile && !prefersReducedMotion) {
+        if (!isMobile) {
           document.removeEventListener("mousemove", onDocumentMouseMove);
         }
-        if (!prefersReducedMotion) {
-          window.removeEventListener("scroll", updateScrollProgress);
-          document.removeEventListener("click", onDocumentClick);
-        }
+        window.removeEventListener("scroll", updateScrollProgress);
+        document.removeEventListener("click", onDocumentClick);
+        reducedMotionQuery.removeEventListener?.("change", onReducedMotionChange);
         window.removeEventListener("resize", onWindowResize);
         window.removeEventListener("portfolio:bg-motion", onMotionToggle);
         window.removeEventListener("portfolio:bg-mode", onModeToggle);

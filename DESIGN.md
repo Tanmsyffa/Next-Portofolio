@@ -32,6 +32,13 @@ Six switchable UI design-movement styles (`Minimalism`, `Neobrutalism`, `Cinemat
    - Dark cozy cocoa `#17120D` canvas / `#221B14` surface / `#FFF7E6` cream ink / `#D4C0A1` muted / `#F6C428` honey pill CTAs (`#2B1D12` ink)
    - Font: `Fredoka` headings + `Plus Jakarta Sans` body, puffy `1.75rem` 3D claymorphism pillows with glossy top inner highlight + warm honey lip, 3D marshmallow clouds + pastel clay donuts/capsules/spheres world + 4-pose interactive 3D Nailong welcome pet (`NailongPet3D.jsx`)
 
+## Motion Grammar
+- **Cinematic 3D** uses eased camera travel, layered parallax, masked image transitions, and a three-beat scroll story to guide attention through the work.
+- **Kinetic Studio** uses staggered movement, decisive changes in direction, and controlled overshoot to give project and type transitions a tactile editorial rhythm.
+- **Nailong 3D** uses anticipation, squash and stretch, follow-through, and tap reactions so the mascot feels responsive and playful.
+- Mobile and tablet keep each style's composition and motion sequence. They reduce render resolution, geometry detail, and frame rate instead of removing scene elements or interactions.
+- All three styles respect `prefers-reduced-motion`; ambient motion can be paused where a pause control is provided.
+
 ## Status & Surface Rules
 - Real status indicator only: Emerald (`#34D399` dark / `#047857` light, static dot without pulse) for availability and copied confirmation; Red (`#F87171` dark / `#B91C1C` light) for form validation errors.
 - `backdrop-blur` capped strictly to Sticky Header and Mobile Drawer (`2` elements max).

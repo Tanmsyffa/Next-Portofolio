@@ -10,7 +10,7 @@ function EnhancedScrollMedia({ activeStyle, className, intensity, children }) {
     const update = () => {
       setMotionState({
         enabled: !mq.matches,
-        isMobile: window.innerWidth < 768,
+        isMobile: window.innerWidth < 1024,
       });
     };
     update();

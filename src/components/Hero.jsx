@@ -471,7 +471,7 @@ function StandardHero({ activeStyle, githubSocial, linkedinSocial }) {
       setEnableTilt(finePointer && !mqReduced.matches);
       setKineticMotion({
         enabled: !mqReduced.matches,
-        isMobile: window.innerWidth < 768,
+        isMobile: window.innerWidth < 1024,
       });
     };
     updateScrollSync();
