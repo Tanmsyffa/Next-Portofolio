@@ -16,7 +16,7 @@ import Footer from "../components/Footer";
 import ProjectConstellation from "../components/ProjectConstellation";
 import StackMatcher from "../components/StackMatcher";
 import PortfolioAssistant from "../components/PortfolioAssistant";
-import { personalInfo } from "../data/portfolioData";
+import { personalInfo, projects } from "../data/portfolioData";
 import { usePortfolioStyle } from "../lib/usePortfolioStyle";
 import { CinematicRevealText, KineticMaskHeading } from "../components/StyleMotionText";
 
@@ -48,7 +48,7 @@ export default function EksplorasiPage() {
 
   const pageTitle = `Lab Eksplorasi Interaktif - ${personalInfo.name}`;
   const pageDescription =
-    "Eksplorasi interaktif peta relasi 18 proyek & teknologi, pencocokan stack untuk rekruter, tanya jawab berbasis data nyata, live 3D GLSL shader, dan mode CLI.";
+    `Eksplorasi interaktif peta relasi ${projects.length} proyek & teknologi, pencocokan stack untuk rekruter, tanya jawab berbasis data nyata, live 3D GLSL shader, dan mode CLI.`;
 
   return (
     <>
@@ -135,7 +135,7 @@ export default function EksplorasiPage() {
               </h1>
             )}
             <p className="text-sm sm:text-base text-muted-foreground max-w-2xl leading-relaxed mb-6">
-              Seluruh alat eksplorasi di halaman ini terhubung langsung ke data asli 18 proyek, keahlian, dan catatan teknis tanpa data fiktif.
+              Seluruh alat eksplorasi di halaman ini terhubung langsung ke data asli {projects.length} proyek, keahlian, dan catatan teknis tanpa data fiktif.
             </p>
 
             <div

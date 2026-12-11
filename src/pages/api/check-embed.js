@@ -39,7 +39,9 @@ export default async function handler(req, res) {
   try {
     let response = await fetch(url, {
       method: "HEAD",
-      redirect: "follow",
+      // Keep redirects disabled: following a project URL could turn this
+      // server-side check into a request to an unrelated or private host.
+      redirect: "manual",
       headers: { "User-Agent": "sultanmsyffa-portfolio-embed-check" },
       signal: AbortSignal.timeout(6000),
     });
@@ -47,7 +49,7 @@ export default async function handler(req, res) {
     if (response.status === 405 || response.status === 501) {
       response = await fetch(url, {
         method: "GET",
-        redirect: "follow",
+        redirect: "manual",
         headers: { "User-Agent": "sultanmsyffa-portfolio-embed-check" },
         signal: AbortSignal.timeout(6000),
       });

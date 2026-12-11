@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { m, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { Pause, Play, X } from "lucide-react";
 import { getCurrentStyle } from "@/lib/stylesConfig";
+import { projects } from "@/data/portfolioData";
 
 const POSES = {
   wave: {
@@ -25,7 +26,7 @@ const POSES = {
 const INTERACT_CYCLE = [
   {
     pose: "cheer",
-    message: "Yeay! Cek 18 proyek web & Android Sultan di bawah ya!",
+    message: `Yeay! Cek ${projects.length} proyek web & Android Sultan di bawah ya!`,
   },
   {
     pose: "playful",

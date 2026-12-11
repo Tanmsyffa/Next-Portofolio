@@ -149,7 +149,7 @@ export default function ProjectConstellation() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-foreground">
-            Peta Relasi 18 Proyek &amp; Teknologi
+            Peta Relasi {projects.length} Proyek &amp; Teknologi
           </h2>
           <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
             Seret node di desktop, atau ketuk teknologi maupun proyek untuk melihat keterhubungan nyatanya.
@@ -219,8 +219,8 @@ export default function ProjectConstellation() {
             <svg
               ref={svgRef}
               viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-              role="img"
-              aria-label="Diagram interaktif relasi 18 proyek dan teknologi Sultan Tammam Musyaffa"
+              role="group"
+              aria-label={`Diagram interaktif relasi ${projects.length} proyek dan teknologi Sultan Tammam Musyaffa`}
               onPointerMove={handlePointerMove}
               onPointerUp={handlePointerUp}
               onPointerLeave={handlePointerUp}

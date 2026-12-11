@@ -142,6 +142,7 @@ export default function Contact() {
             Accept: "application/json",
           },
           body: JSON.stringify(payload),
+          signal: AbortSignal.timeout(12000),
         });
         if (!res.ok) throw new Error("Request failed");
         setSubmitState("success");

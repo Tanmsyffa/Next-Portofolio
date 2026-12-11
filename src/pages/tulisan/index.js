@@ -12,7 +12,7 @@ import {
 import { m } from "framer-motion";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
-import { personalInfo } from "../../data/portfolioData";
+import { personalInfo, projects } from "../../data/portfolioData";
 import { technicalNotes, noteCategories } from "../../data/notesData";
 import { handleSpatialPointerMove } from "../../lib/animations";
 import { usePortfolioStyle } from "../../lib/usePortfolioStyle";
@@ -139,7 +139,7 @@ export default function NotesIndexPage() {
                   </h1>
                 )}
                 <p className="text-sm text-muted-foreground max-w-xl leading-relaxed">
-                  Dokumentasi ringkas mengenai keputusan teknis dan alur sistem dari ke-18 proyek, ditambah beberapa catatan personal.
+                  Dokumentasi ringkas mengenai keputusan teknis dan alur sistem dari {projects.length} proyek, ditambah beberapa catatan personal.
                 </p>
               </div>
 

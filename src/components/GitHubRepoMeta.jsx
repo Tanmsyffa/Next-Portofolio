@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Github, Star, GitFork, GitCommitHorizontal, Scale } from "lucide-react";
+import { Github, Star, GitFork, GitCommitHorizontal, Scale, RefreshCw } from "lucide-react";
 
 function extractRepoSlug(githubUrl) {
   if (typeof githubUrl !== "string") return null;
@@ -28,6 +28,7 @@ function formatRelativePush(isoDate) {
 export default function GitHubRepoMeta({ githubUrl }) {
   const [meta, setMeta] = useState(null);
   const [status, setStatus] = useState("idle");
+  const [retryCount, setRetryCount] = useState(0);
 
   const slug = extractRepoSlug(githubUrl);
 
@@ -54,7 +55,7 @@ export default function GitHubRepoMeta({ githubUrl }) {
     return () => {
       active = false;
     };
-  }, [slug]);
+  }, [slug, retryCount]);
 
   if (!slug) return null;
 
@@ -65,6 +66,14 @@ export default function GitHubRepoMeta({ githubUrl }) {
         className="mb-6 rounded-xl border border-foreground/[0.08] bg-foreground/[0.02] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground"
       >
         <span>Info langsung GitHub API sedang tidak dapat dimuat.</span>
+        <button
+          type="button"
+          onClick={() => setRetryCount((count) => count + 1)}
+          className="min-h-[44px] inline-flex items-center gap-1.5 px-3 rounded-lg border border-foreground/[0.1] text-foreground hover:bg-foreground/[0.06] transition-colors"
+        >
+          <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
+          <span>Coba Lagi</span>
+        </button>
         <a
           href={githubUrl}
           target="_blank"

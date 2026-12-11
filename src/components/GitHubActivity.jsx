@@ -56,7 +56,22 @@ export default function GitHubActivity() {
   }, []);
 
   useEffect(() => {
-    loadActivity();
+    const section = document.getElementById("github");
+    if (!section || !("IntersectionObserver" in window)) {
+      loadActivity();
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        loadActivity();
+      },
+      { rootMargin: "240px 0px" }
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
   }, [loadActivity]);
 
   return (
