@@ -248,7 +248,7 @@ export default function About() {
               </span>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4">
               {certifications.map((cert, index) => {
                 const isLead = index === 0;
                 const cover = cert.previewImages?.[0];
@@ -260,14 +260,14 @@ export default function About() {
                     onMouseMove={handleSpatialPointerMove}
                     className={`spatial-panel rounded-2xl p-4 sm:p-5 text-left group transition-all hover:border-foreground/20 active:scale-[0.99] ${
                       isLead
-                        ? "sm:col-span-2 grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-5 items-center"
+                        ? "sm:col-span-2 xl:col-span-3 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4 items-center"
                         : "flex flex-col justify-between gap-3.5"
                     }`}
                   >
                     {cover && (
                       <div
                         className={`relative z-10 w-full overflow-hidden rounded-xl border border-foreground/[0.08] bg-secondary ${
-                          isLead ? "sm:col-span-5 aspect-[16/11]" : "aspect-[16/11]"
+                          isLead ? "sm:col-span-5 aspect-[16/10]" : "aspect-[16/10]"
                         }`}
                       >
                         <ScrollMediaFrame

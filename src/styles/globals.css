@@ -571,15 +571,13 @@ html.lenis body {
 
   @media (min-width: 1024px) {
     [data-style="kinetic"] .projects-grid {
-      gap: 2.5rem;
+      gap: 1.5rem;
     }
 
     [data-style="kinetic"] .projects-grid > article {
-      position: sticky;
-      top: 5.25rem;
-      box-shadow:
-        0 -10px 34px -12px hsl(0 0% 0% / 0.38),
-        0 24px 56px -18px hsl(0 0% 0% / 0.44);
+      position: relative;
+      top: auto;
+      box-shadow: none;
     }
 
     [data-style="kinetic"] .projects-grid > article:not(.kinetic-stack-card) {
@@ -587,23 +585,23 @@ html.lenis body {
     }
 
     [data-style="kinetic"] .projects-grid > article:nth-child(2) {
-      top: 6rem;
+      top: auto;
     }
 
     [data-style="kinetic"] .projects-grid > article:nth-child(3) {
-      top: 6.75rem;
+      top: auto;
     }
 
     [data-style="kinetic"] .projects-grid > article:nth-child(4) {
-      top: 7.5rem;
+      top: auto;
     }
 
     [data-style="kinetic"] .projects-grid > article:nth-child(5) {
-      top: 8.25rem;
+      top: auto;
     }
 
     [data-style="kinetic"] .projects-grid > article:nth-child(6) {
-      top: 9rem;
+      top: auto;
     }
   }
 
@@ -816,11 +814,11 @@ html.lenis body {
   [data-style="cinematic"] .cinematic-hero-meta { justify-content: center; }
 
   [data-style="cinematic"] .cinematic-hero-title {
-    max-width: 72rem;
+    max-width: 58rem;
     margin: 0 auto 1.1rem;
-    font-size: clamp(3rem, 6.25vw, 6.25rem);
-    line-height: .94;
-    letter-spacing: -.075em;
+    font-size: clamp(2.35rem, 4.2vw, 4.25rem);
+    line-height: .98;
+    letter-spacing: -.06em;
     text-wrap: balance;
   }
 
@@ -861,10 +859,10 @@ html.lenis body {
   [data-style="kinetic"] .kinetic-hero-copy { position: relative; z-index: 2; }
 
   [data-style="kinetic"] .kinetic-hero-title {
-    max-width: 13ch;
-    font-size: clamp(3rem, 6.1vw, 6rem);
-    line-height: .94;
-    letter-spacing: -.075em;
+    max-width: 18ch;
+    font-size: clamp(2.35rem, 4.2vw, 4.25rem);
+    line-height: .98;
+    letter-spacing: -.06em;
     text-wrap: balance;
   }
 
@@ -896,8 +894,8 @@ html.lenis body {
   [data-style="cinematic"] #mobile-nav-drawer nav a,
   [data-style="kinetic"] #mobile-nav-drawer nav a,
   [data-style="nailong"] #mobile-nav-drawer nav a {
-    font-size: clamp(2.4rem, 6.2vw, 5.75rem);
-    min-height: clamp(4.75rem, 10vw, 7.5rem);
+    font-size: clamp(1.55rem, 3.2vw, 2.5rem);
+    min-height: clamp(3.25rem, 5.4vw, 4.5rem);
     border-bottom: 1px solid hsl(var(--foreground) / .22);
     transition: padding 550ms cubic-bezier(.2,.8,.2,1), color 250ms ease, letter-spacing 550ms ease;
   }
@@ -971,10 +969,10 @@ html.lenis body {
   [data-style="cinematic"] #mobile-nav-drawer nav a,
   [data-style="kinetic"] #mobile-nav-drawer nav a,
   [data-style="nailong"] #mobile-nav-drawer nav a {
-    min-height: clamp(4.5rem, 14vw, 6.5rem);
+    min-height: clamp(3.25rem, 5.5vw, 4.75rem);
     border-radius: 0;
     border-color: hsl(var(--foreground) / 0.16);
-    font-size: clamp(1.85rem, 8vw, 3.5rem);
+    font-size: clamp(1.55rem, 3.2vw, 2.5rem);
     letter-spacing: -0.055em;
     transition: padding 420ms cubic-bezier(0.2, 0.8, 0.2, 1), color 260ms ease;
   }
@@ -998,7 +996,7 @@ html.lenis body {
 
   [data-style="cinematic"] #proyek .projects-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: clamp(2.5rem, 7vw, 6rem);
+    gap: clamp(1.75rem, 4vw, 3rem);
   }
 
   [data-style="cinematic"] #proyek .projects-grid > article {

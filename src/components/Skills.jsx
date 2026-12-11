@@ -273,7 +273,7 @@ export default function Skills() {
                 </p>
               </div>
 
-              <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
+              <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
                 {category.skills.map((skill) => {
                   const matchCount = countMatchingProjects(skill.projectQuery);
                   const isInteractive = matchCount > 0;
@@ -329,7 +329,7 @@ export default function Skills() {
                         onClick={() => handleSkillClick(skill.projectQuery)}
                         onMouseMove={handleSpatialPointerMove}
                         aria-label={`Lihat ${matchCount} proyek yang menggunakan ${skill.name}`}
-                        className="spatial-panel group rounded-xl p-3.5 sm:p-4 flex flex-col justify-between gap-3.5 min-h-[86px] text-left active:scale-[0.98]"
+                        className="spatial-panel group rounded-xl p-3 sm:p-3.5 flex flex-col justify-between gap-3 min-h-[96px] text-left active:scale-[0.98]"
                       >
                         {innerContent}
                       </button>
@@ -340,7 +340,7 @@ export default function Skills() {
                     <div
                       key={skill.name}
                       onMouseMove={handleSpatialPointerMove}
-                      className="spatial-panel group rounded-xl p-3.5 sm:p-4 flex flex-col justify-between gap-3.5 min-h-[86px]"
+                      className="spatial-panel group rounded-xl p-3 sm:p-3.5 flex flex-col justify-between gap-3 min-h-[96px]"
                     >
                       {innerContent}
                     </div>

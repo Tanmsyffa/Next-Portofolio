@@ -81,7 +81,6 @@ export default function Header() {
 
     document.documentElement.style.overflow = "hidden";
     document.documentElement.dataset.navOpen = "true";
-    window.__lenis?.stop();
 
     const frame = requestAnimationFrame(() => {
       const firstLink = document.querySelector("#mobile-nav-drawer a[href]");
@@ -101,7 +100,6 @@ export default function Header() {
       window.removeEventListener("keydown", handleDrawerKeyDown);
       document.documentElement.style.overflow = "";
       delete document.documentElement.dataset.navOpen;
-      window.__lenis?.start();
     };
   }, [isMenuOpen]);
 
@@ -152,7 +150,7 @@ export default function Header() {
         Lewati ke konten utama
       </a>
       <header className="fixed top-0 inset-x-0 z-50 bg-background/85 backdrop-blur-md border-b border-foreground/[0.07] transition-colors">
-        <div className="motion-header-inner max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-3">
+        <div className="motion-header-inner max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-3">
           <Link
             href="/"
             onClick={(e) => handleSectionLink(e, "beranda")}
@@ -291,14 +289,15 @@ export default function Header() {
       {isMenuOpen && (
         <div
           id="mobile-nav-drawer"
+          data-lenis-prevent
           role="dialog"
           aria-modal="true"
           aria-label="Menu navigasi"
           onKeyDown={(e) => trapFocusKeyDown(e, e.currentTarget)}
-          className="motion-nav-drawer fixed inset-0 z-40 h-[100dvh] md:hidden bg-background/95 backdrop-blur-md flex flex-col justify-between pt-20 pb-[max(2rem,env(safe-area-inset-bottom))] px-5 overflow-y-auto overscroll-contain"
+          className="motion-nav-drawer fixed inset-x-0 top-14 sm:top-16 bottom-0 z-40 h-auto md:hidden bg-background/95 backdrop-blur-md flex flex-col justify-start gap-8 pt-6 sm:pt-8 pb-[max(1.5rem,env(safe-area-inset-bottom))] px-5 overflow-x-hidden overflow-y-auto overscroll-y-contain touch-pan-y"
         >
           <nav
-            className="flex flex-col divide-y divide-foreground/[0.07] border-t border-b border-foreground/[0.07]"
+            className="flex min-h-max flex-col divide-y divide-foreground/[0.07] border-t border-b border-foreground/[0.07]"
             aria-label="Navigasi utama"
           >
             {navItems.map((item, idx) => {
@@ -308,7 +307,7 @@ export default function Header() {
                   key={item.label}
                   href={item.href}
                   onClick={(e) => handleSectionLink(e, item.section)}
-                  className={`min-h-[54px] flex items-center justify-between py-3 text-xl font-semibold tracking-tight transition-opacity ${
+                  className={`min-h-[48px] sm:min-h-[52px] flex items-center justify-between py-2.5 text-lg sm:text-xl font-semibold tracking-tight transition-opacity ${
                     isActive
                       ? "text-foreground"
                       : "text-muted-foreground hover:text-foreground"
@@ -323,7 +322,7 @@ export default function Header() {
             })}
           </nav>
 
-          <div className="flex flex-col gap-3 pt-6">
+          <div className="mt-auto flex flex-col gap-3 pt-2">
             <p className="text-xs text-muted-foreground break-all">
               {personalInfo.contact.email}
             </p>

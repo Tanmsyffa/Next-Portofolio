@@ -362,7 +362,7 @@ export default function Projects() {
                     activeStyle="kinetic"
                     index={idx}
                     onMouseMove={handleSpatialPointerMove}
-                    className="spatial-panel kinetic-stack-card rounded-[24px] overflow-hidden grid grid-cols-1 lg:grid-cols-12 lg:min-h-[440px] group"
+                    className="spatial-panel kinetic-stack-card rounded-[24px] overflow-hidden grid grid-cols-1 lg:grid-cols-12 lg:min-h-[380px] group"
                   >
                     <div className="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6">
                       <div>
