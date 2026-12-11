@@ -1,6 +1,6 @@
 # Design Direction
 
-Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
+Dial: ENERGY 2 / RHYTHM 3 / MOTION 3
 
 ## Identity
 Personal developer portfolio for Sultan Tammam Musyaffa (Web & Android Developer).
@@ -33,9 +33,10 @@ Six switchable UI design-movement styles (`Minimalism`, `Neobrutalism`, `Cinemat
    - Font: `Fredoka` headings + `Plus Jakarta Sans` body, puffy `1.75rem` 3D claymorphism pillows with glossy top inner highlight + warm honey lip, 3D marshmallow clouds + pastel clay donuts/capsules/spheres world + 4-pose interactive 3D Nailong welcome pet (`NailongPet3D.jsx`)
 
 ## Motion Grammar
+- Zajno's motion guide is a reference for craft: motion gives the scroll a readable rhythm and directs attention through easing, delay, masked reveals, transform, depth, parallax, and zoom. The portfolio keeps its own type, palette, layout, and content.
 - **Cinematic 3D** uses eased camera travel, layered parallax, masked image transitions, and a three-beat scroll story to guide attention through the work.
 - **Kinetic Studio** uses staggered movement, decisive changes in direction, and controlled overshoot to give project and type transitions a tactile editorial rhythm.
-- **Nailong 3D** uses anticipation, squash and stretch, follow-through, and tap reactions so the mascot feels responsive and playful.
+- **Nailong 3D** uses anticipation, squash and stretch, follow-through, scroll-reactive media, and tap reactions so the mascot feels responsive and playful.
 - Mobile and tablet keep each style's composition and motion sequence. They reduce render resolution, geometry detail, and frame rate instead of removing scene elements or interactions.
 - All three styles respect `prefers-reduced-motion`; ambient motion can be paused where a pause control is provided.
 

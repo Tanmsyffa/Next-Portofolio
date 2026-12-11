@@ -3,11 +3,8 @@ import { m, useScroll, useTransform } from "framer-motion";
 
 function CinematicScrollWord({ word, progress, range }) {
   const opacity = useTransform(progress, range, [0.24, 1]);
-  return (
-    <m.span style={{ opacity }} className="inline-block mr-[0.26em] will-change-[opacity]">
-      {word}
-    </m.span>
-  );
+  const y = useTransform(progress, range, ["0.32em", "0em"]);
+  return <m.span style={{ opacity, y }} className="inline-block mr-[0.26em] will-change-[opacity,transform]">{word}</m.span>;
 }
 
 /**
@@ -45,14 +42,14 @@ export function CinematicRevealText({ text, className = "", as = "h2", immediate
           <m.span
             key={`${word}-${idx}`}
             aria-hidden="true"
-            initial={{ opacity: 0.16, y: 14 }}
+            initial={{ opacity: 0.16, y: "0.45em" }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
               duration: 0.55,
               delay: idx * 0.045,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="inline-block mr-[0.26em]"
+            className="inline-block mr-[0.26em] will-change-transform"
           >
             {word}
           </m.span>
